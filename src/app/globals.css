@@ -1,53 +1,61 @@
 /* ==========================================================================
    CodeAndGo — feuille de style globale
-   Direction : fond papier clair, encre presque noire, un seul accent bleu,
-   photographies réelles plutôt que décors. Pas d'animation décorative :
-   seules les transitions de survol et de focus subsistent.
+   Direction : la palette du logo (marine profond, bleu, cyan, violet) posée
+   sur une base claire. Le marine habille les zones fortes (en-têtes de page,
+   méthode, appel à l'action, pied de page) ; le dégradé de marque reste un
+   détail (filets, logo), jamais un fond.
 
    1. Jetons de design      5. Boutons
    2. Réinitialisation      6. Cartes & surfaces
-   3. Mise en page          7. Images éditoriales
+   3. Mise en page          7. Images éditoriales & animations
    4. Typographie           8. Utilitaires
    ========================================================================== */
 
 /* 1. Jetons de design ---------------------------------------------------- */
 
 :root {
-  /* Fonds */
-  --bg: #f7f5f1;
-  --bg-deep: #efece6;
+  /* Marine du logo */
+  --navy: #0b1020;
+  --navy-2: #111933;
+  --navy-3: #1a2444;
+
+  /* Fonds clairs, légèrement bleutés pour s'accorder au marine. */
+  --bg: #f5f7fb;
+  --bg-deep: #eef2f8;
   --surface: #ffffff;
-  --surface-2: #f2efea;
-  --surface-3: #e8e4dc;
-  --ink: #15171c;
+  --surface-2: #eef2f9;
+  --surface-3: #e2e8f3;
+  --ink: var(--navy);
 
   /* Texte */
-  --text: #15171c;
-  --muted: #4f5560;
-  --muted-dim: #7a7f88;
+  --text: #0e1424;
+  --muted: #4a5468;
+  --muted-dim: #667089;
 
-  /* Accent unique, issu du bleu du logo, assombri pour la lisibilité. */
-  --accent: #2443d0;
-  --accent-ink: #1b339f;
-  --accent-soft: #e6ebfb;
+  /* Couleurs de marque, reprises du logo. */
+  --cyan: #20d8f3;
+  --blue: #3478ff;
+  --violet: #9250ff;
+  --gradient: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 50%, var(--violet) 100%);
+  --gradient-soft: linear-gradient(100deg, #e6fbfe 0%, #e8efff 50%, #f1e9ff 100%);
 
-  /* Anciens noms conservés : ils pointent tous vers l'accent. */
-  --cyan: var(--accent);
-  --blue: var(--accent);
-  --violet: var(--accent);
-  --gradient: linear-gradient(var(--accent), var(--accent));
-  --gradient-soft: linear-gradient(var(--accent-soft), var(--accent-soft));
+  /* Accent de lecture : le bleu du logo, assombri pour rester lisible sur blanc. */
+  --accent: #2557e6;
+  --accent-ink: #1a43c2;
+  --accent-soft: #e8eeff;
+  /* Ton secondaire, réservé aux mots mis en avant dans les titres. */
+  --highlight: var(--accent);
 
   /* Bordures & voiles */
-  --border: rgba(21, 23, 28, 0.1);
-  --border-strong: rgba(21, 23, 28, 0.2);
-  --glass: rgba(21, 23, 28, 0.025);
-  --glass-strong: rgba(21, 23, 28, 0.05);
+  --border: rgba(14, 20, 36, 0.1);
+  --border-strong: rgba(14, 20, 36, 0.18);
+  --glass: rgba(14, 20, 36, 0.025);
+  --glass-strong: rgba(14, 20, 36, 0.05);
 
   /* Ombres discrètes */
-  --shadow-sm: 0 1px 2px rgba(21, 23, 28, 0.06);
-  --shadow-md: 0 1px 2px rgba(21, 23, 28, 0.05), 0 8px 24px -12px rgba(21, 23, 28, 0.14);
-  --shadow-lg: 0 2px 4px rgba(21, 23, 28, 0.05), 0 24px 48px -24px rgba(21, 23, 28, 0.22);
+  --shadow-sm: 0 1px 2px rgba(14, 20, 36, 0.06);
+  --shadow-md: 0 1px 2px rgba(14, 20, 36, 0.05), 0 10px 28px -14px rgba(14, 20, 36, 0.18);
+  --shadow-lg: 0 2px 4px rgba(14, 20, 36, 0.05), 0 28px 56px -28px rgba(14, 20, 36, 0.3);
   --glow-cyan: none;
   --glow-violet: none;
 
@@ -58,26 +66,52 @@
   --font-display:
     var(--font-schibsted), var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Helvetica, Arial, sans-serif;
-  /* Ancien nom : les titres utilisaient une serif, ils passent sur la grotesque. */
-  --font-serif: var(--font-display);
+  /* Serif du logotype « CodeAndGo », utilisée pour les mots mis en avant. */
+  --font-serif:
+    var(--font-playfair), 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
 
   /* Rythme */
   --container: 1200px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-y: clamp(4rem, 8vw, 7rem);
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
 
-  /* Mouvement : réservé aux survols et au focus. */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Mouvement */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: var(--ease);
-  --dur: 0.2s;
+  --dur: 0.25s;
 
   --header-h: 72px;
 
   color-scheme: light;
+}
+
+/* Zones marine : les composants y basculent d'eux-mêmes, puisqu'ils lisent
+   ces mêmes variables. */
+.on-dark,
+.section--dark {
+  --text: #f3f6fc;
+  --muted: #b3bdd1;
+  --muted-dim: #8d98b0;
+  --surface: var(--navy-2);
+  --surface-2: var(--navy-3);
+  --surface-3: #232f55;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-strong: rgba(255, 255, 255, 0.07);
+  --accent: #6f9bff;
+  --accent-ink: #9ab9ff;
+  --accent-soft: rgba(111, 155, 255, 0.14);
+  --highlight: #7fd8ff;
+  --shadow-md: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 60px -30px rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  background-color: var(--navy);
+  color-scheme: dark;
 }
 
 /* 2. Réinitialisation ----------------------------------------------------- */
@@ -99,6 +133,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -153,8 +188,8 @@ ol {
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: #cddafe;
+  color: var(--navy);
 }
 
 /* 3. Mise en page --------------------------------------------------------- */
@@ -187,6 +222,11 @@ ol {
 
 .section--sand {
   background: var(--surface-2);
+}
+
+/* Fond marine : un très léger éclairage venu du haut, sans halo coloré. */
+.section--dark {
+  background: linear-gradient(180deg, var(--navy) 0%, #0d1428 100%);
 }
 
 .stack {
@@ -252,20 +292,35 @@ ol {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
+  gap: 0.6rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent);
+}
+
+/* Petit filet aux couleurs du logo : la signature de marque, en discret. */
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
 }
 
 .eyebrow--plain {
   color: var(--muted);
 }
 
-/* Deuxième partie d'un titre : même encre, ton plus doux. */
-.gradient-text {
-  color: var(--muted-dim);
+/* Mot ou fin de titre mis en avant : la serif du logotype, en italique. */
+.gradient-text,
+.accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--highlight);
 }
 
 .num {
@@ -279,6 +334,7 @@ ol {
 
 .btn {
   position: relative;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -293,25 +349,54 @@ ol {
   transition:
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
-    color var(--dur) var(--ease);
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover svg:last-child:not(:first-child) {
+  transform: translateX(2px);
 }
 
 .btn--primary {
   color: #fff;
-  background: var(--accent);
+  background: #2557e6;
+  box-shadow: 0 6px 18px -10px rgba(37, 87, 230, 0.8);
 }
 
 .btn--primary:hover {
-  background: var(--accent-ink);
+  background: #1a43c2;
 }
 
 .btn--dark {
   color: #fff;
-  background: var(--ink);
+  background: var(--navy);
 }
 
 .btn--dark:hover {
-  background: #2b2f37;
+  background: var(--navy-3);
+}
+
+.on-dark .btn--dark,
+.section--dark .btn--dark {
+  color: var(--navy);
+  background: #fff;
+}
+
+.btn--whatsapp {
+  color: #fff;
+  background: #1fa855;
+}
+
+.btn--whatsapp:hover {
+  background: #178a45;
 }
 
 .btn--ghost {
@@ -421,9 +506,40 @@ ol {
   color: var(--muted-dim);
 }
 
-/* Les anciens blocs « révélés au scroll » s'affichent désormais directement. */
-.reveal {
-  display: block;
+.photo img {
+  transition: transform 0.8s var(--ease);
+}
+
+/* Apparition au défilement : un fondu court, une seule fois. Le contenu reste
+   visible sans JavaScript (la classe `js` est posée par un script en tête)
+   et pour qui préfère réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Entrée du premier écran, sans attendre le défilement. */
+  .enter {
+    animation: enter 0.8s var(--ease) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
 }
 
 .page-main {

@@ -9,13 +9,13 @@ export const faq: readonly FaqItem[] = [
     id: 'delais',
     question: 'Combien de temps faut-il pour créer mon site ?',
     answer:
-      'Comptez deux à trois semaines pour un site vitrine concis, et trois à cinq semaines pour un site multi-pages. Le délai réel dépend surtout de la disponibilité de vos contenus : textes, photos et informations légales. Un projet e-commerce ou une refonte à fort enjeu SEO se planifie au cas par cas, après un atelier de cadrage.',
+      'Le délai dépend du périmètre et surtout de la disponibilité de vos contenus : textes, photos et informations légales. Il est fixé ensemble et inscrit dans le devis avant le démarrage. Un projet e-commerce ou une refonte à fort enjeu SEO se planifie au cas par cas, après un atelier de cadrage.',
   },
   {
     id: 'paiement',
     question: 'Comment se déroule le paiement ?',
     answer:
-      'Le devis est gratuit et sans engagement : vous ne payez rien tant que le périmètre n’est pas écrit et validé par vos soins. Le montant est ensuite réglé en trois fois sans frais — un tiers à la commande, un tiers à la validation de la maquette, le solde à la mise en ligne. Aucun poste n’apparaît en cours de route : ce qui n’est pas dans le devis fait l’objet d’un avenant chiffré à l’avance.',
+      'Le devis est gratuit et sans engagement : vous ne payez rien tant que le périmètre n’est pas écrit et validé par vos soins. Le montant peut ensuite être réglé en plusieurs fois, par exemple un tiers à la commande, un tiers à la validation de la maquette et le solde à la mise en ligne. Aucun poste n’apparaît en cours de route : ce qui n’est pas dans le devis fait l’objet d’un avenant chiffré à l’avance.',
   },
   {
     id: 'contenus',

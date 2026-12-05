@@ -36,7 +36,7 @@
   padding: 0.6rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--glass);
+  background: var(--surface);
   font-size: 0.8rem;
   color: var(--muted-dim);
   transition:
@@ -63,7 +63,7 @@
 .stepCurrent {
   color: #fff;
   border-color: transparent;
-  background: var(--ink);
+  background: var(--navy);
   opacity: 1;
 }
 
@@ -133,8 +133,9 @@
 }
 
 .legend {
-  font-size: 0.94rem;
-  color: var(--muted);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
   padding: 0;
   margin-bottom: 0.15rem;
   text-wrap: pretty;
@@ -152,8 +153,8 @@
   gap: 0.7rem;
   padding: 0.85rem 1rem;
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--glass);
+  border: 1px solid var(--border-strong);
+  background: #fff;
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--muted);
@@ -185,7 +186,7 @@
 }
 
 .choice:has(input:focus-visible) {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -215,13 +216,13 @@
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .required {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .hint {
@@ -237,10 +238,13 @@
   padding: 0.75rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: rgba(2, 4, 10, 0.5);
+  background: #fff;
   color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(14, 20, 36, 0.04);
   font-size: 0.95rem;
-  transition: border-color 0.28s var(--ease), background-color 0.28s var(--ease);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 
 .textarea {
@@ -260,15 +264,21 @@
   }
 }
 
+.input::placeholder,
+.textarea::placeholder {
+  color: #8a93a8;
+}
+
 .input:hover,
 .textarea:hover {
-  border-color: var(--border-strong);
+  border-color: rgba(14, 20, 36, 0.32);
 }
 
 .input:focus,
 .textarea:focus {
-  border-color: var(--cyan);
-  background: rgba(2, 4, 10, 0.75);
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 87, 230, 0.16);
 }
 
 .input[aria-invalid='true'],

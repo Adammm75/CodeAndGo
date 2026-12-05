@@ -1,5 +1,17 @@
 .hero {
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 7vw, 6rem);
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem);
+  overflow: hidden;
+}
+
+/* Filet aux couleurs du logo, en bas du premier écran. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--gradient);
+  opacity: 0.9;
 }
 
 .inner {
@@ -69,6 +81,9 @@
 
 .photo {
   aspect-ratio: 4 / 5;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+  outline-offset: -1px;
 }
 
 @media (max-width: 900px) {

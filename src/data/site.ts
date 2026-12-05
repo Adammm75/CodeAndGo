@@ -27,6 +27,10 @@ export const site = {
     phoneHref: 'tel:+33605878058',
     email: 'codeandgocontact@gmail.com',
     emailHref: 'mailto:codeandgocontact@gmail.com',
+    /** Lien WhatsApp direct, avec un premier message prérempli. */
+    whatsappHref: `https://wa.me/33605878058?text=${encodeURIComponent(
+      'Bonjour CodeAndGo, je souhaite échanger au sujet de mon projet de site internet.',
+    )}`,
     /**
      * Destinataires internes des formulaires (devis et contact).
      * Chaque demande part vers TOUTES ces adresses. La variable

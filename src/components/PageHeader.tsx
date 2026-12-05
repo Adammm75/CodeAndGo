@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import styles from './PageHeader.module.css';
+
+const delay = (ms: number) => ({ '--enter-delay': `${ms}ms` }) as CSSProperties;
 
 type Crumb = { label: string; href: string };
 
@@ -16,7 +18,7 @@ type Props = {
 /** En-tête commun aux pages intérieures. */
 export function PageHeader({ eyebrow, title, lead, breadcrumb, children }: Props) {
   return (
-    <header className={styles.header}>
+    <header className={`section--dark ${styles.header}`}>
       <div className={`container ${styles.inner}`}>
         {breadcrumb && breadcrumb.length > 0 ? (
           <nav aria-label="Fil d’Ariane" className={styles.breadcrumb}>
@@ -43,10 +45,20 @@ export function PageHeader({ eyebrow, title, lead, breadcrumb, children }: Props
           </nav>
         ) : null}
 
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className={`display ${styles.title}`}>{title}</h1>
-        {lead ? <p className={`lead ${styles.lead}`}>{lead}</p> : null}
-        {children ? <div className={styles.extra}>{children}</div> : null}
+        <p className="eyebrow enter">{eyebrow}</p>
+        <h1 className={`display enter ${styles.title}`} style={delay(60)}>
+          {title}
+        </h1>
+        {lead ? (
+          <p className={`lead enter ${styles.lead}`} style={delay(120)}>
+            {lead}
+          </p>
+        ) : null}
+        {children ? (
+          <div className={`enter ${styles.extra}`} style={delay(180)}>
+            {children}
+          </div>
+        ) : null}
       </div>
     </header>
   );

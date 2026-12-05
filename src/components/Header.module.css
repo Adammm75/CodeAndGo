@@ -2,14 +2,24 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 245, 241, 0.94);
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur) var(--ease);
 }
 
+/* Le fond flouté est porté par un pseudo-élément : un backdrop-filter posé
+   sur l'en-tête lui-même en ferait le repère des éléments fixes, et le menu
+   mobile (position: fixed) serait rogné à la hauteur de la barre. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(245, 247, 251, 0.96);
+}
+
 @supports (backdrop-filter: blur(8px)) {
-  .header {
-    background: rgba(247, 245, 241, 0.86);
+  .header::before {
+    background: rgba(245, 247, 251, 0.86);
     backdrop-filter: blur(8px);
   }
 }

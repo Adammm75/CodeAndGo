@@ -6,11 +6,15 @@
 }
 
 .shot {
-  transition: transform var(--dur) var(--ease);
+  border-radius: var(--radius);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
 
 .card:hover .shot {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .body {

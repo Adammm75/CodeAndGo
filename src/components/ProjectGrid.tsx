@@ -1,6 +1,7 @@
 import type { Project } from '@/data/projects';
 
 import { ProjectCard } from './ProjectCard';
+import { Reveal } from './Reveal';
 import styles from './ProjectGrid.module.css';
 
 type Props = {
@@ -24,9 +25,13 @@ export function ProjectGrid({ projects, featureFirst = true }: Props) {
       {projects.map((project, index) => {
         const featured = featureFirst && index === 0;
         return (
-          <div key={project.slug} className={featured ? styles.featuredSlot : undefined}>
+          <Reveal
+            key={project.slug}
+            className={featured ? styles.featuredSlot : undefined}
+            delay={featured ? 0 : (index % 2) * 90}
+          >
             <ProjectCard project={project} featured={featured} />
-          </div>
+          </Reveal>
         );
       })}
     </div>

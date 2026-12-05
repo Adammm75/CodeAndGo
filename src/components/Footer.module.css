@@ -1,7 +1,6 @@
 .footer {
   padding-top: clamp(3rem, 6vw, 4.5rem);
-  background: var(--surface-2);
-  border-top: 1px solid var(--border);
+  background: #080c19;
 }
 
 .inner {
@@ -83,14 +82,18 @@
 }
 
 .link:hover {
-  color: var(--accent);
+  color: var(--highlight);
 }
 
 .contact {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
-  word-break: break-word;
+}
+
+.contact svg {
+  flex: none;
+  margin-top: 0.3em;
 }
 
 .area {
@@ -104,7 +107,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.5rem;
+  padding-block: 1.5rem calc(1.5rem + 64px);
   border-top: 1px solid var(--border);
 }
 

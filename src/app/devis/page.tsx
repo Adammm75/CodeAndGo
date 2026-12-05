@@ -67,12 +67,21 @@ export default function DevisPage() {
                 </ol>
 
                 <div className={styles.direct}>
-                  <h3 className={styles.directTitle}>Vous préférez appeler ?</h3>
+                  <h3 className={styles.directTitle}>Vous préférez échanger directement ?</h3>
                   <a href={site.contact.phoneHref} className={styles.directLink}>
                     {site.contact.phone}
                   </a>
                   <a href={site.contact.emailHref} className={styles.directLink}>
-                    {site.contact.email}
+                    {site.contact.email.split('@')[0]}@<wbr />
+                    {site.contact.email.split('@')[1]}
+                  </a>
+                  <a
+                    href={site.contact.whatsappHref}
+                    className={styles.directLink}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    WhatsApp
                   </a>
                 </div>
 

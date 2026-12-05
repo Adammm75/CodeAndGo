@@ -81,9 +81,9 @@ export const plans: readonly Plan[] = [
 /** Conditions commerciales rappelées sous la grille, en une ligne chacune. */
 export const pricingTerms: readonly string[] = [
   'Devis gratuit et sans engagement',
-  'Paiement en 3 fois sans frais',
+  'Paiement possible en plusieurs fois',
   'Aucun frais caché en cours de projet',
 ];
 
 export const pricingDisclaimer =
-  'Les montants indiqués sont des points de départ, réglés en trois fois sans frais. Le tarif définitif dépend du périmètre retenu, du nombre de pages, des contenus à produire et des fonctionnalités ou intégrations nécessaires. Chaque devis est établi après un échange, gratuitement et sans engagement.';
+  'Les montants indiqués sont des points de départ, avec un paiement possible en plusieurs fois. Le tarif définitif dépend du périmètre retenu, du nombre de pages, des contenus à produire et des fonctionnalités ou intégrations nécessaires. Chaque devis est établi après un échange, gratuitement et sans engagement.';

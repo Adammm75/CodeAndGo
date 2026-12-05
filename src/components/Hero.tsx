@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 
 import { plans } from '@/data/pricing';
@@ -10,22 +11,33 @@ import styles from './Hero.module.css';
 
 export function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={`section--dark ${styles.hero}`} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <p className="badge-dot">{site.availability}</p>
+          <p className="badge-dot enter">{site.availability}</p>
 
-          <h1 id="hero-title" className={`display ${styles.title}`}>
-            Des sites internet qui donnent envie de vous contacter.
+          <h1
+            id="hero-title"
+            className={`display enter ${styles.title}`}
+            style={{ '--enter-delay': '80ms' } as CSSProperties}
+          >
+            Des sites internet qui donnent <span className="accent-serif">envie</span> de vous
+            contacter.
           </h1>
 
-          <p className={`lead ${styles.intro}`}>
+          <p
+            className={`lead enter ${styles.intro}`}
+            style={{ '--enter-delay': '160ms' } as CSSProperties}
+          >
             CodeAndGo conçoit et développe des sites sur mesure pour les indépendants, les
             commerces et les PME : clairs, rapides, et pensés pour transformer une visite en
             demande de devis.
           </p>
 
-          <div className={styles.actions}>
+          <div
+            className={`enter ${styles.actions}`}
+            style={{ '--enter-delay': '240ms' } as CSSProperties}
+          >
             <Link href="/devis" className="btn btn--primary">
               Parler de mon projet
               <ArrowRight />
@@ -35,7 +47,10 @@ export function Hero() {
             </Link>
           </div>
 
-          <dl className={styles.facts}>
+          <dl
+            className={`enter ${styles.facts}`}
+            style={{ '--enter-delay': '320ms' } as CSSProperties}
+          >
             <div>
               <dt>Sites en ligne</dt>
               <dd>{projects.length}</dd>
@@ -51,7 +66,10 @@ export function Hero() {
           </dl>
         </div>
 
-        <figure className={styles.visual}>
+        <figure
+          className={`enter ${styles.visual}`}
+          style={{ '--enter-delay': '200ms' } as CSSProperties}
+        >
           <div className={`photo ${styles.photo}`}>
             <Image
               src="/images/atelier-bureau.webp"

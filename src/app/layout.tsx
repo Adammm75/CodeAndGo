@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Schibsted_Grotesk } from 'next/font/google';
+import { Inter, Playfair_Display, Schibsted_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { AnalyticsBridge } from '@/components/AnalyticsBridge';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
+import { RevealObserver } from '@/components/RevealObserver';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { site, siteUrl } from '@/data/site';
 import { organizationJsonLd } from '@/lib/seo';
 
@@ -25,6 +27,21 @@ const schibsted = Schibsted_Grotesk({
   weight: ['500', '600', '700'],
   variable: '--font-schibsted',
 });
+
+/* Serif du logotype : le nom de marque et les mots mis en avant. */
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  display: 'swap',
+  style: ['normal', 'italic'],
+  weight: ['500', '600'],
+  variable: '--font-playfair',
+});
+
+/* Pose la classe `js` avant le premier rendu pour préparer les apparitions.
+   Si le script principal ne se charge pas, la classe est retirée au bout de
+   2,5 s : le contenu ne reste jamais masqué. */
+const revealBootstrap =
+  "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},2500);";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -89,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f7f5f1',
+  themeColor: '#0b1020',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -97,7 +114,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${schibsted.variable}`}>
+    <html
+      lang="fr"
+      className={`${inter.variable} ${schibsted.variable} ${playfair.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealBootstrap }} />
+      </head>
       <body>
         <JsonLd data={organizationJsonLd()} />
         <a href="#contenu" className="skip-link">
@@ -111,6 +135,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
 
         <Footer />
+        <WhatsAppButton />
+        <RevealObserver />
         <AnalyticsBridge />
       </body>
     </html>

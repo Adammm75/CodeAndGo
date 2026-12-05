@@ -165,7 +165,7 @@
 }
 
 .nextTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.1rem, 2.2vw, 1.5rem);
   font-weight: 500;
   color: var(--text);

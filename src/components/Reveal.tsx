@@ -2,9 +2,9 @@ import type { CSSProperties, ElementType, ReactNode } from 'react';
 
 type Props = {
   children: ReactNode;
-  /** Conservé pour compatibilité : le contenu s'affiche sans animation. */
+  /** Conservé pour compatibilité : toutes les apparitions montent du bas. */
   from?: 'bottom' | 'left' | 'right' | 'scale';
-  /** Conservé pour compatibilité : ignoré. */
+  /** Retard en millisecondes, pour décaler les éléments d'une même rangée. */
   delay?: number;
   as?: ElementType;
   className?: string;
@@ -12,13 +12,16 @@ type Props = {
 };
 
 /**
- * Ancien bloc « révélé au scroll ». Le site n'anime plus l'apparition du
- * contenu : ce composant rend simplement l'élément demandé, pour ne pas avoir
- * à réécrire chaque page qui l'utilise.
+ * Bloc qui apparaît en fondu à son entrée dans l'écran. L'observation est
+ * faite une seule fois pour toute la page par `RevealObserver`.
  */
-export function Reveal({ children, as: Tag = 'div', className, style }: Props) {
+export function Reveal({ children, as: Tag = 'div', className, style, delay }: Props) {
+  const merged = delay
+    ? ({ ...style, '--reveal-delay': `${delay}ms` } as CSSProperties)
+    : style;
+
   return (
-    <Tag className={className} style={style}>
+    <Tag className={className ? `reveal ${className}` : 'reveal'} style={merged}>
       {children}
     </Tag>
   );

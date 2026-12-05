@@ -4,14 +4,15 @@ import Link from 'next/link';
 import { services } from '@/data/services';
 
 import { ArrowRight } from './Icons';
+import { Reveal } from './Reveal';
 import styles from './ServiceGrid.module.css';
 
 /** Les quatre prestations, chacune illustrée par une situation concrète. */
 export function ServiceGrid() {
   return (
     <ul className={styles.grid}>
-      {services.map((service) => (
-        <li key={service.slug} className={styles.item}>
+      {services.map((service, index) => (
+        <Reveal as="li" key={service.slug} className={styles.item} delay={(index % 2) * 90}>
           <article className={styles.card}>
             <div className={`photo ${styles.photo}`}>
               <Image
@@ -36,7 +37,7 @@ export function ServiceGrid() {
               </span>
             </div>
           </article>
-        </li>
+        </Reveal>
       ))}
     </ul>
   );

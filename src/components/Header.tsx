@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { mainNav, site } from '@/data/site';
 
 import { BrandLockup } from './BrandLockup';
-import { ArrowRight, Close, Menu } from './Icons';
+import { ArrowRight, Close, Menu, WhatsApp } from './Icons';
 import styles from './Header.module.css';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -168,6 +168,15 @@ export function Header() {
             Demander un devis
             <ArrowRight />
           </Link>
+          <a
+            href={site.contact.whatsappHref}
+            className="btn btn--whatsapp btn--block"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <WhatsApp />
+            Écrire sur WhatsApp
+          </a>
           <a href={site.contact.phoneHref} className={styles.panelContact}>
             {site.contact.phone}
           </a>

@@ -1,7 +1,7 @@
 .layout {
   display: grid;
   grid-template-columns: 1fr;
-  align-items: center;
+  align-items: start;
   gap: clamp(2rem, 5vw, 4rem);
 }
 

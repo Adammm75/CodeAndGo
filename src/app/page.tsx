@@ -8,6 +8,7 @@ import { Hero } from '@/components/Hero';
 import { ArrowRight } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PricingCards } from '@/components/PricingCards';
+import { Reveal } from '@/components/Reveal';
 import { ProcessTimeline } from '@/components/ProcessTimeline';
 import { ProjectGrid } from '@/components/ProjectGrid';
 import { SectionIntro } from '@/components/SectionIntro';
@@ -75,11 +76,11 @@ export default function HomePage() {
               title="Un site pensé pour vos clients, pas pour un concours de design."
             />
             <ol className={styles.points}>
-              {differentiators.map((item) => (
-                <li key={item.index} className={styles.point}>
+              {differentiators.map((item, index) => (
+                <Reveal as="li" key={item.index} className={styles.point} delay={index * 60}>
                   <h3 className="h4">{item.title}</h3>
                   <p>{item.text}</p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>
@@ -101,12 +102,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="methode-titre">
+      <section className="section section--dark" aria-labelledby="methode-titre">
         <div className="container">
           <SectionIntro
             id="methode-titre"
             eyebrow="Méthode"
-            title="Six étapes, sans zone d’ombre."
+            title={
+              <>
+                Six étapes, <span className="accent-serif">sans zone d’ombre.</span>
+              </>
+            }
             lead="Vous savez en permanence où en est le projet, ce qui vient d’être validé et ce qui vous sera demandé ensuite."
           />
           <ProcessTimeline />
