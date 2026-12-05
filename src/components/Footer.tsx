@@ -16,10 +16,10 @@ export function Footer() {
         <div className={styles.brand}>
           <BrandLockup variant="full" />
           <p className={styles.pitch}>
-            Agence web &amp; IA indépendante, spécialisée dans la création de sites internet
-            professionnels et performants.
+            Agence web &amp; IA indépendante : sites internet, applications mobiles,
+            automatisations, agents IA et référencement SEO &amp; GEO.
           </p>
-          <p className={styles.signature}>Création · Refonte · SEO</p>
+          <p className={styles.signature}>Web · Mobile · Automatisation · IA · SEO & GEO</p>
 
           <ul className={styles.socials}>
             {site.socials.map((social) => (

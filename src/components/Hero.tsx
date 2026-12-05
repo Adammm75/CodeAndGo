@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { plans } from '@/data/pricing';
 import { projects } from '@/data/projects';
+import { services } from '@/data/services';
 import { site } from '@/data/site';
 
 import { ArrowRight } from './Icons';
@@ -21,18 +22,32 @@ export function Hero() {
             className={`display enter ${styles.title}`}
             style={{ '--enter-delay': '80ms' } as CSSProperties}
           >
-            Des sites internet qui donnent <span className="accent-serif">envie</span> de vous
-            contacter.
+            Des sites, des apps et des IA qui <span className="accent-serif">travaillent</span>{' '}
+            pour vous.
           </h1>
 
           <p
             className={`lead enter ${styles.intro}`}
             style={{ '--enter-delay': '160ms' } as CSSProperties}
           >
-            CodeAndGo conçoit et développe des sites sur mesure pour les indépendants, les
-            commerces et les PME : clairs, rapides, et pensés pour transformer une visite en
-            demande de devis.
+            CodeAndGo crée des sites internet et des applications mobiles, automatise vos tâches
+            répétitives avec l’IA et vous rend visible sur Google comme dans les réponses de
+            ChatGPT. Pour les indépendants, les commerces et les PME.
           </p>
+
+          <ul
+            className={`enter ${styles.offers}`}
+            style={{ '--enter-delay': '200ms' } as CSSProperties}
+            aria-label="Nos expertises"
+          >
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}`} className={styles.offer}>
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           <div
             className={`enter ${styles.actions}`}
@@ -52,12 +67,12 @@ export function Hero() {
             style={{ '--enter-delay': '320ms' } as CSSProperties}
           >
             <div>
-              <dt>Sites en ligne</dt>
+              <dt>Projets en ligne</dt>
               <dd>{projects.length}</dd>
             </div>
             <div>
-              <dt>Interlocuteur</dt>
-              <dd>Un seul</dd>
+              <dt>Expertises</dt>
+              <dd>{services.length}</dd>
             </div>
             <div>
               <dt>À partir de</dt>

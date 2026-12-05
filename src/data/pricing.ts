@@ -57,20 +57,21 @@ export const plans: readonly Plan[] = [
   {
     slug: 'sur-mesure',
     name: 'Sur mesure',
-    audience: 'E-commerce, refonte complexe, application métier ou intégration IA.',
+    audience: 'E-commerce, application mobile, automatisation, agent IA ou refonte SEO & GEO.',
     // Aucun montant affiché : le périmètre varie trop pour qu'un chiffre de
     // départ soit honnête, et un gros nombre isolé décourage avant l'échange.
     priceFrom: null,
     priceNote: 'Chiffré ensemble après un premier échange, sans engagement',
     delay: 'À définir au cadrage',
     summary:
-      'Un projet cadré spécifiquement : boutique en ligne, migration à fort enjeu SEO ou automatisation assistée par IA.',
+      'Un projet cadré spécifiquement : boutique en ligne, application iOS et Android, automatisations n8n, Make ou Power Automate, agent IA ou stratégie SEO & GEO.',
     includes: [
       'Atelier de cadrage et périmètre écrit',
-      'Boutique en ligne ou fonctionnalités métier',
-      'Refonte avec plan de redirections',
+      'Boutique en ligne ou application mobile',
+      'Automatisations n8n, Make ou Power Automate',
+      'Agents IA encadrés et documentés',
+      'Référencement SEO & GEO, refonte',
       'Intégrations tierces (paiement, CRM, API)',
-      'Solutions IA encadrées et documentées',
       'Recette structurée avant mise en ligne',
       'Accompagnement et évolutions planifiées',
     ],

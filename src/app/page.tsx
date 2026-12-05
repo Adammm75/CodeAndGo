@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { AiSpotlight } from '@/components/AiSpotlight';
 import { FaqList } from '@/components/FaqList';
 import { FinalCta } from '@/components/FinalCta';
 import { FounderSection } from '@/components/FounderSection';
@@ -54,8 +55,12 @@ export default function HomePage() {
           <SectionIntro
             id="services-titre"
             eyebrow="Services"
-            title="Quatre façons de faire avancer votre projet."
-            lead="Chaque prestation répond à une situation précise. Choisissez celle qui ressemble le plus à la vôtre."
+            title={
+              <>
+                Six expertises, <span className="accent-serif">un seul interlocuteur.</span>
+              </>
+            }
+            lead="Du site vitrine à l’agent IA, chaque prestation répond à une situation précise. Choisissez celle qui ressemble le plus à la vôtre."
             aside={
               <Link href="/services" className="link-arrow">
                 Toutes les prestations
@@ -66,6 +71,8 @@ export default function HomePage() {
           <ServiceGrid />
         </div>
       </section>
+
+      <AiSpotlight />
 
       <section className="section section--sand" aria-labelledby="pourquoi-titre">
         <div className={`container ${styles.why}`}>
