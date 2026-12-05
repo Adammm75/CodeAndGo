@@ -21,7 +21,7 @@
   padding: clamp(1.4rem, 3vw, 1.9rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(165deg, var(--surface-2), var(--surface));
+  background: var(--surface);
 }
 
 .asideTitle {

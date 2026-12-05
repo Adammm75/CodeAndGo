@@ -11,11 +11,17 @@ export type Service = {
   readonly intro: string;
   readonly deliverables: readonly string[];
   readonly approach: readonly { readonly title: string; readonly text: string }[];
+  /** Photographie d'illustration (1600 x 1062). */
+  readonly image: { readonly src: string; readonly alt: string };
 };
 
 export const services: readonly Service[] = [
   {
     slug: 'sites-web',
+    image: {
+      src: '/images/boulangerie.webp',
+      alt: 'Un boulanger consulte le site de sa boutique sur une tablette, derrière son comptoir.',
+    },
     index: '01',
     title: 'Sites web',
     promise: 'Un site vitrine qui explique votre métier et déclenche la prise de contact.',
@@ -52,6 +58,10 @@ export const services: readonly Service[] = [
   },
   {
     slug: 'e-commerce',
+    image: {
+      src: '/images/e-commerce.webp',
+      alt: 'Des mains emballent un vêtement dans un carton d’expédition, à côté d’un ordinateur ouvert sur une commande.',
+    },
     index: '02',
     title: 'E-commerce',
     promise: 'Une boutique en ligne lisible, rassurante et pensée pour aller jusqu’au paiement.',
@@ -88,6 +98,10 @@ export const services: readonly Service[] = [
   },
   {
     slug: 'seo-refonte',
+    image: {
+      src: '/images/refonte.webp',
+      alt: 'Deux personnes annotent au stylo rouge des maquettes de pages imprimées.',
+    },
     index: '03',
     title: 'SEO & refonte',
     promise: 'Remettre à niveau un site existant sans perdre ce qu’il a déjà gagné.',
@@ -123,6 +137,10 @@ export const services: readonly Service[] = [
   },
   {
     slug: 'solutions-ia',
+    image: {
+      src: '/images/ia-correction.webp',
+      alt: 'Bureau d’enseignant : copies corrigées, téléphone qui enregistre une note vocale et tableau de bord sur l’ordinateur.',
+    },
     index: '04',
     title: 'Solutions IA',
     promise: 'Intégrer l’IA là où elle fait gagner du temps, et nulle part ailleurs.',

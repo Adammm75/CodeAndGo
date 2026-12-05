@@ -94,8 +94,8 @@
 .toComplete {
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius);
-  border: 1px dashed rgba(146, 80, 255, 0.4);
-  background: rgba(146, 80, 255, 0.06);
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
   font-size: 0.88rem !important;
   line-height: 1.6 !important;
   color: var(--muted) !important;

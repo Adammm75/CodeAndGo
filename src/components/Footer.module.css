@@ -1,7 +1,6 @@
 .footer {
-  position: relative;
   padding-top: clamp(3rem, 6vw, 4.5rem);
-  background: var(--bg-deep);
+  background: var(--surface-2);
   border-top: 1px solid var(--border);
 }
 
@@ -12,8 +11,6 @@
   padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
 
-/* --- Bloc marque --- */
-
 .brand {
   display: flex;
   flex-direction: column;
@@ -23,117 +20,96 @@
 }
 
 .pitch {
-  font-size: 0.92rem;
-  line-height: 1.62;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--muted);
   max-width: 44ch;
   text-wrap: pretty;
 }
 
 .signature {
-  font-size: 0.7rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--muted-dim);
 }
 
 .socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.5rem 1.25rem;
 }
 
 .social {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  font-size: 0.82rem;
-  color: var(--muted);
-  transition:
-    color 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    background-color 0.3s var(--ease);
+  gap: 0.3rem;
+  min-height: 32px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .social:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-  background: var(--glass-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
-
-/* --- Colonnes de liens --- */
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 2rem;
 }
 
 .column {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  min-width: 0;
 }
 
 .columnTitle {
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--muted-dim);
 }
 
 .links {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .link {
-  display: inline-block;
-  font-size: 0.9rem;
-  color: var(--muted);
-  transition: color 0.3s var(--ease);
+  font-size: 0.94rem;
+  color: var(--text);
 }
 
 .link:hover {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
-/* Grille plutôt que flex : la colonne de texte peut se réduire sous sa
-   largeur intrinsèque, ce qui permet à une adresse e-mail longue de passer à
-   la ligne au lieu d'élargir le document. */
 .contact {
-  display: inline-grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  gap: 0.5rem;
+  word-break: break-word;
 }
 
 .area {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--muted-dim);
 }
 
-/* --- Bandeau bas --- */
-
 .bottom {
   display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
   padding-block: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
 .copy {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--muted-dim);
 }
 
@@ -144,49 +120,25 @@
 }
 
 .legalLink {
-  font-size: 0.8rem;
-  color: var(--muted-dim);
-  transition: color 0.3s var(--ease);
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .legalLink:hover {
-  color: var(--muted);
+  color: var(--text);
 }
 
 @media (min-width: 900px) {
   .inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-  }
-
-  .bottom {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   }
 }
 
-/* Au doigt, les listes de liens du pied de page deviennent des cibles pleines. */
 @media (pointer: coarse) {
-  .links {
-    gap: 0.15rem;
-  }
-
-  .link {
-    padding-block: 0.6rem;
-  }
-
-  .social {
-    min-height: 44px;
-    align-items: center;
-  }
-
-  .legal {
-    gap: 0.15rem 1.25rem;
-  }
-
+  .link,
   .legalLink {
-    display: inline-block;
-    padding-block: 0.7rem;
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
   }
 }

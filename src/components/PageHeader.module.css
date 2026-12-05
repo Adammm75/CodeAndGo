@@ -1,82 +1,63 @@
 .header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem));
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  background: radial-gradient(ellipse 110% 70% at 50% -20%, rgba(52, 120, 255, 0.14), transparent 62%);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--border);
 }
 
-.halo {
-  width: 520px;
-  height: 520px;
-  top: -32%;
-  right: -12%;
-  opacity: 0.3;
-}
-
 .inner {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.05rem;
+  gap: 1rem;
 }
 
 .breadcrumb {
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.75rem;
 }
 
 .crumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.78rem;
+  gap: 0.4rem;
+  font-size: 0.85rem;
 }
 
 .crumb {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .crumbLink {
-  color: var(--muted-dim);
-  transition: color 0.3s var(--ease);
-}
-
-.crumbLink:hover {
-  color: var(--cyan);
-}
-
-.crumbSep {
-  color: rgba(255, 255, 255, 0.18);
-}
-
-.crumbCurrent {
   color: var(--muted);
 }
 
+.crumbLink:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.crumbSep {
+  color: var(--muted-dim);
+}
+
+.crumbCurrent {
+  color: var(--text);
+}
+
 .title {
-  font-size: clamp(2.2rem, 5.8vw, 4.2rem);
   max-width: 20ch;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
 }
 
 .lead {
-  max-width: 58ch;
+  max-width: 62ch;
 }
 
 .extra {
-  margin-top: 0.6rem;
-}
-
-/* Fil d'Ariane : 21 px de haut, c'est en dessous de ce que l'on vise au doigt.
-   Le pas de la liste est reduit pour que l'ensemble ne s'etire pas. */
-@media (pointer: coarse) {
-  .crumbLink {
-    display: inline-block;
-    padding-block: 0.6rem;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
 }

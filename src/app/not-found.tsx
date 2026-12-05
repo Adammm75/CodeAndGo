@@ -8,8 +8,6 @@ import styles from './status.module.css';
 export default function NotFound() {
   return (
     <section className={styles.screen} aria-labelledby="notfound-titre">
-      <div className="grid-lines" aria-hidden="true" />
-      <span className={`halo halo--violet ${styles.halo}`} aria-hidden="true" />
 
       <div className={`container ${styles.inner}`}>
         <p className={styles.code} aria-hidden="true">

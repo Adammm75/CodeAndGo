@@ -24,7 +24,8 @@
   padding: 6px;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 10px 30px -18px rgba(2, 4, 10, 1);
+  box-shadow: none;
+  border: 1px solid var(--border);
 }
 
 .code {

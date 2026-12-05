@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Réalisations',
   description:
-    'Sites en ligne conçus par CodeAndGo : auto-école, plateforme éducative et boutique de mode. Chaque projet est consultable directement.',
+    'Sites en ligne conçus par CodeAndGo : auto-école, entreprise de nettoyage, torréfacteur, plateforme éducative et boutique de mode. Chaque projet est consultable directement.',
   path: '/realisations',
 });
 

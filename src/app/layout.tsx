@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Inter, Schibsted_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { AnalyticsBridge } from '@/components/AnalyticsBridge';
-import { BrandIntro } from '@/components/BrandIntro';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
-import { MotionDirector } from '@/components/MotionDirector';
 import { site, siteUrl } from '@/data/site';
 import { organizationJsonLd } from '@/lib/seo';
 
@@ -21,11 +19,11 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const playfair = Playfair_Display({
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['500', '600'],
-  variable: '--font-playfair',
+  weight: ['500', '600', '700'],
+  variable: '--font-schibsted',
 });
 
 export const metadata: Metadata = {
@@ -91,26 +89,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050810',
-  colorScheme: 'dark',
+  themeColor: '#f7f5f1',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable}`}>
-      <head>
-        {/* Sans JavaScript, les blocs à révéler doivent rester visibles. */}
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
-        </noscript>
-      </head>
+    <html lang="fr" className={`${inter.variable} ${schibsted.variable}`}>
       <body>
         <JsonLd data={organizationJsonLd()} />
-        <BrandIntro />
-        <MotionDirector />
-
         <a href="#contenu" className="skip-link">
           Aller au contenu principal
         </a>

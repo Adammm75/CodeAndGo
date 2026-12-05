@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { site } from '@/data/site';
 
 import { ArrowRight, Mail, Phone } from './Icons';
-import { Reveal } from './Reveal';
 import styles from './FounderSection.module.css';
 
 const commitments = [
@@ -17,55 +16,48 @@ const commitments = [
 export function FounderSection() {
   return (
     <div className={styles.layout}>
-      <Reveal from="left" className={styles.portrait}>
-        <div className={styles.frame} data-anim>
+      <figure className={styles.portrait}>
+        <div className={`photo ${styles.frame}`}>
           <Image
-            src={site.brand.circle}
-            alt={`Logo ${site.name}`}
-            width={420}
-            height={420}
+            src="/images/studio.webp"
+            alt="Le studio : un grand bureau en bois face aux fenêtres, des croquis de sites épinglés au mur."
+            width={1600}
+            height={905}
             className={styles.image}
-            sizes="(max-width: 900px) 60vw, 380px"
+            sizes="(max-width: 900px) 100vw, 50vw"
           />
-          <span className={styles.ring} aria-hidden="true" />
         </div>
-
-        <div className={styles.identity}>
-          <p className={styles.name}>{site.founder.name}</p>
-          <p className={styles.role}>{site.founder.role}</p>
-          <p className={styles.roleSecondary}>{site.founder.secondaryRole}</p>
-        </div>
-      </Reveal>
+        <figcaption className={styles.identity}>
+          <span className={styles.name}>{site.founder.name}</span>
+          <span className={styles.role}>
+            {site.founder.role} · {site.founder.secondaryRole}
+          </span>
+        </figcaption>
+      </figure>
 
       <div className={styles.content}>
-        <Reveal as="p" className="eyebrow">
-          Le studio
-        </Reveal>
+        <p className="eyebrow">Le studio</p>
 
-        <Reveal delay={80}>
-          <h2 className={`h2 ${styles.title}`}>
-            Une structure indépendante,
-            <br />
-            <span className="gradient-text">pilotée par une seule personne.</span>
-          </h2>
-        </Reveal>
+        <h2 className={`h2 ${styles.title}`}>
+          Une structure indépendante, <span className="gradient-text">pilotée par une seule personne.</span>
+        </h2>
 
-        <Reveal as="p" delay={150} className={`lead ${styles.lead}`}>
+        <p className={`lead ${styles.lead}`}>
           CodeAndGo est une agence web et IA indépendante fondée par {site.founder.name},
           développeur web full stack. Pas de chaîne d’intermédiaires : la personne qui conçoit
           votre site est celle qui le développe, le met en ligne et vous en explique le
           fonctionnement.
-        </Reveal>
+        </p>
 
-        <Reveal as="ul" delay={210} className={styles.commitments}>
+        <ul className={styles.commitments}>
           {commitments.map((item) => (
             <li key={item} className={styles.commitment}>
               {item}
             </li>
           ))}
-        </Reveal>
+        </ul>
 
-        <Reveal delay={280} className={styles.actions}>
+        <div className={styles.actions}>
           <Link href="/a-propos" className="btn btn--ghost btn--sm">
             En savoir plus
             <ArrowRight />
@@ -78,7 +70,7 @@ export function FounderSection() {
             <Mail />
             {site.contact.email}
           </a>
-        </Reveal>
+        </div>
       </div>
     </div>
   );

@@ -22,8 +22,8 @@ export type Project = {
   readonly context: string;
   readonly answer: readonly string[];
   readonly tech: readonly string[];
-  /** Capture du site publié, servie en devanture. `null` = maquette CSS. */
-  readonly image: string | null;
+  /** Capture du site publié (1600 x 1000). */
+  readonly image: string;
   /** Aperçu flouté minuscule (16x10) encodé en base64, pour éviter le trou blanc. */
   readonly blur: string;
   /** Adresse publique du site en ligne. `null` pour un concept interne. */
@@ -32,10 +32,6 @@ export type Project = {
   readonly host: string | null;
   /** true = concept interne, affiché comme tel. */
   readonly demo: boolean;
-  /** Palette d'accent utilisée par le mockup CSS. */
-  readonly accent: 'cyan' | 'blue' | 'violet';
-  /** Type de maquette dessinée en CSS pour la vignette. */
-  readonly mockup: 'landing' | 'shop' | 'dashboard' | 'editorial';
 };
 
 export const projects: readonly Project[] = [
@@ -43,7 +39,7 @@ export const projects: readonly Project[] = [
     slug: 'b2d-conduite',
     image: '/realisations/b2d-conduite.webp',
     blur:
-      'data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAoAAwBSJYwCdAEKpDHyYAAA/ukDm7PsECkRwK3QwmqvIWlJD4r/AAA=',
+      'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAoAA4BaJZACdAEQatw1k0AA/rhF+VS8FRY2BP6rj7yjWFm7P0CGD6oesxj+cUtDt9Iu8UYFr9cmExCZOO91SGIv2X4o7TDt/horbXKtsCdvC3ZqR8QGK2QPN6vXQDDgAA==',
     title: 'B2D Conduite',
     category: 'Site vitrine',
     year: '2026',
@@ -61,8 +57,52 @@ export const projects: readonly Project[] = [
     url: 'https://b2-d-conduite-auto-ecole-tihj.vercel.app/',
     host: 'b2-d-conduite-auto-ecole-tihj.vercel.app',
     demo: false,
-    accent: 'cyan',
-    mockup: 'landing',
+  },
+  {
+    slug: 'dao-cleaning',
+    image: '/realisations/dao-cleaning.webp',
+    blur:
+      'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAoAA4BaJQBOj+ADA03ZLgUBEAD+8hZcATKnY+bH2VMdJeIYm4HnLn3GGEjsyGyA9XPb4HV/5pVc2qvA/7IPvMuCLYmrPCwwJniM1R0pkjgA',
+    title: 'DAO Cleaning',
+    category: 'Site vitrine',
+    year: '2026',
+    summary:
+      'Le site d’une entreprise de nettoyage parisienne, pensé pour qu’un gestionnaire de bureaux ou un hôte Airbnb obtienne un devis en quelques clics.',
+    context:
+      'Une entreprise de nettoyage active à Paris et en petite couronne, avec des clients très différents : bureaux, restaurants, copropriétés, logements en courte durée, fins de chantier. Chacun arrive avec sa propre question — le prix, la fréquence, la confiance dans la personne qui aura les clés.',
+    answer: [
+      'Deux portes d’entrée dès l’accueil : les locaux professionnels d’un côté, la location courte durée de l’autre, chacune avec son propre argumentaire.',
+      'Un devis qui démarre en dix secondes : type de local et fréquence choisis directement sur la page d’accueil, avant même d’avoir à se présenter.',
+      'Huit formules affichées avec un prix de départ quand il existe, pour que le visiteur se situe sans attendre un rappel.',
+      'Des preuves issues du terrain plutôt que des images de banque : vidéos d’intervention, photos avant / après, engagements écrits et avis Google.',
+    ],
+    tech: ['Next.js', 'Devis en ligne', 'WhatsApp', 'SEO local'],
+    url: 'https://www.daocleaning.fr/',
+    host: 'daocleaning.fr',
+    demo: false,
+  },
+  {
+    slug: 'baak-cafe',
+    image: '/realisations/baak-cafe.webp',
+    blur:
+      'data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAoAA4BaJZQAAxamVdjz4AAA/vavm583D7MMw8syjrl4CMF+aaQrmE+Dod88ch9MuSylgNruu6sInAA=',
+    title: 'Baak Café',
+    category: 'E-commerce',
+    year: '2026',
+    summary:
+      'La boutique d’un torréfacteur parisien qui vend aux cafés, hôtels et restaurants comme aux particuliers, avec un seul catalogue et deux grilles de prix.',
+    context:
+      'Une maison parisienne fondée en 2009 qui fournit les comptoirs de la capitale et vend aussi ses paquets aux particuliers. Deux publics, deux façons d’acheter — au kilo et hors taxes pour un restaurant, au paquet et toutes taxes comprises pour la maison — qui devaient cohabiter sans se gêner.',
+    answer: [
+      'Un sélecteur Particulier / Pro (HT) dans l’en-tête : le même catalogue bascule entre les prix TTC et les tarifs professionnels hors taxes.',
+      'Une carte de cinq cafés présentée comme au comptoir : composition, profil en bouche et prix au kilo, lisibles d’un coup d’œil.',
+      'Un parcours dédié aux établissements, avec l’offre de bienvenue, les machines et un contact direct sur WhatsApp.',
+      'Un récit court de la torréfaction — grains, cuisson, emballage — pour justifier le prix sans ralentir l’achat.',
+    ],
+    tech: ['Next.js', 'Boutique en ligne', 'Tarifs pro HT', 'WhatsApp'],
+    url: 'https://baak-cafe-site-internet.vercel.app/',
+    host: 'baak-cafe-site-internet.vercel.app',
+    demo: false,
   },
   {
     slug: 'logbook',
@@ -86,8 +126,6 @@ export const projects: readonly Project[] = [
     url: 'https://www.logbook.education/',
     host: 'logbook.education',
     demo: false,
-    accent: 'violet',
-    mockup: 'dashboard',
   },
   {
     slug: 'maivana-editions',
@@ -111,8 +149,6 @@ export const projects: readonly Project[] = [
     url: 'https://maivana-boutique-fisk.vercel.app/editions',
     host: 'maivana-boutique-fisk.vercel.app',
     demo: false,
-    accent: 'blue',
-    mockup: 'shop',
   },
 ];
 

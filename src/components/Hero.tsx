@@ -1,42 +1,29 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
+import { plans } from '@/data/pricing';
+import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 
-import { HeroVisual } from './HeroVisual';
 import { ArrowRight } from './Icons';
-import { ScrollHint } from './ScrollHint';
 import styles from './Hero.module.css';
-
-const expertises = [
-  { label: 'Sites web', href: '/services/sites-web' },
-  { label: 'E-commerce', href: '/services/e-commerce' },
-  { label: 'SEO & refonte', href: '/services/seo-refonte' },
-  { label: 'Solutions IA', href: '/services/solutions-ia' },
-];
 
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className="grid-lines" aria-hidden="true" />
-      <span className={`halo halo--cyan ${styles.haloLeft}`} aria-hidden="true" />
-      <span className={`halo halo--violet ${styles.haloRight}`} aria-hidden="true" />
-      <span className={styles.ghost} aria-hidden="true">
-        CONVAINCRE
-      </span>
-
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <p className={`badge-dot ${styles.badge}`}>{site.availability}</p>
-
-          <p className={styles.label}>{site.tagline}</p>
+          <p className="badge-dot">{site.availability}</p>
 
           <h1 id="hero-title" className={`display ${styles.title}`}>
-            Votre site web,
-            <br />
-            <span className="gradient-text">conçu pour convaincre.</span>
+            Des sites internet qui donnent envie de vous contacter.
           </h1>
 
-          <p className={`lead ${styles.intro}`}>{site.intro}</p>
+          <p className={`lead ${styles.intro}`}>
+            CodeAndGo conçoit et développe des sites sur mesure pour les indépendants, les
+            commerces et les PME : clairs, rapides, et pensés pour transformer une visite en
+            demande de devis.
+          </p>
 
           <div className={styles.actions}>
             <Link href="/devis" className="btn btn--primary">
@@ -44,28 +31,42 @@ export function Hero() {
               <ArrowRight />
             </Link>
             <Link href="/realisations" className="btn btn--ghost">
-              Voir nos réalisations
+              Voir les réalisations
             </Link>
           </div>
 
-          <ul className={styles.expertises}>
-            {expertises.map((item, index) => (
-              <li key={item.href} style={{ '--i': index } as React.CSSProperties}>
-                <Link href={item.href} className={styles.expertise}>
-                  <span className={styles.expertiseDot} aria-hidden="true" />
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <dl className={styles.facts}>
+            <div>
+              <dt>Sites en ligne</dt>
+              <dd>{projects.length}</dd>
+            </div>
+            <div>
+              <dt>Interlocuteur</dt>
+              <dd>Un seul</dd>
+            </div>
+            <div>
+              <dt>À partir de</dt>
+              <dd>{plans[0]?.priceFrom}</dd>
+            </div>
+          </dl>
         </div>
 
-        <div className={styles.visual}>
-          <HeroVisual />
-        </div>
+        <figure className={styles.visual}>
+          <div className={`photo ${styles.photo}`}>
+            <Image
+              src="/images/atelier-bureau.webp"
+              alt="Bureau de travail baigné de lumière : un ordinateur ouvert sur une maquette de site et un carnet de croquis."
+              width={1280}
+              height={1600}
+              priority
+              sizes="(max-width: 900px) 100vw, 480px"
+            />
+          </div>
+          <figcaption className="photo-caption">
+            Chaque site part d’un carnet de croquis, pas d’un modèle acheté.
+          </figcaption>
+        </figure>
       </div>
-
-      <ScrollHint target="services" label="Découvrir" />
     </section>
   );
 }

@@ -14,7 +14,7 @@ export function PricingCards() {
           <Reveal
             key={plan.slug}
             delay={index * 90}
-            className={`${styles.slot} ${plan.recommended ? styles.slotRecommended : ''}`}
+            className={styles.slot}
           >
             <article className={`${styles.card} ${plan.recommended ? styles.recommended : ''}`}>
               {plan.recommended ? <p className={styles.flag}>Le plus demandé</p> : null}
