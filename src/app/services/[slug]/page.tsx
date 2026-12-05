@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -80,6 +81,15 @@ export default async function ServiceDetailPage({ params }: Params) {
         <div className="container">
           <div className={styles.layout}>
             <div className={styles.main}>
+              <figure className={`photo ${styles.cover}`}>
+                <Image
+                  src={service.image.src}
+                  alt={service.image.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1000px) 720px, 100vw"
+                />
+              </figure>
               <Reveal as="p" className={styles.intro}>
                 {service.intro}
               </Reveal>

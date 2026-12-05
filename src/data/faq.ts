@@ -7,15 +7,15 @@ export type FaqItem = {
 export const faq: readonly FaqItem[] = [
   {
     id: 'delais',
-    question: 'Combien de temps faut-il pour créer mon site ?',
+    question: 'Combien de temps faut-il pour réaliser mon projet ?',
     answer:
-      'Comptez deux à trois semaines pour un site vitrine concis, et trois à cinq semaines pour un site multi-pages. Le délai réel dépend surtout de la disponibilité de vos contenus : textes, photos et informations légales. Un projet e-commerce ou une refonte à fort enjeu SEO se planifie au cas par cas, après un atelier de cadrage.',
+      'Le délai dépend du périmètre et surtout de la disponibilité de vos contenus : textes, photos et informations légales. Il est fixé ensemble et inscrit dans le devis avant le démarrage. Un projet e-commerce ou une refonte à fort enjeu SEO se planifie au cas par cas, après un atelier de cadrage.',
   },
   {
     id: 'paiement',
     question: 'Comment se déroule le paiement ?',
     answer:
-      'Le devis est gratuit et sans engagement : vous ne payez rien tant que le périmètre n’est pas écrit et validé par vos soins. Le montant est ensuite réglé en trois fois sans frais — un tiers à la commande, un tiers à la validation de la maquette, le solde à la mise en ligne. Aucun poste n’apparaît en cours de route : ce qui n’est pas dans le devis fait l’objet d’un avenant chiffré à l’avance.',
+      'Le devis est gratuit et sans engagement : vous ne payez rien tant que le périmètre n’est pas écrit et validé par vos soins. Le montant peut ensuite être réglé en plusieurs fois, par exemple un tiers à la commande, un tiers à la validation de la maquette et le solde à la mise en ligne. Aucun poste n’apparaît en cours de route : ce qui n’est pas dans le devis fait l’objet d’un avenant chiffré à l’avance.',
   },
   {
     id: 'contenus',
@@ -48,10 +48,28 @@ export const faq: readonly FaqItem[] = [
       'Pas nécessairement. La première étape est un audit : si la base technique est saine, une remise à niveau ciblée suffit parfois. Si une refonte s’impose, les pages qui apportent déjà du trafic sont inventoriées et protégées par un plan de redirections écrit avant le début des travaux.',
   },
   {
-    id: 'ia',
-    question: 'À quoi sert concrètement l’IA sur un site ?',
+    id: 'automatisation',
+    question: 'Quelles tâches peut-on automatiser, et avec quels outils ?',
     answer:
-      'À automatiser une tâche répétitive et identifiable : trier des demandes entrantes, résumer des documents, alimenter une recherche interne ou pré-qualifier un formulaire. L’IA n’est ajoutée que si elle fait gagner du temps de façon mesurable, avec un périmètre écrit, des garde-fous et une validation humaine sur tout ce qui sort côté client.',
+      'Toute tâche répétitive qui suit une règle : copier les demandes du site dans un CRM, relancer un devis resté sans réponse, classer les factures reçues par e-mail, générer un document, prévenir une équipe. Selon vos logiciels et vos contraintes de données, j’utilise n8n, Make, Power Automate ou Zapier, avec des étapes d’IA pour trier, résumer ou rédiger quand c’est utile.',
+  },
+  {
+    id: 'agents',
+    question: 'Qu’est-ce qu’un agent IA peut faire pour mon entreprise ?',
+    answer:
+      'Répondre aux questions fréquentes de vos clients sur votre site ou WhatsApp, qualifier une demande de devis, prendre un rendez-vous, préparer un dossier ou rechercher une information dans vos documents. Ses limites sont écrites à l’avance : ce qu’il peut dire, ce qu’il doit refuser, et le moment où il vous passe la main.',
+  },
+  {
+    id: 'geo',
+    question: 'Qu’est-ce que le GEO, et en quoi diffère-t-il du SEO ?',
+    answer:
+      'Le SEO vise les résultats de Google. Le GEO (Generative Engine Optimization) vise les réponses rédigées par les IA comme ChatGPT, Perplexity, Gemini ou les aperçus IA de Google. Les deux reposent sur un site rapide et bien structuré ; le GEO ajoute des contenus clairs, précis et faciles à citer, et des informations cohérentes partout où votre entreprise apparaît en ligne.',
+  },
+  {
+    id: 'application',
+    question: 'Faut-il une application mobile, ou un site suffit-il ?',
+    answer:
+      'Un site bien conçu suffit souvent. Une application se justifie quand vos clients reviennent souvent faire le même geste — réserver, commander, suivre une commande, cumuler des points — ou quand vous avez besoin des notifications, de l’appareil photo ou d’un usage hors connexion. Nous tranchons cette question ensemble au cadrage, avant tout devis.',
   },
   {
     id: 'apres',

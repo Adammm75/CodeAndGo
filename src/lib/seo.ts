@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { services } from '@/data/services';
 import { site, siteUrl } from '@/data/site';
 
 type PageMetaInput = {
@@ -85,6 +86,20 @@ export function organizationJsonLd() {
     parentOrganization: { '@id': `${siteUrl}/#organization` },
     address: { '@type': 'PostalAddress', addressCountry: 'FR' },
     areaServed: { '@type': 'Country', name: 'France' },
+    knowsAbout: services.flatMap((service) => [service.title, ...(service.tools ?? [])]),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Prestations',
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.promise,
+          url: `${siteUrl}/services/${service.slug}`,
+        },
+      })),
+    },
   };
 
   const website = {

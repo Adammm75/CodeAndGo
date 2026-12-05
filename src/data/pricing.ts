@@ -57,20 +57,21 @@ export const plans: readonly Plan[] = [
   {
     slug: 'sur-mesure',
     name: 'Sur mesure',
-    audience: 'E-commerce, refonte complexe, application métier ou intégration IA.',
+    audience: 'E-commerce, application mobile, automatisation, agent IA ou refonte SEO & GEO.',
     // Aucun montant affiché : le périmètre varie trop pour qu'un chiffre de
     // départ soit honnête, et un gros nombre isolé décourage avant l'échange.
     priceFrom: null,
     priceNote: 'Chiffré ensemble après un premier échange, sans engagement',
     delay: 'À définir au cadrage',
     summary:
-      'Un projet cadré spécifiquement : boutique en ligne, migration à fort enjeu SEO ou automatisation assistée par IA.',
+      'Un projet cadré spécifiquement : boutique en ligne, application iOS et Android, automatisations n8n, Make ou Power Automate, agent IA ou stratégie SEO & GEO.',
     includes: [
       'Atelier de cadrage et périmètre écrit',
-      'Boutique en ligne ou fonctionnalités métier',
-      'Refonte avec plan de redirections',
+      'Boutique en ligne ou application mobile',
+      'Automatisations n8n, Make ou Power Automate',
+      'Agents IA encadrés et documentés',
+      'Référencement SEO & GEO, refonte',
       'Intégrations tierces (paiement, CRM, API)',
-      'Solutions IA encadrées et documentées',
       'Recette structurée avant mise en ligne',
       'Accompagnement et évolutions planifiées',
     ],
@@ -81,9 +82,9 @@ export const plans: readonly Plan[] = [
 /** Conditions commerciales rappelées sous la grille, en une ligne chacune. */
 export const pricingTerms: readonly string[] = [
   'Devis gratuit et sans engagement',
-  'Paiement en 3 fois sans frais',
+  'Paiement possible en plusieurs fois',
   'Aucun frais caché en cours de projet',
 ];
 
 export const pricingDisclaimer =
-  'Les montants indiqués sont des points de départ, réglés en trois fois sans frais. Le tarif définitif dépend du périmètre retenu, du nombre de pages, des contenus à produire et des fonctionnalités ou intégrations nécessaires. Chaque devis est établi après un échange, gratuitement et sans engagement.';
+  'Les montants indiqués sont des points de départ, avec un paiement possible en plusieurs fois. Le tarif définitif dépend du périmètre retenu, du nombre de pages, des contenus à produire et des fonctionnalités ou intégrations nécessaires. Chaque devis est établi après un échange, gratuitement et sans engagement.';

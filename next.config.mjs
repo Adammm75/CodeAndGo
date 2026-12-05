@@ -6,6 +6,13 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  /* Anciennes adresses de prestations (renommées en décembre 2026). */
+  async redirects() {
+    return [
+      { source: '/services/seo-refonte', destination: '/services/seo-geo', permanent: true },
+      { source: '/services/solutions-ia', destination: '/services/agents-ia', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

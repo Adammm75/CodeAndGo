@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { ContactForm } from '@/components/ContactForm';
-import { ArrowRight, Mail, Phone } from '@/components/Icons';
+import { ArrowRight, Mail, Phone, WhatsApp } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { QrDevis } from '@/components/QrDevis';
@@ -53,6 +53,20 @@ export default function ContactPage() {
             <Reveal from="right" delay={120} className={styles.asideWrap}>
               <aside className={styles.aside} aria-label="Coordonnées directes">
                 <div className={styles.block}>
+                  <h2 className={styles.blockTitle}>Sur WhatsApp</h2>
+                  <a
+                    href={site.contact.whatsappHref}
+                    className="btn btn--whatsapp btn--block"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <WhatsApp />
+                    Écrire sur WhatsApp
+                  </a>
+                  <p className={styles.note}>Le moyen le plus rapide pour une première question.</p>
+                </div>
+
+                <div className={styles.block}>
                   <h2 className={styles.blockTitle}>Par téléphone</h2>
                   <a href={site.contact.phoneHref} className={styles.value}>
                     <Phone width={15} height={15} />
@@ -65,7 +79,10 @@ export default function ContactPage() {
                   <h2 className={styles.blockTitle}>Par e-mail</h2>
                   <a href={site.contact.emailHref} className={styles.value}>
                     <Mail width={15} height={15} />
-                    {site.contact.email}
+                    <span>
+                      {site.contact.email.split('@')[0]}@<wbr />
+                      {site.contact.email.split('@')[1]}
+                    </span>
                   </a>
                   <p className={styles.note}>Réponse sous 24 à 48 heures ouvrées.</p>
                 </div>

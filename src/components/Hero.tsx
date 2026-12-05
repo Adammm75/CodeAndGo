@@ -1,71 +1,105 @@
+import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 
+import { plans } from '@/data/pricing';
+import { projects } from '@/data/projects';
+import { services } from '@/data/services';
 import { site } from '@/data/site';
 
-import { HeroVisual } from './HeroVisual';
 import { ArrowRight } from './Icons';
-import { ScrollHint } from './ScrollHint';
 import styles from './Hero.module.css';
-
-const expertises = [
-  { label: 'Sites web', href: '/services/sites-web' },
-  { label: 'E-commerce', href: '/services/e-commerce' },
-  { label: 'SEO & refonte', href: '/services/seo-refonte' },
-  { label: 'Solutions IA', href: '/services/solutions-ia' },
-];
 
 export function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className="grid-lines" aria-hidden="true" />
-      <span className={`halo halo--cyan ${styles.haloLeft}`} aria-hidden="true" />
-      <span className={`halo halo--violet ${styles.haloRight}`} aria-hidden="true" />
-      <span className={styles.ghost} aria-hidden="true">
-        CONVAINCRE
-      </span>
-
+    <section className={`section--dark ${styles.hero}`} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <p className={`badge-dot ${styles.badge}`}>{site.availability}</p>
+          <p className="badge-dot enter">{site.availability}</p>
 
-          <p className={styles.label}>{site.tagline}</p>
-
-          <h1 id="hero-title" className={`display ${styles.title}`}>
-            Votre site web,
-            <br />
-            <span className="gradient-text">conçu pour convaincre.</span>
+          <h1
+            id="hero-title"
+            className={`display enter ${styles.title}`}
+            style={{ '--enter-delay': '80ms' } as CSSProperties}
+          >
+            Des sites, des apps et des IA qui <span className="accent-serif">travaillent</span>{' '}
+            pour vous.
           </h1>
 
-          <p className={`lead ${styles.intro}`}>{site.intro}</p>
+          <p
+            className={`lead enter ${styles.intro}`}
+            style={{ '--enter-delay': '160ms' } as CSSProperties}
+          >
+            CodeAndGo crée des sites internet et des applications mobiles, automatise vos tâches
+            répétitives avec l’IA et vous rend visible sur Google comme dans les réponses de
+            ChatGPT. Pour les indépendants, les commerces et les PME.
+          </p>
 
-          <div className={styles.actions}>
+          <ul
+            className={`enter ${styles.offers}`}
+            style={{ '--enter-delay': '200ms' } as CSSProperties}
+            aria-label="Nos expertises"
+          >
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}`} className={styles.offer}>
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className={`enter ${styles.actions}`}
+            style={{ '--enter-delay': '240ms' } as CSSProperties}
+          >
             <Link href="/devis" className="btn btn--primary">
               Parler de mon projet
               <ArrowRight />
             </Link>
             <Link href="/realisations" className="btn btn--ghost">
-              Voir nos réalisations
+              Voir les réalisations
             </Link>
           </div>
 
-          <ul className={styles.expertises}>
-            {expertises.map((item, index) => (
-              <li key={item.href} style={{ '--i': index } as React.CSSProperties}>
-                <Link href={item.href} className={styles.expertise}>
-                  <span className={styles.expertiseDot} aria-hidden="true" />
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <dl
+            className={`enter ${styles.facts}`}
+            style={{ '--enter-delay': '320ms' } as CSSProperties}
+          >
+            <div>
+              <dt>Projets en ligne</dt>
+              <dd>{projects.length}</dd>
+            </div>
+            <div>
+              <dt>Expertises</dt>
+              <dd>{services.length}</dd>
+            </div>
+            <div>
+              <dt>À partir de</dt>
+              <dd>{plans[0]?.priceFrom}</dd>
+            </div>
+          </dl>
         </div>
 
-        <div className={styles.visual}>
-          <HeroVisual />
-        </div>
+        <figure
+          className={`enter ${styles.visual}`}
+          style={{ '--enter-delay': '200ms' } as CSSProperties}
+        >
+          <div className={`photo ${styles.photo}`}>
+            <Image
+              src="/images/atelier-bureau.webp"
+              alt="Bureau de travail baigné de lumière : un ordinateur ouvert sur une maquette de site et un carnet de croquis."
+              width={1280}
+              height={1600}
+              priority
+              sizes="(max-width: 900px) 100vw, 480px"
+            />
+          </div>
+          <figcaption className="photo-caption">
+            Chaque site part d’un carnet de croquis, pas d’un modèle acheté.
+          </figcaption>
+        </figure>
       </div>
-
-      <ScrollHint target="services" label="Découvrir" />
     </section>
   );
 }

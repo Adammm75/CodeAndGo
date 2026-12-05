@@ -4,22 +4,22 @@ import { services } from '@/data/services';
 import { legalNav, mainNav, site } from '@/data/site';
 
 import { BrandLockup } from './BrandLockup';
-import { ArrowUpRight, Mail, Phone } from './Icons';
+import { ArrowUpRight, Mail, Phone, WhatsApp } from './Icons';
 import styles from './Footer.module.css';
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`on-dark ${styles.footer}`}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
           <BrandLockup variant="full" />
           <p className={styles.pitch}>
-            Agence web &amp; IA indépendante, spécialisée dans la création de sites internet
-            professionnels et performants.
+            Agence web &amp; IA indépendante : sites internet, applications mobiles,
+            automatisations, agents IA et référencement SEO &amp; GEO.
           </p>
-          <p className={styles.signature}>Création · Refonte · SEO</p>
+          <p className={styles.signature}>Web · Mobile · Automatisation · IA · SEO & GEO</p>
 
           <ul className={styles.socials}>
             {site.socials.map((social) => (
@@ -82,7 +82,21 @@ export function Footer() {
               <li>
                 <a href={site.contact.emailHref} className={`${styles.link} ${styles.contact}`}>
                   <Mail width={14} height={14} />
-                  {site.contact.email}
+                  <span>
+                    {site.contact.email.split('@')[0]}@<wbr />
+                    {site.contact.email.split('@')[1]}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.contact.whatsappHref}
+                  className={`${styles.link} ${styles.contact}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <WhatsApp width={14} height={14} />
+                  WhatsApp
                 </a>
               </li>
               <li className={styles.area}>{site.contact.area}</li>

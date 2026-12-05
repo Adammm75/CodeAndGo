@@ -13,9 +13,9 @@ export const site = {
   tagline: 'Agence web & solutions IA · France',
   promise: 'Votre site web, conçu pour convaincre.',
   intro:
-    'Nous concevons des sites rapides, modernes et pensés pour transformer l’intérêt de vos visiteurs en prises de contact.',
+    'Sites internet, applications mobiles, automatisations et agents IA : des outils rapides et pensés pour transformer l’intérêt de vos visiteurs en prises de contact.',
   description:
-    'Agence web & IA indépendante en France. Création de sites internet professionnels, e-commerce, refonte, SEO et solutions IA sur mesure.',
+    'Agence web & IA indépendante en France : création de sites internet et d’applications mobiles, automatisations IA (n8n, Make, Power Automate), agents IA et référencement SEO & GEO.',
   availability: 'Studio indépendant · Projets ouverts',
   founder: {
     name: 'Adam Mekkiou',
@@ -27,6 +27,10 @@ export const site = {
     phoneHref: 'tel:+33605878058',
     email: 'codeandgocontact@gmail.com',
     emailHref: 'mailto:codeandgocontact@gmail.com',
+    /** Lien WhatsApp direct, avec un premier message prérempli. */
+    whatsappHref: `https://wa.me/33605878058?text=${encodeURIComponent(
+      'Bonjour CodeAndGo, je souhaite échanger au sujet de mon projet de site internet.',
+    )}`,
     /**
      * Destinataires internes des formulaires (devis et contact).
      * Chaque demande part vers TOUTES ces adresses. La variable

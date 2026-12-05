@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Inter, Playfair_Display, Schibsted_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { AnalyticsBridge } from '@/components/AnalyticsBridge';
-import { BrandIntro } from '@/components/BrandIntro';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
-import { MotionDirector } from '@/components/MotionDirector';
+import { RevealObserver } from '@/components/RevealObserver';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { site, siteUrl } from '@/data/site';
 import { organizationJsonLd } from '@/lib/seo';
 
@@ -21,12 +21,27 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+const schibsted = Schibsted_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['500', '600', '700'],
+  variable: '--font-schibsted',
+});
+
+/* Serif du logotype : le nom de marque et les mots mis en avant. */
 const playfair = Playfair_Display({
   subsets: ['latin'],
   display: 'swap',
+  style: ['normal', 'italic'],
   weight: ['500', '600'],
   variable: '--font-playfair',
 });
+
+/* Pose la classe `js` avant le premier rendu pour préparer les apparitions.
+   Si le script principal ne se charge pas, la classe est retirée au bout de
+   2,5 s : le contenu ne reste jamais masqué. */
+const revealBootstrap =
+  "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},2500);";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,8 +60,14 @@ export const metadata: Metadata = {
     'développeur web freelance',
     'refonte de site',
     'référencement SEO',
+    'GEO',
     'e-commerce',
-    'solutions IA',
+    'application mobile',
+    'automatisation IA',
+    'n8n',
+    'Make',
+    'Power Automate',
+    'agent IA',
     'France',
   ],
   alternates: { canonical: '/' },
@@ -91,26 +112,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050810',
-  colorScheme: 'dark',
+  themeColor: '#0b1020',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable}`}>
+    <html
+      lang="fr"
+      className={`${inter.variable} ${schibsted.variable} ${playfair.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* Sans JavaScript, les blocs à révéler doivent rester visibles. */}
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
-        </noscript>
+        <script dangerouslySetInnerHTML={{ __html: revealBootstrap }} />
       </head>
       <body>
         <JsonLd data={organizationJsonLd()} />
-        <BrandIntro />
-        <MotionDirector />
-
         <a href="#contenu" className="skip-link">
           Aller au contenu principal
         </a>
@@ -122,6 +141,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
 
         <Footer />
+        <WhatsAppButton />
+        <RevealObserver />
         <AnalyticsBridge />
       </body>
     </html>

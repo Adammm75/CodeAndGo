@@ -19,9 +19,7 @@ export default function ErrorBoundary({ error, reset }: Props) {
   }, [error]);
 
   return (
-    <section className={styles.screen} aria-labelledby="erreur-titre">
-      <div className="grid-lines" aria-hidden="true" />
-      <span className={`halo halo--cyan ${styles.halo}`} aria-hidden="true" />
+    <section className={`section--dark ${styles.screen}`} aria-labelledby="erreur-titre">
 
       <div className={`container ${styles.inner}`}>
         <p className={styles.code} aria-hidden="true">

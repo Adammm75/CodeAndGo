@@ -4,8 +4,8 @@
   gap: 0.5rem;
   padding: 0.95rem 1.15rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(146, 80, 255, 0.28);
-  background: rgba(146, 80, 255, 0.06);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
   max-width: 62ch;
 }
 
@@ -90,7 +90,7 @@
   padding: clamp(1.4rem, 3vw, 1.9rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: linear-gradient(165deg, var(--surface-2), var(--surface));
+  background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 
@@ -154,7 +154,6 @@
 .next:hover {
   border-color: var(--border-strong);
   background: var(--glass-strong);
-  transform: translateY(-2px);
 }
 
 .nextLabel {
@@ -166,7 +165,7 @@
 }
 
 .nextTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.1rem, 2.2vw, 1.5rem);
   font-weight: 500;
   color: var(--text);
@@ -180,7 +179,6 @@
 }
 
 .next:hover .nextArrow {
-  transform: translateX(4px);
 }
 
 @media (min-width: 980px) {
@@ -246,7 +244,7 @@
   flex: none;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 0 3px rgba(32, 216, 243, 0.16);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .liveHost {

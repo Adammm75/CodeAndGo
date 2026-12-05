@@ -8,8 +8,10 @@ export const projectTypes = [
   { value: 'site-vitrine', label: 'Site vitrine' },
   { value: 'e-commerce', label: 'Boutique en ligne' },
   { value: 'refonte', label: 'Refonte d’un site existant' },
-  { value: 'seo', label: 'Référencement & performance' },
-  { value: 'ia', label: 'Solution IA / automatisation' },
+  { value: 'application', label: 'Application mobile' },
+  { value: 'ia', label: 'Automatisation IA (n8n, Make, Power Automate…)' },
+  { value: 'agent-ia', label: 'Agent IA / assistant' },
+  { value: 'seo', label: 'Référencement SEO & GEO' },
   { value: 'autre', label: 'Autre projet' },
 ] as const;
 
@@ -17,7 +19,7 @@ export const goalOptions = [
   { value: 'contacts', label: 'Recevoir plus de demandes de contact' },
   { value: 'credibilite', label: 'Gagner en crédibilité' },
   { value: 'vendre', label: 'Vendre en ligne' },
-  { value: 'visibilite', label: 'Être trouvé sur les moteurs de recherche' },
+  { value: 'visibilite', label: 'Être trouvé sur Google et dans les IA' },
   { value: 'moderniser', label: 'Moderniser un site dépassé' },
   { value: 'automatiser', label: 'Automatiser des tâches répétitives' },
 ] as const;

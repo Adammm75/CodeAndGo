@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { mainNav, site } from '@/data/site';
 
 import { BrandLockup } from './BrandLockup';
-import { ArrowRight, Close, Menu } from './Icons';
+import { ArrowRight, Close, Menu, WhatsApp } from './Icons';
 import styles from './Header.module.css';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -18,45 +18,22 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const scrolledRef = useRef(false);
 
-  // Fond du header + barre de progression de lecture, en une seule frame.
+  // Un filet apparaît sous l'en-tête dès que la page défile.
   useEffect(() => {
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const scrollTop = window.scrollY;
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = height > 0 ? Math.min(scrollTop / height, 1) : 0;
-
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
-
-      // On ne sollicite React qu'au franchissement du seuil, pas à chaque
-      // frame de défilement.
-      const next = scrollTop > 12;
+    const onScroll = () => {
+      // On ne sollicite React qu'au franchissement du seuil.
+      const next = window.scrollY > 8;
       if (next !== scrolledRef.current) {
         scrolledRef.current = next;
         setScrolled(next);
       }
     };
 
-    const onScroll = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(update);
-    };
-
-    update();
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
@@ -143,9 +120,8 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/devis" className={`btn btn--primary btn--sm ${styles.cta}`}>
-            Parler de mon projet
-            <ArrowRight />
+          <Link href="/devis" className={`btn btn--dark btn--sm ${styles.cta}`}>
+            Demander un devis
           </Link>
 
           <button
@@ -162,10 +138,6 @@ export function Header() {
         </div>
       </div>
 
-      <div className={styles.progress} aria-hidden="true">
-        <div ref={progressRef} className={styles.progressBar} />
-      </div>
-
       <div
         id="menu-mobile"
         ref={panelRef}
@@ -177,14 +149,13 @@ export function Header() {
       >
         <nav className={styles.panelNav} aria-label="Navigation mobile">
           <ul>
-            {mainNav.map((item, index) => (
-              <li key={item.href} style={{ '--i': index } as React.CSSProperties}>
+            {mainNav.map((item) => (
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   className={styles.panelLink}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                 >
-                  <span className="num">{String(index + 1).padStart(2, '0')}</span>
                   {item.label}
                 </Link>
               </li>
@@ -197,6 +168,15 @@ export function Header() {
             Demander un devis
             <ArrowRight />
           </Link>
+          <a
+            href={site.contact.whatsappHref}
+            className="btn btn--whatsapp btn--block"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <WhatsApp />
+            Écrire sur WhatsApp
+          </a>
           <a href={site.contact.phoneHref} className={styles.panelContact}>
             {site.contact.phone}
           </a>

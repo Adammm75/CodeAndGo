@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
-import { Reveal } from './Reveal';
 import styles from './PageHeader.module.css';
+
+const delay = (ms: number) => ({ '--enter-delay': `${ms}ms` }) as CSSProperties;
 
 type Crumb = { label: string; href: string };
 
@@ -17,10 +18,7 @@ type Props = {
 /** En-tête commun aux pages intérieures. */
 export function PageHeader({ eyebrow, title, lead, breadcrumb, children }: Props) {
   return (
-    <header className={styles.header}>
-      <div className="grid-lines" aria-hidden="true" />
-      <span className={`halo halo--cyan ${styles.halo}`} aria-hidden="true" />
-
+    <header className={`section--dark ${styles.header}`}>
       <div className={`container ${styles.inner}`}>
         {breadcrumb && breadcrumb.length > 0 ? (
           <nav aria-label="Fil d’Ariane" className={styles.breadcrumb}>
@@ -47,24 +45,19 @@ export function PageHeader({ eyebrow, title, lead, breadcrumb, children }: Props
           </nav>
         ) : null}
 
-        <Reveal as="p" className="eyebrow">
-          {eyebrow}
-        </Reveal>
-
-        <Reveal delay={80}>
-          <h1 className={`display ${styles.title}`}>{title}</h1>
-        </Reveal>
-
+        <p className="eyebrow enter">{eyebrow}</p>
+        <h1 className={`display enter ${styles.title}`} style={delay(60)}>
+          {title}
+        </h1>
         {lead ? (
-          <Reveal as="p" delay={150} className={`lead ${styles.lead}`}>
+          <p className={`lead enter ${styles.lead}`} style={delay(120)}>
             {lead}
-          </Reveal>
+          </p>
         ) : null}
-
         {children ? (
-          <Reveal delay={220} className={styles.extra}>
+          <div className={`enter ${styles.extra}`} style={delay(180)}>
             {children}
-          </Reveal>
+          </div>
         ) : null}
       </div>
     </header>

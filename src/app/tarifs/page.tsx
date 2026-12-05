@@ -13,7 +13,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Tarifs',
   description:
-    'Trois offres de création de site internet, à partir de 230 € en 3 fois sans frais. Périmètre, délais et inclusions détaillés, devis gratuit.',
+    'Trois offres de création de site internet, à partir de 230 €, paiement possible en plusieurs fois. Périmètre et inclusions détaillés, devis gratuit.',
   path: '/tarifs',
 });
 
@@ -35,7 +35,7 @@ export default function TarifsPage() {
             Un budget annoncé, <span className="gradient-text">pas découvert en route.</span>
           </>
         }
-        lead="Trois points de départ selon l’ampleur du projet, réglables en trois fois sans frais. Chaque devis est ensuite établi sur mesure, après un échange, gratuitement et sans engagement."
+        lead="Trois points de départ selon l’ampleur du projet, avec un paiement possible en plusieurs fois. Chaque devis est ensuite établi sur mesure, après un échange, gratuitement et sans engagement."
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Tarifs', href: '/tarifs' },

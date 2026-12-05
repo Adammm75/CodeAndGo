@@ -6,7 +6,6 @@ import { FinalCta } from '@/components/FinalCta';
 import { ArrowRight, ArrowUpRight } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
-import { ProjectMockup } from '@/components/ProjectMockup';
 import { ProjectShot } from '@/components/ProjectShot';
 import { Reveal } from '@/components/Reveal';
 import { getProject, projects } from '@/data/projects';
@@ -92,13 +91,7 @@ export default async function ProjectPage({ params }: Params) {
 
       <section className="section" aria-label="Aperçu du projet">
         <div className="container">
-          <Reveal from="scale" className="project-card">
-            {project.image ? (
-              <ProjectShot project={project} featured priority />
-            ) : (
-              <ProjectMockup variant={project.mockup} accent={project.accent} featured />
-            )}
-          </Reveal>
+          <ProjectShot project={project} featured priority />
         </div>
       </section>
 

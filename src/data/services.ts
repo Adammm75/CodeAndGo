@@ -1,3 +1,25 @@
+export type ServiceFamily = 'creer' | 'automatiser';
+
+export const serviceFamilies: readonly {
+  readonly id: ServiceFamily;
+  readonly label: string;
+  readonly title: string;
+  readonly text: string;
+}[] = [
+  {
+    id: 'creer',
+    label: 'Créer',
+    title: 'Sites, boutiques et applications',
+    text: 'Votre présence en ligne, du site vitrine à l’application mobile publiée sur les stores.',
+  },
+  {
+    id: 'automatiser',
+    label: 'Automatiser & être visible',
+    title: 'IA, automatisations et référencement',
+    text: 'Gagner du temps sur les tâches répétitives et être trouvé, sur Google comme dans les réponses des IA.',
+  },
+];
+
 export type Service = {
   readonly slug: string;
   readonly index: string;
@@ -11,11 +33,22 @@ export type Service = {
   readonly intro: string;
   readonly deliverables: readonly string[];
   readonly approach: readonly { readonly title: string; readonly text: string }[];
+  /** Photographie d'illustration (1600 x 1062). */
+  readonly image: { readonly src: string; readonly alt: string };
+  /** Famille d'offre, pour regrouper les prestations à l'affichage. */
+  readonly family: ServiceFamily;
+  /** Outils et plateformes cités, quand ils parlent au client. */
+  readonly tools?: readonly string[];
 };
 
 export const services: readonly Service[] = [
   {
     slug: 'sites-web',
+    family: 'creer',
+    image: {
+      src: '/images/boulangerie.webp',
+      alt: 'Un boulanger consulte le site de sa boutique sur une tablette, derrière son comptoir.',
+    },
     index: '01',
     title: 'Sites web',
     promise: 'Un site vitrine qui explique votre métier et déclenche la prise de contact.',
@@ -52,6 +85,11 @@ export const services: readonly Service[] = [
   },
   {
     slug: 'e-commerce',
+    family: 'creer',
+    image: {
+      src: '/images/e-commerce.webp',
+      alt: 'Des mains emballent un vêtement dans un carton d’expédition, à côté d’un ordinateur ouvert sur une commande.',
+    },
     index: '02',
     title: 'E-commerce',
     promise: 'Une boutique en ligne lisible, rassurante et pensée pour aller jusqu’au paiement.',
@@ -87,72 +125,169 @@ export const services: readonly Service[] = [
     ],
   },
   {
-    slug: 'seo-refonte',
+    slug: 'applications-mobiles',
+    family: 'creer',
+    image: {
+      src: '/images/application-mobile.webp',
+      alt: 'Un développeur teste une application sur un smartphone, à côté de croquis d’écrans et d’un ordinateur portable.',
+    },
     index: '03',
-    title: 'SEO & refonte',
-    promise: 'Remettre à niveau un site existant sans perdre ce qu’il a déjà gagné.',
-    audience: 'Structures dont le site est daté, lent, difficile à modifier ou mal positionné.',
+    title: 'Applications mobiles',
+    promise: 'Une application iOS et Android simple à utiliser, pensée pour un usage précis.',
+    audience:
+      'Entreprises, commerces et porteurs de projet qui veulent un outil dans la poche de leurs clients ou de leurs équipes.',
     benefit:
-      'Une base technique saine, une structure de contenu lisible par les moteurs et une migration qui préserve vos URL et votre historique.',
-    objective: { label: 'Objectif de conception', value: 'Migration sans perte d’URL' },
-    tags: ['Audit', 'Migration', 'Contenu', 'Technique'],
+      'Une application multiplateforme, publiée sur l’App Store et Google Play, avec un espace d’administration pour gérer les contenus sans développeur.',
+    objective: { label: 'Objectif de conception', value: 'Une seule base pour iOS et Android' },
+    tags: ['iOS', 'Android', 'Multiplateforme', 'Publication stores'],
     intro:
-      'Une refonte réussie commence par un inventaire : ce qui fonctionne aujourd’hui doit être conservé, ce qui bloque doit être identifié précisément. Nous auditons la structure, la vitesse, l’indexation et les contenus avant de proposer un plan de reprise.',
+      'Une bonne application ne fait pas tout : elle fait une chose utile, très bien, et donne envie d’y revenir. Nous partons du geste que vos utilisateurs répètent — réserver, commander, suivre, signaler — et nous construisons l’application autour de ce parcours.',
     deliverables: [
-      'Audit technique, sémantique et éditorial',
-      'Plan de redirections des anciennes URL',
-      'Refonte du design et de l’ergonomie',
-      'Optimisation des performances réelles',
-      'Structuration des titres et des données structurées',
-      'Suivi post-migration de l’indexation',
+      'Cadrage des parcours et maquettes interactives',
+      'Application iOS et Android à partir d’une base commune',
+      'Comptes utilisateurs, notifications et paiement si nécessaire',
+      'Espace d’administration ou connexion à vos outils',
+      'Publication sur l’App Store et Google Play',
+      'Suivi des versions et maintenance',
     ],
     approach: [
       {
-        title: 'Inventorier avant de supprimer',
-        text: 'Les pages qui apportent déjà du trafic sont repérées et protégées par un plan de redirections écrit.',
+        title: 'Un parcours avant des écrans',
+        text: 'Nous dessinons d’abord le chemin le plus court entre l’ouverture de l’application et le service rendu. Les écrans en découlent.',
       },
       {
-        title: 'Le SEO se joue dans la structure',
-        text: 'Hiérarchie des titres, maillage interne, vitesse et balisage sémantique comptent davantage que les mots-clés ajoutés après coup.',
+        title: 'Tester tôt sur un vrai téléphone',
+        text: 'Une version d’essai est installée sur votre téléphone dès les premières semaines, pour juger sur pièce plutôt que sur maquette.',
       },
       {
-        title: 'Mesurer après la mise en ligne',
-        text: 'Une refonte se surveille pendant les semaines qui suivent : indexation, erreurs, pages orphelines.',
+        title: 'Une application qui reste à jour',
+        text: 'Les stores et les systèmes évoluent chaque année : la maintenance et les mises à jour sont prévues dès le devis.',
       },
     ],
   },
   {
-    slug: 'solutions-ia',
+    slug: 'automatisation-ia',
+    family: 'automatiser',
+    image: {
+      src: '/images/automatisation.webp',
+      alt: 'Un écran affiche un scénario d’automatisation fait de blocs reliés entre eux, dans un bureau lumineux.',
+    },
     index: '04',
-    title: 'Solutions IA',
-    promise: 'Intégrer l’IA là où elle fait gagner du temps, et nulle part ailleurs.',
-    audience: 'Structures qui traitent des demandes répétitives, des documents ou du support client.',
+    title: 'Automatisation IA',
+    promise: 'Vos tâches répétitives prises en charge par des scénarios fiables, avec n8n, Make ou Power Automate.',
+    audience:
+      'Équipes qui ressaisissent des données, relancent à la main, copient des e-mails dans un tableur ou jonglent entre plusieurs outils.',
     benefit:
-      'Des automatisations ciblées — assistant de réponse, qualification de demandes, recherche interne — encadrées et vérifiables.',
-    objective: { label: 'Objectif de conception', value: 'Périmètre d’usage écrit et limité' },
-    tags: ['Assistant', 'Automatisation', 'Intégration', 'Cadrage'],
+      'Des scénarios qui relient vos outils entre eux — CRM, e-mail, tableurs, facturation, formulaires — et confient à l’IA le tri, la synthèse ou la rédaction quand c’est utile.',
+    objective: { label: 'Objectif de conception', value: 'Chaque scénario documenté et supervisé' },
+    tags: ['n8n', 'Make', 'Power Automate', 'Zapier', 'API'],
+    tools: ['n8n', 'Make', 'Power Automate', 'Zapier'],
     intro:
-      'L’IA n’a d’intérêt que sur une tâche précise, mesurable et répétée. Nous commençons par identifier ce qui vous coûte réellement du temps, puis nous décidons ensemble si une automatisation est justifiée — et ce qu’elle ne doit surtout pas décider seule.',
+      'Une automatisation rentable commence par une tâche que quelqu’un refait chaque jour. Nous la décrivons avec vous étape par étape, puis nous choisissons l’outil adapté — n8n, Make, Power Automate ou Zapier — selon vos logiciels, votre volume et vos contraintes de données.',
     deliverables: [
-      'Cadrage du cas d’usage et de ses limites',
-      'Choix du modèle et de l’hébergement des données',
-      'Intégration dans votre site ou vos outils',
-      'Garde-fous et validation humaine',
-      'Documentation d’utilisation',
-      'Suivi des coûts d’usage',
+      'Cartographie des tâches à automatiser',
+      'Choix de l’outil : n8n, Make, Power Automate ou Zapier',
+      'Connexion à vos logiciels et à leurs API',
+      'Étapes d’IA : tri, extraction, synthèse, rédaction',
+      'Alertes en cas d’erreur et reprise manuelle',
+      'Documentation et passation à votre équipe',
     ],
     approach: [
       {
-        title: 'Un cas d’usage, pas une démonstration',
-        text: 'Nous n’ajoutons pas d’IA pour l’affichage. Si un formulaire bien conçu suffit, nous le disons.',
+        title: 'Partir du temps perdu',
+        text: 'Nous chiffrons avec vous le temps passé sur chaque tâche. Une automatisation qui ne fait pas gagner de temps n’est pas construite.',
+      },
+      {
+        title: 'L’outil qui convient à vos logiciels',
+        text: 'Microsoft 365 appelle souvent Power Automate, des données sensibles orientent vers n8n auto-hébergé, une petite équipe gagne en simplicité avec Make.',
+      },
+      {
+        title: 'Rien ne casse en silence',
+        text: 'Chaque scénario prévient quand il échoue et peut être repris à la main. Vous savez toujours ce qui s’est exécuté.',
+      },
+    ],
+  },
+  {
+    slug: 'agents-ia',
+    family: 'automatiser',
+    image: {
+      src: '/images/agent-ia.webp',
+      alt: 'Une commerçante consulte sur son ordinateur les échanges d’un assistant conversationnel avec ses clients.',
+    },
+    index: '05',
+    title: 'Agents IA',
+    promise: 'Des assistants qui répondent, qualifient et agissent dans vos outils, dans un cadre que vous fixez.',
+    audience:
+      'Structures qui reçoivent beaucoup de questions, de demandes de devis ou de documents à traiter.',
+    benefit:
+      'Un agent formé sur vos propres informations — offres, tarifs, procédures — qui répond 24 h sur 24, prépare les dossiers et passe la main à un humain quand il le faut.',
+    objective: { label: 'Objectif de conception', value: 'Périmètre d’action écrit et limité' },
+    tags: ['Assistant client', 'Qualification', 'Base de connaissances', 'Garde-fous'],
+    tools: ['OpenAI', 'Anthropic', 'Mistral'],
+    intro:
+      'Un agent IA n’est pas un gadget de démonstration : c’est un collaborateur qui suit une procédure. Nous définissons avec vous ce qu’il sait, ce qu’il a le droit de faire dans vos outils et à quel moment il doit s’arrêter pour vous laisser la main.',
+    deliverables: [
+      'Cadrage des missions et des limites de l’agent',
+      'Base de connaissances construite sur vos contenus',
+      'Intégration sur votre site, WhatsApp, e-mail ou outil interne',
+      'Actions connectées : agenda, CRM, devis, tickets',
+      'Garde-fous, validation humaine et journal des échanges',
+      'Suivi de la qualité et des coûts d’usage',
+    ],
+    approach: [
+      {
+        title: 'Une mission, pas un chatbot générique',
+        text: 'L’agent est conçu pour une tâche précise : répondre aux questions fréquentes, qualifier une demande, préparer un devis ou trier des documents.',
       },
       {
         title: 'Des limites explicites',
-        text: 'Ce que l’assistant peut répondre, ce qu’il doit refuser et ce qui repasse par un humain sont définis avant le développement.',
+        text: 'Ce qu’il peut répondre, ce qu’il doit refuser et ce qui repasse par un humain sont écrits avant le développement.',
       },
       {
         title: 'Données maîtrisées',
-        text: 'Le traitement des données, leur durée de conservation et leur localisation sont documentés dès le cadrage.',
+        text: 'Le modèle utilisé, le lieu de traitement des données et leur durée de conservation sont documentés dès le cadrage.',
+      },
+    ],
+  },
+  {
+    slug: 'seo-geo',
+    family: 'automatiser',
+    image: {
+      src: '/images/refonte.webp',
+      alt: 'Deux personnes annotent au stylo rouge des maquettes de pages imprimées.',
+    },
+    index: '06',
+    title: 'SEO & GEO',
+    promise: 'Être trouvé sur Google et cité dans les réponses de ChatGPT, Perplexity ou Gemini.',
+    audience:
+      'Sites existants peu visibles, structures qui préparent une refonte ou veulent apparaître dans les réponses des IA.',
+    benefit:
+      'Un site techniquement sain, des contenus structurés pour les moteurs de recherche et pour les moteurs génératifs, et une refonte qui préserve ce que vous avez déjà gagné.',
+    objective: { label: 'Objectif de conception', value: 'Visible sur Google et dans les IA' },
+    tags: ['SEO', 'GEO', 'Audit', 'Refonte', 'Contenu'],
+    tools: ['Google', 'ChatGPT', 'Perplexity', 'Gemini'],
+    intro:
+      'Le référencement se joue désormais sur deux terrains : les résultats de Google, et les réponses rédigées par les IA. Le SEO travaille la structure, la vitesse et les contenus ; le GEO (Generative Engine Optimization) rend vos informations claires, sourcées et faciles à citer pour ChatGPT, Perplexity, Gemini ou les aperçus IA de Google.',
+    deliverables: [
+      'Audit technique, sémantique et éditorial',
+      'Optimisation SEO : structure, vitesse, maillage, balisage',
+      'Optimisation GEO : contenus citables, FAQ, données structurées',
+      'Fiche d’établissement et cohérence des informations en ligne',
+      'Refonte avec plan de redirections si nécessaire',
+      'Suivi de l’indexation et de la visibilité dans les IA',
+    ],
+    approach: [
+      {
+        title: 'Inventorier avant de changer',
+        text: 'Les pages qui apportent déjà du trafic sont repérées et protégées. Rien n’est supprimé sans plan de redirection écrit.',
+      },
+      {
+        title: 'Écrire pour être cité',
+        text: 'Les IA reprennent les réponses claires, précises et attribuables : qui vous êtes, ce que vous faites, où, à quel prix. Nous structurons vos pages en ce sens.',
+      },
+      {
+        title: 'Mesurer après la mise en ligne',
+        text: 'Indexation, positions, erreurs et présence dans les réponses des IA sont suivies dans les semaines qui suivent.',
       },
     ],
   },

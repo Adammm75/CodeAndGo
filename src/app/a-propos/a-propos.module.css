@@ -15,7 +15,7 @@
 }
 
 .conviction p {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.1rem, 2.2vw, 1.5rem);
   font-weight: 500;
   line-height: 1.42;
@@ -86,7 +86,7 @@
   padding: clamp(1.25rem, 2.6vw, 1.75rem);
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: linear-gradient(165deg, var(--surface-2), var(--surface));
+  background: var(--surface);
   text-align: center;
   align-items: center;
 }

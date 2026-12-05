@@ -6,7 +6,7 @@ import styles from './ProjectGrid.module.css';
 
 type Props = {
   projects: readonly Project[];
-  /** Met le premier projet en grand format (grille éditoriale asymétrique). */
+  /** Met le premier projet en grand format. */
   featureFirst?: boolean;
 };
 
@@ -22,16 +22,18 @@ export function ProjectGrid({ projects, featureFirst = true }: Props) {
 
   return (
     <div className={styles.grid}>
-      {projects.map((project, index) => (
-        <Reveal
-          key={project.slug}
-          delay={Math.min(index, 3) * 90}
-          from={featureFirst && index === 0 ? 'bottom' : index % 2 === 0 ? 'left' : 'right'}
-          className={featureFirst && index === 0 ? styles.featuredSlot : undefined}
-        >
-          <ProjectCard project={project} featured={featureFirst && index === 0} />
-        </Reveal>
-      ))}
+      {projects.map((project, index) => {
+        const featured = featureFirst && index === 0;
+        return (
+          <Reveal
+            key={project.slug}
+            className={featured ? styles.featuredSlot : undefined}
+            delay={featured ? 0 : (index % 2) * 90}
+          >
+            <ProjectCard project={project} featured={featured} />
+          </Reveal>
+        );
+      })}
     </div>
   );
 }
