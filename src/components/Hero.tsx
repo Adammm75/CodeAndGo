@@ -70,7 +70,7 @@ export function Hero() {
           <div className={`photo ${styles.photo}`}>
             <Image
               src="/images/hero-services.webp"
-              alt="Un ordinateur, un téléphone et une tablette affichent un site internet, une application et un assistant IA."
+              alt="Dans son café, une gérante découvre son nouveau site sur un ordinateur portable avec le développeur qui l’a conçu."
               width={1600}
               height={1200}
               priority

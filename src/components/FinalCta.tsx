@@ -57,7 +57,7 @@ export function FinalCta() {
         <Reveal className={`photo ${styles.photo}`} delay={120}>
           <Image
             src="/images/rencontre.webp"
-            alt="Un premier rendez-vous en terrasse de café : un ordinateur ouvert, un carnet de croquis et deux expressos."
+            alt="Un premier rendez-vous en terrasse de café : une commerçante et un designer échangent autour d’un ordinateur, d’un carnet de croquis et de deux expressos."
             width={1600}
             height={1062}
             sizes="(min-width: 900px) 45vw, 100vw"
