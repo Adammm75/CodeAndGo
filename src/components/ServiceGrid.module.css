@@ -78,21 +78,6 @@
   text-wrap: pretty;
 }
 
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.tool {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-
 .more {
   display: inline-flex;
   align-items: center;
@@ -134,11 +119,38 @@
     grid-column: 1 / -1;
   }
 
-  .familyText {
-    justify-self: end;
-  }
 
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sur téléphone : vignette à gauche, texte à droite, pour garder la liste courte. */
+@media (max-width: 699px) {
+  .grid {
+    gap: 1.25rem;
+  }
+
+  .card {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .photo {
+    flex: 0 0 38%;
+    aspect-ratio: 1;
+  }
+
+  .body {
+    gap: 0.3rem;
+  }
+
+  .promise {
+    font-size: 0.86rem;
+  }
+
+  .more {
+    display: none;
   }
 }

@@ -162,3 +162,17 @@
     transform: none;
   }
 }
+
+.quote {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.quote:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

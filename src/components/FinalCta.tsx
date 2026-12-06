@@ -15,17 +15,16 @@ export function FinalCta() {
           <p className="eyebrow">Prochaine étape</p>
 
           <h2 id="cta-titre" className={`h2 ${styles.title}`}>
-            Parlons de votre site autour d’un <span className="accent-serif">premier échange.</span>
+            Un projet en tête ? <span className="accent-serif">Parlons-en.</span>
           </h2>
 
           <p className={`lead ${styles.text}`}>
-            Vingt minutes suffisent pour clarifier le besoin, le budget et la meilleure manière
-            d’avancer. Le devis qui suit est gratuit et sans engagement.
+            Devis gratuit en 30 secondes, réponse sous 24 h ouvrées. Sans engagement.
           </p>
 
           <div className={styles.actions}>
             <Link href="/devis" className="btn btn--primary">
-              Demander un devis
+              Demander mon devis gratuit
               <ArrowRight />
             </Link>
             <a

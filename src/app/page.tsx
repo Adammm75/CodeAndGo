@@ -1,32 +1,49 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-import { AiSpotlight } from '@/components/AiSpotlight';
 import { FaqList } from '@/components/FaqList';
 import { FinalCta } from '@/components/FinalCta';
-import { FounderSection } from '@/components/FounderSection';
 import { Hero } from '@/components/Hero';
 import { ArrowRight } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
-import { PricingCards } from '@/components/PricingCards';
-import { Reveal } from '@/components/Reveal';
-import { ProcessTimeline } from '@/components/ProcessTimeline';
 import { ProjectGrid } from '@/components/ProjectGrid';
+import { Reveal } from '@/components/Reveal';
 import { SectionIntro } from '@/components/SectionIntro';
 import { ServiceGrid } from '@/components/ServiceGrid';
-import { differentiators } from '@/data/differentiators';
-import { faq } from '@/data/faq';
+import { essentialFaq } from '@/data/faq';
+import { plans } from '@/data/pricing';
 import { projects } from '@/data/projects';
 import { faqJsonLd } from '@/lib/seo';
 
 import styles from './home.module.css';
 
+const steps = [
+  { title: 'Vous demandez un devis', text: '30 secondes, trois questions.' },
+  { title: 'On en parle', text: 'Un appel de 20 minutes sous 24 h ouvrées.' },
+  { title: 'On réalise', text: 'Vous validez chaque étape, on met en ligne.' },
+];
+
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(faq)} />
+      <JsonLd data={faqJsonLd(essentialFaq)} />
 
       <Hero />
+
+      <section className="section" id="services" aria-labelledby="services-titre">
+        <div className="container">
+          <SectionIntro
+            id="services-titre"
+            eyebrow="Services"
+            title={
+              <>
+                Que voulez-vous <span className="accent-serif">lancer ?</span>
+              </>
+            }
+            lead="Choisissez votre besoin : chaque page vous dit en deux minutes ce que vous obtenez."
+          />
+          <ServiceGrid />
+        </div>
+      </section>
 
       <section
         className="section section--paper"
@@ -37,91 +54,44 @@ export default function HomePage() {
           <SectionIntro
             id="realisations-titre"
             eyebrow="Réalisations"
-            title="Des sites en ligne, consultables dès maintenant."
-            lead="Auto-école, entreprise de nettoyage, torréfacteur, plateforme éducative, boutique de mode : chaque projet a été conçu pour son métier, et chacun s’ouvre en un clic."
+            title="Ils nous ont fait confiance."
             aside={
               <Link href="/realisations" className="link-arrow">
-                Toutes les réalisations
+                Voir les {projects.length} projets
                 <ArrowRight />
               </Link>
             }
           />
-          <ProjectGrid projects={projects} />
+          <ProjectGrid projects={projects.slice(0, 2)} featureFirst={false} />
         </div>
       </section>
 
-      <section className="section" id="services" aria-labelledby="services-titre">
+      <section className="section section--dark" aria-labelledby="etapes-titre">
         <div className="container">
           <SectionIntro
-            id="services-titre"
-            eyebrow="Services"
+            id="etapes-titre"
+            eyebrow="Comment ça marche"
             title={
               <>
-                Six expertises, <span className="accent-serif">un seul interlocuteur.</span>
+                Trois étapes, <span className="accent-serif">zéro prise de tête.</span>
               </>
             }
-            lead="Du site vitrine à l’agent IA, chaque prestation répond à une situation précise. Choisissez celle qui ressemble le plus à la vôtre."
-            aside={
-              <Link href="/services" className="link-arrow">
-                Toutes les prestations
-                <ArrowRight />
-              </Link>
-            }
           />
-          <ServiceGrid />
-        </div>
-      </section>
-
-      <AiSpotlight />
-
-      <section className="section section--sand" aria-labelledby="pourquoi-titre">
-        <div className={`container ${styles.why}`}>
-          <div className={styles.whyCopy}>
-            <SectionIntro
-              id="pourquoi-titre"
-              eyebrow="Pourquoi CodeAndGo"
-              title="Un site pensé pour vos clients, pas pour un concours de design."
-            />
-            <ol className={styles.points}>
-              {differentiators.map((item, index) => (
-                <Reveal as="li" key={item.index} className={styles.point} delay={index * 60}>
-                  <h3 className="h4">{item.title}</h3>
-                  <p>{item.text}</p>
-                </Reveal>
-              ))}
-            </ol>
+          <ol className={styles.steps}>
+            {steps.map((step, index) => (
+              <Reveal as="li" key={step.title} className={styles.step} delay={index * 80}>
+                <span className={styles.stepNumber}>{index + 1}</span>
+                <h3 className="h4">{step.title}</h3>
+                <p>{step.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <div className={styles.center}>
+            <Link href="/devis" className="btn btn--primary">
+              Commencer maintenant
+              <ArrowRight />
+            </Link>
           </div>
-          <figure className={styles.whyVisual}>
-            <div className={`photo ${styles.whyPhoto}`}>
-              <Image
-                src="/images/mobile.webp"
-                alt="Une main tient un téléphone affichant un site, devant la vitrine d’une boutique parisienne."
-                width={1280}
-                height={1600}
-                sizes="(min-width: 900px) 40vw, 100vw"
-              />
-            </div>
-            <figcaption className="photo-caption">
-              La plupart de vos visiteurs arrivent sur téléphone : la version mobile est conçue en
-              premier.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="section section--dark" aria-labelledby="methode-titre">
-        <div className="container">
-          <SectionIntro
-            id="methode-titre"
-            eyebrow="Méthode"
-            title={
-              <>
-                Six étapes, <span className="accent-serif">sans zone d’ombre.</span>
-              </>
-            }
-            lead="Vous savez en permanence où en est le projet, ce qui vient d’être validé et ce qui vous sera demandé ensuite."
-          />
-          <ProcessTimeline />
         </div>
       </section>
 
@@ -130,8 +100,8 @@ export default function HomePage() {
           <SectionIntro
             id="tarifs-titre"
             eyebrow="Tarifs"
-            title="Des repères clairs, avant même le devis."
-            lead="Trois points de départ selon l’ampleur du projet. Le montant définitif est établi après un échange."
+            title="Des prix clairs, dès 230 €."
+            lead="Paiement possible en plusieurs fois. Devis gratuit et sans engagement."
             aside={
               <Link href="/tarifs" className="link-arrow">
                 Détail des offres
@@ -139,20 +109,54 @@ export default function HomePage() {
               </Link>
             }
           />
-          <PricingCards />
+          <ul className={styles.plans}>
+            {plans.map((plan, index) => (
+              <Reveal
+                as="li"
+                key={plan.slug}
+                delay={index * 80}
+                className={`${styles.plan} ${plan.recommended ? styles.planHighlight : ''}`}
+              >
+                {plan.recommended ? <span className={styles.planBadge}>Le plus choisi</span> : null}
+                <h3 className="h4">{plan.name}</h3>
+                <p className={styles.planPrice}>
+                  {plan.priceFrom ? (
+                    <>
+                      <span className={styles.planFrom}>dès</span> {plan.priceFrom}
+                    </>
+                  ) : (
+                    'Sur devis'
+                  )}
+                </p>
+                <p className={styles.planText}>{plan.short}</p>
+                <Link
+                  href={plan.priceFrom ? '/devis?type=site-vitrine' : '/devis'}
+                  className={styles.planLink}
+                >
+                  Demander un devis
+                  <ArrowRight width={14} height={14} />
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section" aria-label="Le fondateur">
-        <div className="container">
-          <FounderSection />
-        </div>
-      </section>
-
-      <section className="section section--sand" id="faq" aria-labelledby="faq-titre">
+      <section className="section" id="faq" aria-labelledby="faq-titre">
         <div className="container container--narrow">
-          <SectionIntro id="faq-titre" eyebrow="Questions fréquentes" title="Ce qu’on nous demande le plus souvent" />
-          <FaqList />
+          <SectionIntro
+            id="faq-titre"
+            eyebrow="Questions fréquentes"
+            title="Vos questions, nos réponses."
+          />
+          <FaqList items={essentialFaq} />
+          <p className={styles.faqMore}>
+            Une autre question ?{' '}
+            <Link href="/contact" className="link-arrow">
+              Écrivez-nous
+              <ArrowRight width={14} height={14} />
+            </Link>
+          </p>
         </div>
       </section>
 
