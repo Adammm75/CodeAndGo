@@ -20,9 +20,9 @@ export function FounderSection() {
         <div className={`photo ${styles.frame}`}>
           <Image
             src="/images/studio.webp"
-            alt="Le studio : un grand bureau en bois face aux fenêtres, des croquis de sites épinglés au mur."
+            alt="Au studio : une développeuse code un site sur son portable, la maquette affichée sur un second écran et des croquis sur le bureau."
             width={1600}
-            height={905}
+            height={1062}
             className={styles.image}
             sizes="(max-width: 900px) 100vw, 50vw"
           />

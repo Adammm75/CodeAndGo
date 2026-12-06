@@ -51,7 +51,7 @@ export const services: readonly Service[] = [
     family: 'creer',
     image: {
       src: '/images/site-vitrine.webp',
-      alt: 'Un site vitrine de fleuriste affiché sur un ordinateur portable et sur un téléphone, posés sur un comptoir fleuri.',
+      alt: 'Une fleuriste vérifie le site de sa boutique sur son ordinateur portable, entre deux bouquets.',
     },
     quoteType: 'site-vitrine',
     priceFrom: '230 €',
@@ -94,7 +94,7 @@ export const services: readonly Service[] = [
     family: 'creer',
     image: {
       src: '/images/boutique-en-ligne.webp',
-      alt: 'Une main tient un téléphone ouvert sur la fiche produit d’un mug, à côté du colis qui vient d’arriver.',
+      alt: 'Une céramiste emballe une commande passée sur sa boutique en ligne, l’ordinateur ouvert sur la liste des commandes.',
     },
     quoteType: 'e-commerce',
     priceFrom: null,
@@ -137,7 +137,7 @@ export const services: readonly Service[] = [
     family: 'creer',
     image: {
       src: '/images/app-mobile.webp',
-      alt: 'Deux téléphones affichent une application de réservation : le choix d’une date puis l’écran de confirmation.',
+      alt: 'Dans un salon de coiffure, une cliente réserve son prochain rendez-vous depuis l’application, sur son téléphone.',
     },
     quoteType: 'application',
     priceFrom: null,
@@ -180,7 +180,7 @@ export const services: readonly Service[] = [
     family: 'automatiser',
     image: {
       src: '/images/workflow-ia.webp',
-      alt: 'Un écran affiche un workflow automatisé : e-mail reçu, déclencheur, traitement IA, tableur puis notification.',
+      alt: 'Le gérant d’une entreprise de plomberie, café à la main, regarde ses e-mails et son tableau de suivi se remplir tout seuls.',
     },
     quoteType: 'ia',
     priceFrom: null,
@@ -225,7 +225,7 @@ export const services: readonly Service[] = [
     family: 'automatiser',
     image: {
       src: '/images/assistant-ia.webp',
-      alt: 'Une cliente échange avec l’assistant IA d’une boutique sur son téléphone : questions, réservation et confirmation.',
+      alt: 'Après le service, un restaurateur consulte sur son téléphone les réservations et réponses gérées par son assistant IA.',
     },
     quoteType: 'agent-ia',
     priceFrom: null,
@@ -270,7 +270,7 @@ export const services: readonly Service[] = [
     family: 'automatiser',
     image: {
       src: '/images/seo-geo.webp',
-      alt: 'Un ordinateur et un téléphone affichent une page de résultats de recherche et une réponse générée par l’IA.',
+      alt: 'Dans une rue commerçante, une passante cherche un commerce à proximité sur son téléphone.',
     },
     quoteType: 'seo',
     priceFrom: null,
