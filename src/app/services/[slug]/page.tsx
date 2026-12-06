@@ -7,9 +7,7 @@ import { FinalCta } from '@/components/FinalCta';
 import { ArrowRight, Check } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
-import { PricingCards } from '@/components/PricingCards';
 import { Reveal } from '@/components/Reveal';
-import { SectionIntro } from '@/components/SectionIntro';
 import { getService, services } from '@/data/services';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
@@ -47,6 +45,7 @@ export default async function ServiceDetailPage({ params }: Params) {
   if (!service) notFound();
 
   const others = services.filter((item) => item.slug !== service.slug);
+  const quoteHref = `/devis?type=${service.quoteType}`;
 
   return (
     <>
@@ -68,13 +67,16 @@ export default async function ServiceDetailPage({ params }: Params) {
           { label: service.title, href: `/services/${service.slug}` },
         ]}
       >
-        <ul className={styles.tags}>
-          {service.tags.map((tag) => (
-            <li key={tag} className="tag">
-              {tag}
-            </li>
-          ))}
-        </ul>
+        <div className={styles.heroActions}>
+          <Link href={quoteHref} className="btn btn--primary">
+            Devis gratuit en 30 s
+            <ArrowRight />
+          </Link>
+          <p className={styles.heroPrice}>
+            {service.priceFrom ? `À partir de ${service.priceFrom}` : 'Prix sur devis'} · Réponse
+            sous 24 h
+          </p>
+        </div>
       </PageHeader>
 
       <section className="section" aria-labelledby="approche-titre">
@@ -95,7 +97,7 @@ export default async function ServiceDetailPage({ params }: Params) {
               </Reveal>
 
               <h2 id="approche-titre" className={`h2 ${styles.sectionTitle}`}>
-                Notre approche
+                Comment on s’y prend
               </h2>
 
               <ul className={styles.approach}>
@@ -126,16 +128,6 @@ export default async function ServiceDetailPage({ params }: Params) {
                 </div>
 
                 <div className={styles.asideBlock}>
-                  <h2 className={styles.asideTitle}>Ce que vous y gagnez</h2>
-                  <p className={styles.asideText}>{service.benefit}</p>
-                </div>
-
-                <div className={styles.asideBlock}>
-                  <h2 className={styles.asideTitle}>{service.objective.label}</h2>
-                  <p className={styles.objective}>{service.objective.value}</p>
-                </div>
-
-                <div className={styles.asideBlock}>
                   <h2 className={styles.asideTitle}>Ce qui est livré</h2>
                   <ul className={styles.deliverables}>
                     {service.deliverables.map((item) => (
@@ -147,29 +139,13 @@ export default async function ServiceDetailPage({ params }: Params) {
                   </ul>
                 </div>
 
-                <Link href="/devis" className="btn btn--primary btn--block">
-                  Demander un devis
+                <Link href={quoteHref} className="btn btn--primary btn--block">
+                  Demander mon devis gratuit
                   <ArrowRight />
                 </Link>
               </aside>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="tarifs-service">
-        <div className="container">
-          <SectionIntro
-            id="tarifs-service"
-            eyebrow="Budget"
-            title={
-              <>
-                Des repères <span className="gradient-text">avant le devis.</span>
-              </>
-            }
-            lead="Les offres ci-dessous couvrent l’ensemble des prestations. Le périmètre exact est arrêté après un premier échange."
-          />
-          <PricingCards />
         </div>
       </section>
 

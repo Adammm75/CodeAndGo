@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { faq } from '@/data/faq';
+import { faq, type FaqItem } from '@/data/faq';
 
 import { ChevronDown } from './Icons';
 import styles from './FaqList.module.css';
@@ -11,12 +11,12 @@ import styles from './FaqList.module.css';
  * Accordéon accessible : boutons réels, `aria-expanded`, un seul panneau
  * ouvert à la fois, animation de hauteur via `grid-template-rows`.
  */
-export function FaqList() {
-  const [openId, setOpenId] = useState<string | null>(faq[0]?.id ?? null);
+export function FaqList({ items = faq }: { items?: readonly FaqItem[] }) {
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
     <ul className={styles.list}>
-      {faq.map((item) => {
+      {items.map((item) => {
         const open = openId === item.id;
         return (
           <li key={item.id} className={styles.item}>
@@ -30,7 +30,10 @@ export function FaqList() {
                 onClick={() => setOpenId(open ? null : item.id)}
               >
                 <span className={styles.question}>{item.question}</span>
-                <span className={`${styles.icon} ${open ? styles.iconOpen : ''}`} aria-hidden="true">
+                <span
+                  className={`${styles.icon} ${open ? styles.iconOpen : ''}`}
+                  aria-hidden="true"
+                >
                   <ChevronDown />
                 </span>
               </button>

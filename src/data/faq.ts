@@ -1,8 +1,4 @@
-export type FaqItem = {
-  readonly id: string;
-  readonly question: string;
-  readonly answer: string;
-};
+export type FaqItem = { readonly id: string; readonly question: string; readonly answer: string };
 
 export const faq: readonly FaqItem[] = [
   {
@@ -78,3 +74,9 @@ export const faq: readonly FaqItem[] = [
       'Le site vous appartient et reste utilisable sans moi. L’offre Professionnel inclut un mois d’accompagnement pour les ajustements qui apparaissent une fois le site en usage réel. Au-delà, les évolutions sont réalisées à la demande, chiffrées à l’avance, sans abonnement imposé.',
   },
 ];
+
+/** Les cinq questions qui lèvent le plus de freins, pour la page d’accueil. */
+const essentialIds = ['paiement', 'delais', 'contenus', 'autonomie', 'apres'];
+export const essentialFaq: readonly FaqItem[] = essentialIds
+  .map((id) => faq.find((item) => item.id === id))
+  .filter((item): item is FaqItem => Boolean(item));

@@ -9,6 +9,8 @@ export type Plan = {
   /** Délai indicatif. `null` pour ne pas l'afficher. */
   readonly delay: string | null;
   readonly summary: string;
+  /** Résumé en quelques mots, pour les aperçus. */
+  readonly short: string;
   readonly includes: readonly string[];
   readonly recommended: boolean;
 };
@@ -23,13 +25,13 @@ export const plans: readonly Plan[] = [
     delay: null,
     summary:
       'Un site vitrine concis, complet et immédiatement crédible, concentré sur une seule action : vous contacter.',
+    short: 'Site vitrine jusqu’à 5 sections, prêt à recevoir vos clients.',
     includes: [
       'Site vitrine jusqu’à 5 sections',
       'Design sur mesure, mobile et desktop',
       'Formulaire de contact fonctionnel',
       'Optimisation technique de base (SEO, vitesse)',
       'Nom de domaine et mise en ligne',
-      'Prise en main en visioconférence',
     ],
     recommended: false,
   },
@@ -42,14 +44,12 @@ export const plans: readonly Plan[] = [
     delay: null,
     summary:
       'Un site multi-pages structuré autour de vos différentes offres, avec un travail éditorial et SEO approfondi.',
+    short: 'Site multi-pages, une page par offre, SEO complet.',
     includes: [
       'Site multi-pages (jusqu’à 8 pages)',
       'Pages dédiées par service ou par offre',
-      'Aide à la structuration des contenus',
       'Optimisation SEO on-page complète',
-      'Données structurées et pages légales',
       'Formulaire avancé ou demande de devis',
-      'Autonomie sur les contenus modifiables',
       'Un mois d’accompagnement après la mise en ligne',
     ],
     recommended: true,
@@ -65,15 +65,13 @@ export const plans: readonly Plan[] = [
     delay: 'À définir au cadrage',
     summary:
       'Un projet cadré spécifiquement : boutique en ligne, application iOS et Android, automatisations n8n, Make ou Power Automate, agent IA ou stratégie SEO & GEO.',
+    short: 'Boutique en ligne, application, automatisation, agent IA ou SEO & GEO.',
     includes: [
       'Atelier de cadrage et périmètre écrit',
       'Boutique en ligne ou application mobile',
       'Automatisations n8n, Make ou Power Automate',
       'Agents IA encadrés et documentés',
       'Référencement SEO & GEO, refonte',
-      'Intégrations tierces (paiement, CRM, API)',
-      'Recette structurée avant mise en ligne',
-      'Accompagnement et évolutions planifiées',
     ],
     recommended: false,
   },

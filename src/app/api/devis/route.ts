@@ -3,12 +3,9 @@ import { NextResponse } from 'next/server';
 import { clientKey, isMailerConfigured, rateLimit, recipients, sendMail } from '@/lib/mailer';
 import {
   budgetOptions,
-  goalOptions,
   labelOf,
-  needOptions,
   normalizeQuote,
   projectTypes,
-  timelineOptions,
   validateQuote,
   type QuotePayload,
 } from '@/lib/quote';
@@ -20,25 +17,17 @@ function buildMessage(payload: QuotePayload): string {
   const lines = [
     'Nouvelle demande de devis — codeandgo.fr',
     '',
-    `Nom             : ${payload.name}`,
-    `E-mail          : ${payload.email}`,
-    `Téléphone       : ${payload.phone || '—'}`,
-    `Structure       : ${payload.company || '—'}`,
+    `Projet     : ${labelOf(projectTypes, payload.projectType)}`,
+    `Budget     : ${payload.budget ? labelOf(budgetOptions, payload.budget) : '—'}`,
     '',
-    `Type de projet  : ${labelOf(projectTypes, payload.projectType)}`,
-    `Objectifs       : ${payload.goals.map((goal) => labelOf(goalOptions, goal)).join(', ')}`,
-    `Budget          : ${labelOf(budgetOptions, payload.budget)}`,
-    `Échéance        : ${labelOf(timelineOptions, payload.timeline)}`,
-    `Besoins         : ${
-      payload.needs.length > 0
-        ? payload.needs.map((need) => labelOf(needOptions, need)).join(', ')
-        : '—'
-    }`,
+    `Nom        : ${payload.name}`,
+    `E-mail     : ${payload.email || '—'}`,
+    `Téléphone  : ${payload.phone || '—'}`,
     '',
     'Message :',
     payload.message || '—',
     '',
-    `Consentement    : accordé le ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}`,
+    `Consentement : accordé le ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}`,
   ];
 
   return lines.join('\n');
@@ -68,11 +57,7 @@ export async function POST(request: Request) {
   const errors = validateQuote(payload);
   if (Object.keys(errors).length > 0) {
     return NextResponse.json(
-      {
-        ok: false,
-        message: 'Certaines informations sont incomplètes ou invalides.',
-        errors,
-      },
+      { ok: false, message: 'Certaines informations sont incomplètes ou invalides.', errors },
       { status: 400 },
     );
   }
@@ -103,7 +88,7 @@ export async function POST(request: Request) {
   const result = await sendMail({
     subject: `Devis — ${labelOf(projectTypes, payload.projectType)} — ${payload.name}`,
     text: buildMessage(payload),
-    replyTo: payload.email,
+    replyTo: payload.email || undefined,
   });
 
   if (!result.ok) {
@@ -125,6 +110,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    message: 'Votre demande a bien été envoyée. Nous revenons vers vous sous 24 à 48 heures ouvrées.',
+    message: 'Merci ! Votre demande est bien arrivée. Nous vous répondons sous 24 h ouvrées.',
   });
 }

@@ -6,9 +6,7 @@ import { FinalCta } from '@/components/FinalCta';
 import { ArrowRight } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
-import { ProcessTimeline } from '@/components/ProcessTimeline';
 import { Reveal } from '@/components/Reveal';
-import { SectionIntro } from '@/components/SectionIntro';
 import { serviceFamilies, services } from '@/data/services';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
@@ -38,7 +36,7 @@ export default function ServicesPage() {
             Ce que nous <span className="gradient-text">construisons pour vous.</span>
           </>
         }
-        lead="Six expertises réunies en deux familles : créer votre présence en ligne, puis l’automatiser et la rendre visible. Un seul interlocuteur du début à la fin."
+        lead="Six expertises, un seul interlocuteur. Choisissez la vôtre, on s’occupe du reste."
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Services', href: '/services' },
@@ -89,42 +87,16 @@ export default function ServicesPage() {
 
                         <p className={styles.promise}>{service.promise}</p>
 
-                        <dl className={styles.facts}>
-                          <div>
-                            <dt>Pour qui</dt>
-                            <dd>{service.audience}</dd>
-                          </div>
-                        </dl>
-
-                        <ul className={styles.tags}>
-                          {service.tags.map((tag) => (
-                            <li key={tag} className="tag">
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
+                        <Link href={`/devis?type=${service.quoteType}`} className={styles.quote}>
+                          {service.priceFrom ? `Dès ${service.priceFrom} · ` : ''}
+                          Demander un devis
+                        </Link>
                       </article>
                     </Reveal>
                   ))}
               </ul>
             </section>
           ))}
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="methode-services">
-        <div className="container">
-          <SectionIntro
-            id="methode-services"
-            eyebrow="Comment se déroule un projet"
-            title={
-              <>
-                Une méthode <span className="gradient-text">identique pour tous les projets.</span>
-              </>
-            }
-            lead="Quelle que soit la prestation, les six étapes restent les mêmes. Seule leur profondeur varie."
-          />
-          <ProcessTimeline />
         </div>
       </section>
 

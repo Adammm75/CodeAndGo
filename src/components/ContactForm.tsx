@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 
 import { ArrowRight, Check } from './Icons';
-import styles from './QuoteWizard.module.css';
+import styles from './FormFields.module.css';
 
 type Errors = Partial<Record<'name' | 'email' | 'phone' | 'message' | 'consent', string>>;
 type Status = 'idle' | 'sending' | 'sent' | 'error';

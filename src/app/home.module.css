@@ -1,47 +1,123 @@
-.why {
+.steps {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+  gap: 1rem;
+  counter-reset: step;
 }
 
-.whyCopy {
-  min-width: 0;
-}
-
-.points {
-  border-top: 1px solid var(--border-strong);
-}
-
-.point {
+.step {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.4rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  background: rgba(255, 255, 255, 0.03);
 }
 
-.point p {
+.step p {
   color: var(--muted);
-  max-width: 60ch;
-  text-wrap: pretty;
 }
 
-.whyVisual {
-  margin: 0;
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
-.whyPhoto {
-  aspect-ratio: 4 / 5;
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
-@media (min-width: 900px) {
-  .why {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  }
+.plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
 
-  .whyVisual {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface);
+}
+
+.planHighlight {
+  border-color: var(--accent);
+  box-shadow: 0 20px 50px -30px rgba(37, 87, 230, 0.55);
+}
+
+.planBadge {
+  position: absolute;
+  top: -0.75rem;
+  left: 1.6rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.planPrice {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.planFrom {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted-dim);
+}
+
+.planText {
+  flex: 1;
+  color: var(--muted);
+}
+
+.planLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.planLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.planLink:hover {
+  color: var(--accent-ink);
+}
+
+.faqMore {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+@media (min-width: 800px) {
+  .steps,
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

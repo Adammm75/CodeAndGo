@@ -16,7 +16,7 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
 }
@@ -29,48 +29,11 @@
 }
 
 .title {
-  max-width: 14ch;
+  max-width: 13ch;
 }
 
 .intro {
   max-width: 52ch;
-}
-
-.offers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  max-width: 600px;
-}
-
-.offer {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 34px;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--text);
-  transition:
-    border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
-}
-
-.offer::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gradient);
-}
-
-.offer:hover {
-  border-color: var(--highlight);
-  background: rgba(127, 216, 255, 0.08);
 }
 
 .actions {
@@ -80,36 +43,22 @@
   margin-top: 0.4rem;
 }
 
-.facts {
+.promises {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
-  margin-top: 1.4rem;
-  border-top: 1px solid var(--border);
-  width: 100%;
-  max-width: 520px;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-.facts > div {
-  flex: 1 1 0;
-  padding: 1rem 1rem 0 0;
+.promises li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.facts > div + div {
-  padding-left: 1rem;
-  border-left: 1px solid var(--border);
-}
-
-.facts dt {
-  font-size: 0.8rem;
-  color: var(--muted-dim);
-}
-
-.facts dd {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.promises svg {
+  color: var(--highlight);
 }
 
 .visual {
@@ -117,7 +66,7 @@
 }
 
 .photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
   outline: 1px solid rgba(255, 255, 255, 0.08);
   outline-offset: -1px;
@@ -130,9 +79,5 @@
 
   .title {
     max-width: 18ch;
-  }
-
-  .photo {
-    aspect-ratio: 4 / 3;
   }
 }
