@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Playfair_Display, Schibsted_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { Analytics } from '@vercel/analytics/next';
+
 import { AnalyticsBridge } from '@/components/AnalyticsBridge';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -144,6 +146,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <WhatsAppButton />
         <RevealObserver />
         <AnalyticsBridge />
+        <Analytics />
       </body>
     </html>
   );
