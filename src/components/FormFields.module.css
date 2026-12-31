@@ -37,7 +37,7 @@
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
   transition:
     color 0.3s var(--ease),
@@ -76,7 +76,7 @@
   border-radius: 50%;
   background: var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.875rem;
 }
 
 .stepCurrent .stepNumber {
@@ -98,8 +98,7 @@
   padding: clamp(1.4rem, 3.5vw, 2.5rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background:
-    var(--surface);
+  background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 
@@ -118,8 +117,8 @@
 
 .panelCount {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   color: var(--muted-dim);
 }
 
@@ -133,7 +132,7 @@
 }
 
 .legend {
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text);
   padding: 0;
@@ -155,7 +154,7 @@
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: #fff;
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.45;
   color: var(--muted);
   cursor: pointer;
@@ -216,7 +215,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  font-size: 0.86rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -227,7 +226,7 @@
 
 .hint {
   margin-left: auto;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--muted-dim);
 }
@@ -235,13 +234,14 @@
 .input,
 .textarea {
   width: 100%;
-  padding: 0.75rem 0.9rem;
-  border-radius: var(--radius-sm);
+  min-height: 54px;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: #fff;
   color: var(--text);
   box-shadow: inset 0 1px 2px rgba(14, 20, 36, 0.04);
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   transition:
     border-color 0.2s var(--ease),
     box-shadow 0.2s var(--ease);
@@ -271,7 +271,7 @@
 
 .input:hover,
 .textarea:hover {
-  border-color: rgba(14, 20, 36, 0.32);
+  border-color: rgba(14, 20, 36, 0.45);
 }
 
 .input:focus,
@@ -286,10 +286,24 @@
   border-color: #b42318;
 }
 
+.select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230b1020' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 1rem center;
+}
+
+.either {
+  margin-top: -0.6rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
 /* --- Erreurs --- */
 
 .error {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   line-height: 1.45;
   color: #b42318;
 }
@@ -299,7 +313,7 @@
   border-radius: var(--radius);
   border: 1px solid rgba(190, 40, 40, 0.35);
   background: rgba(190, 40, 40, 0.06);
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: #8f1d14;
   text-wrap: pretty;
@@ -328,14 +342,12 @@
 }
 
 .recapRow dt {
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--muted-dim);
 }
 
 .recapRow dd {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--text);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -351,7 +363,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
-  font-size: 0.87rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted);
   cursor: pointer;
@@ -388,8 +400,7 @@
   padding: clamp(2.25rem, 6vw, 4rem) clamp(1.4rem, 4vw, 3rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--accent);
-  background:
-    var(--surface);
+  background: var(--surface);
   text-align: center;
 }
 
@@ -401,7 +412,7 @@
   border-radius: 50%;
   background: var(--gradient);
   color: #fff;
-  }
+}
 
 .doneTitle {
   margin: 0;
@@ -416,7 +427,7 @@
 }
 
 .doneHint {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
 }
 

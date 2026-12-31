@@ -19,16 +19,11 @@
 }
 
 .pitch {
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
   max-width: 44ch;
   text-wrap: pretty;
-}
-
-.signature {
-  font-size: 0.85rem;
-  color: var(--muted-dim);
 }
 
 .socials {
@@ -42,7 +37,7 @@
   align-items: center;
   gap: 0.3rem;
   min-height: 32px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text);
 }
@@ -54,7 +49,7 @@
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
   gap: 2rem;
 }
 
@@ -65,9 +60,10 @@
 }
 
 .columnTitle {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
+  font-family: var(--font-display);
   font-weight: 600;
-  color: var(--muted-dim);
+  color: var(--muted);
 }
 
 .links {
@@ -77,7 +73,7 @@
 }
 
 .link {
-  font-size: 0.94rem;
+  font-size: 1rem;
   color: var(--text);
 }
 
@@ -97,8 +93,20 @@
 }
 
 .area {
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--muted-dim);
+}
+
+.wordmark {
+  display: flex;
+  justify-content: center;
+  padding-inline: 2vw;
+  font-family: var(--font-display);
+  font-size: 19vw;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: var(--brand);
 }
 
 .bottom {
@@ -107,12 +115,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.5rem calc(1.5rem + 64px);
+  padding-block: 1.5rem calc(1.5rem + 72px);
   border-top: 1px solid var(--border);
 }
 
 .copy {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
 }
 
@@ -123,7 +131,7 @@
 }
 
 .legalLink {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--muted);
 }
 

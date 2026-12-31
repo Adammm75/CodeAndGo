@@ -30,12 +30,12 @@
   border-radius: 50%;
   background: var(--navy);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .optional {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--muted-dim);
 }
@@ -55,7 +55,7 @@
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: #fff;
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text);
   cursor: pointer;
@@ -68,7 +68,7 @@
 .chipSmall {
   min-height: 40px;
   padding: 0.45rem 0.9rem;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
 }
 
 .chip input {
@@ -113,7 +113,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #178a45;
 }
@@ -125,7 +125,7 @@
 
 .legal {
   margin-top: -0.6rem;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
 }
 

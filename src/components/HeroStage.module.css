@@ -1,0 +1,153 @@
+.stage {
+  position: relative;
+}
+
+.devices {
+  position: relative;
+  padding-left: 11%;
+}
+
+.phone {
+  position: absolute;
+  left: 0;
+  bottom: -5%;
+  z-index: 2;
+  width: 25%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.previous {
+  z-index: 1;
+}
+
+.active,
+.first {
+  z-index: 2;
+}
+
+.phone .pan {
+  width: 100%;
+  height: auto;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.4rem 0 0 34%;
+  padding-right: calc(var(--gutter) + 4vw);
+  color: var(--navy);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+}
+
+.dots {
+  display: flex;
+}
+
+/* Zone tactile confortable, point visuellement petit. */
+.dot {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding: 0 4px;
+}
+
+.dot::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: #aeb8cf;
+  transition:
+    width 0.4s var(--ease),
+    background-color 0.4s var(--ease);
+}
+
+.dotOn::before {
+  width: 30px;
+  background: var(--brand);
+}
+
+.caption {
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Le nouveau site arrive en biais, à la pente du logo. */
+  .active {
+    animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  .phone .active {
+    animation-delay: 0.12s;
+  }
+
+  .running .active .pan,
+  .running .first .pan {
+    animation: pan 4.2s cubic-bezier(0.5, 0, 0.3, 1) 1.4s both;
+  }
+
+  .caption {
+    animation: caption 0.5s var(--ease) both;
+  }
+
+  @keyframes wipe {
+    from {
+      clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%);
+    }
+    to {
+      clip-path: polygon(-30% 0, 130% 0, 100% 100%, -60% 100%);
+    }
+  }
+
+  @keyframes pan {
+    to {
+      transform: translateY(-34%);
+    }
+  }
+
+  @keyframes caption {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+  }
+}
+
+@media (max-width: 999px) {
+  .phone {
+    width: 28%;
+  }
+
+  .controls {
+    margin-left: 31%;
+    padding-right: calc(var(--gutter) * 1.5);
+    gap: 0.5rem;
+  }
+
+  .caption span {
+    display: none;
+  }
+}

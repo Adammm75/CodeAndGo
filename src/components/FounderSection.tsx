@@ -1,76 +1,78 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { site } from '@/data/site';
 
-import { ArrowRight, Mail, Phone } from './Icons';
 import styles from './FounderSection.module.css';
+import { ArrowUpRight, Check, Mail, Phone } from './Icons';
+import { Reveal } from './Reveal';
+import { SplitTitle } from './SplitTitle';
 
-const commitments = [
-  'Un interlocuteur unique, du premier échange à la mise en ligne',
-  'Des décisions expliquées, jamais imposées',
-  'Des étapes visibles et un périmètre écrit',
-  'Un site conçu pour évoluer après sa mise en ligne',
+const points = [
+  'Je conçois, je développe et je mets en ligne votre projet.',
+  'Je vous explique chaque décision, sans jargon.',
+  'Je reste votre contact après la mise en ligne.',
 ];
 
+/** Fiche du fondateur : nom, métier, engagements et liens directs. */
 export function FounderSection() {
+  const [firstName, ...rest] = site.founder.name.split(' ');
+
   return (
     <div className={styles.layout}>
-      <figure className={styles.portrait}>
-        <div className={`photo ${styles.frame}`}>
-          <Image
-            src="/images/studio.webp"
-            alt="Au studio : une développeuse code un site sur son portable, la maquette affichée sur un second écran et des croquis sur le bureau."
-            width={1600}
-            height={1062}
-            className={styles.image}
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
-        </div>
-        <figcaption className={styles.identity}>
-          <span className={styles.name}>{site.founder.name}</span>
-          <span className={styles.role}>
-            {site.founder.role} · {site.founder.secondaryRole}
-          </span>
-        </figcaption>
-      </figure>
+      <Reveal className={`photo ${styles.photo}`}>
+        <Image
+          src="/images/bureau.webp"
+          alt="Un bureau de travail : la maquette d’un site affichée à l’écran, un carnet de croquis et une tasse de café."
+          width={785}
+          height={1062}
+          sizes="(max-width: 900px) 100vw, 45vw"
+        />
+      </Reveal>
 
-      <div className={styles.content}>
-        <p className="eyebrow">Le studio</p>
-
-        <h2 className={`h2 ${styles.title}`}>
-          Une structure indépendante, <span className="gradient-text">pilotée par une seule personne.</span>
-        </h2>
-
-        <p className={`lead ${styles.lead}`}>
-          CodeAndGo est une agence web et IA indépendante fondée par {site.founder.name},
-          développeur web full stack. Pas de chaîne d’intermédiaires : la personne qui conçoit
-          votre site est celle qui le développe, le met en ligne et vous en explique le
-          fonctionnement.
-        </p>
-
-        <ul className={styles.commitments}>
-          {commitments.map((item) => (
-            <li key={item} className={styles.commitment}>
-              {item}
+      <div className={styles.card}>
+        <Reveal as="p" className={styles.role}>
+          {site.founder.role}
+          <br />
+          {site.founder.secondaryRole}
+        </Reveal>
+        <SplitTitle className={`h2 ${styles.name}`}>
+          {firstName} {rest.join(' ').toUpperCase()}
+        </SplitTitle>
+        <Reveal as="p" className={styles.bio} delay={100}>
+          J’ai fondé {site.name} pour que les indépendants, les commerces et les PME aient un site,
+          une app ou une automatisation bien faits, avec une seule personne à qui parler.
+        </Reveal>
+        <Reveal as="ul" className={styles.points} delay={160}>
+          {points.map((point) => (
+            <li key={point}>
+              <span>
+                <Check width={16} height={16} />
+              </span>
+              {point}
             </li>
           ))}
-        </ul>
-
-        <div className={styles.actions}>
-          <Link href="/a-propos" className="btn btn--ghost btn--sm">
-            En savoir plus
-            <ArrowRight />
-          </Link>
-          <a href={site.contact.phoneHref} className={styles.contactLink}>
+        </Reveal>
+        <Reveal className={styles.links} delay={220}>
+          {site.founder.linkedin ? (
+            <a
+              href={site.founder.linkedin}
+              className={`btn ${styles.linkedin}`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Mon profil LinkedIn
+              <ArrowUpRight />
+            </a>
+          ) : null}
+          <a href={site.contact.phoneHref} className={styles.contact}>
             <Phone />
             {site.contact.phone}
           </a>
-          <a href={site.contact.emailHref} className={styles.contactLink}>
+          <a href={site.contact.emailHref} className={styles.contact}>
             <Mail />
             {site.contact.email}
           </a>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

@@ -23,7 +23,7 @@
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--muted);
   transition:
     color 0.3s var(--ease),
@@ -48,7 +48,7 @@
 }
 
 .count {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
 }
 

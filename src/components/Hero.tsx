@@ -1,83 +1,73 @@
-import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 
 import { plans } from '@/data/pricing';
+import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 
-import { ArrowRight, Check } from './Icons';
+import { Bands } from './Bands';
 import styles from './Hero.module.css';
+import { HeroStage, type StageItem } from './HeroStage';
+import { ArrowRight } from './Icons';
+import { RollingNumber } from './RollingNumber';
+import { SplitTitle } from './SplitTitle';
 
-const promises = [
-  'Devis gratuit sous 24 h',
-  `Sites dès ${plans[0]?.priceFrom ?? '230 €'}`,
-  'Paiement en plusieurs fois',
-];
+const stage: StageItem[] = projects.flatMap((project) =>
+  project.mobile && project.kind
+    ? [
+        {
+          slug: project.slug,
+          title: project.title,
+          kind: project.kind,
+          host: project.host ?? project.title,
+          desktop: project.image,
+          mobile: project.mobile,
+        },
+      ]
+    : [],
+);
+
+const delay = (ms: number) => ({ '--enter-delay': `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
   return (
-    <section className={`section--dark ${styles.hero}`} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <div className={`section--brand ${styles.backdrop}`} aria-hidden="true">
+        <Bands />
+      </div>
+
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <p className="badge-dot enter">{site.availability}</p>
+          <SplitTitle as="h1" now id="hero-title" className={`display ${styles.title}`}>
+            Votre site, votre app, votre IA.
+          </SplitTitle>
 
-          <h1
-            id="hero-title"
-            className={`display enter ${styles.title}`}
-            style={{ '--enter-delay': '80ms' } as CSSProperties}
-          >
-            Votre site, votre app, votre IA. <span className="accent-serif">Clés en main.</span>
-          </h1>
-
-          <p
-            className={`lead enter ${styles.intro}`}
-            style={{ '--enter-delay': '160ms' } as CSSProperties}
-          >
-            Sites internet, applications mobiles, automatisations IA et référencement, pour les
-            indépendants, commerces et PME.
+          <p className={`enter ${styles.intro}`} style={delay(260)}>
+            Clés en main, pour les indépendants, les commerces et les PME.
           </p>
 
-          <div
-            className={`enter ${styles.actions}`}
-            style={{ '--enter-delay': '240ms' } as CSSProperties}
-          >
-            <Link href="/devis" className="btn btn--primary">
-              Devis gratuit en 30 s
+          <div className={`enter ${styles.actions}`} style={delay(340)}>
+            <Link href="/devis" className={`btn ${styles.cta}`}>
+              Devis gratuit en 30 s
               <ArrowRight />
             </Link>
-            <Link href="#services" className="btn btn--ghost">
-              Voir les services
-            </Link>
+            <a href={site.contact.phoneHref} className={styles.call}>
+              ou appelez le {site.contact.phone.replace(/ /g, '\u00a0')}
+            </a>
           </div>
 
-          <ul
-            className={`enter ${styles.promises}`}
-            style={{ '--enter-delay': '320ms' } as CSSProperties}
-          >
-            {promises.map((text) => (
-              <li key={text}>
-                <Check width={16} height={16} aria-hidden="true" />
-                {text}
-              </li>
-            ))}
-          </ul>
+          <p className={`enter ${styles.price}`} style={delay(420)}>
+            Sites dès{' '}
+            <strong>
+              <RollingNumber value={(plans[0]?.priceFrom ?? '230 €').replace(' ', '\u00a0')} />
+            </strong>
+            , payables en plusieurs fois
+          </p>
         </div>
 
-        <figure
-          className={`enter ${styles.visual}`}
-          style={{ '--enter-delay': '200ms' } as CSSProperties}
-        >
-          <div className={`photo ${styles.photo}`}>
-            <Image
-              src="/images/hero-services.webp"
-              alt="Dans son café, une gérante découvre son nouveau site sur un ordinateur portable avec le développeur qui l’a conçu."
-              width={1600}
-              height={1200}
-              priority
-              sizes="(max-width: 900px) 100vw, 560px"
-            />
-          </div>
-        </figure>
+        <div className={`enter ${styles.visual}`} style={delay(200)}>
+          <HeroStage items={stage} />
+        </div>
       </div>
     </section>
   );

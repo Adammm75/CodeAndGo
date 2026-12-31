@@ -1,0 +1,165 @@
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.slot {
+  --k: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding-bottom: 0;
+  border-radius: clamp(26px, 3vw, 40px);
+  color: #fff;
+}
+
+.navy {
+  background: var(--navy);
+}
+
+.blue {
+  background: var(--brand);
+}
+
+.violet {
+  background: var(--violet-deep);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kind {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.kind::first-letter {
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.text {
+  max-width: 30ch;
+  margin-top: 1rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.4rem;
+  margin-top: 1.5rem;
+}
+
+.main,
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.main {
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+}
+
+.live:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.main svg,
+.live svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.main:hover svg,
+.live:hover svg {
+  transform: translateX(3px);
+}
+
+.visual {
+  position: relative;
+  align-self: end;
+  padding-left: 13%;
+}
+
+.browser {
+  border-radius: 18px 18px 0 0;
+  margin-right: calc(clamp(1.5rem, 4vw, 3.5rem) * -1);
+}
+
+.phone {
+  position: absolute;
+  bottom: -12%;
+  left: 0;
+  width: 27%;
+}
+
+.pan {
+  width: 100%;
+  height: auto;
+}
+
+/* Le téléphone parcourt la page au survol de la carte. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pan {
+    transition: transform 2.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover .pan {
+    transform: translateY(-30%);
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    min-height: min(34rem, 72vh);
+  }
+
+  .copy {
+    align-self: center;
+    padding-bottom: clamp(1.5rem, 4vw, 3.5rem);
+  }
+}
+
+/* Pile : seulement si la carte tient entière sous l'en-tête. */
+@media (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .slot {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+
+  .card {
+    transform: scale(calc(1 - var(--k) * 0.05));
+    transform-origin: 50% 0;
+    filter: brightness(calc(1 - var(--k) * 0.35));
+  }
+}

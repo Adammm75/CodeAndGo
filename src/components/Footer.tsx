@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 
 import { services } from '@/data/services';
 import { legalNav, mainNav, site } from '@/data/site';
@@ -9,6 +10,9 @@ import styles from './Footer.module.css';
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const socials = site.founder.linkedin
+    ? [...site.socials, { label: 'LinkedIn', href: site.founder.linkedin }]
+    : site.socials;
 
   return (
     <footer className={`on-dark ${styles.footer}`}>
@@ -19,10 +23,8 @@ export function Footer() {
             Agence web &amp; IA indépendante : sites internet, applications mobiles,
             automatisations, agents IA et référencement SEO &amp; GEO.
           </p>
-          <p className={styles.signature}>Web · Mobile · Automatisation · IA · SEO & GEO</p>
-
           <ul className={styles.socials}>
-            {site.socials.map((social) => (
+            {socials.map((social) => (
               <li key={social.href}>
                 <a
                   href={social.href}
@@ -104,6 +106,15 @@ export function Footer() {
           </div>
         </nav>
       </div>
+
+      {/* Le nom en très grand, lettre par lettre. */}
+      <p className={`split split--view ${styles.wordmark}`} aria-hidden="true">
+        {'CodeAndGo'.split('').map((letter, index) => (
+          <span className="sw" key={index}>
+            <span style={{ '--i': index } as CSSProperties}>{letter}</span>
+          </span>
+        ))}
+      </p>
 
       <div className={`container ${styles.bottom}`}>
         <p className={styles.copy}>

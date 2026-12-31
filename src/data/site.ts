@@ -3,9 +3,10 @@
  * Toute modification de contenu transverse doit passer par ce fichier.
  */
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.codeandgo.fr'
-).replace(/\/$/, '');
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.codeandgo.fr').replace(
+  /\/$/,
+  '',
+);
 
 export const site = {
   name: 'CodeAndGo',
@@ -21,6 +22,12 @@ export const site = {
     name: 'Adam Mekkiou',
     role: 'Développeur web full stack freelance',
     secondaryRole: 'Product Owner IA & Blockchain',
+    /**
+     * Adresse du profil LinkedIn (https://www.linkedin.com/in/…). Le lien
+     * apparaît sur la page « À propos » et en pied de page dès qu'elle est
+     * renseignée ; tant qu'elle est vide, rien n'est affiché.
+     */
+    linkedin: '' as string,
   },
   contact: {
     phone: '06 05 87 80 58',
@@ -54,16 +61,13 @@ export const site = {
   },
 } as const;
 
-export type NavItem = {
-  readonly label: string;
-  readonly href: string;
-};
+export type NavItem = { readonly label: string; readonly href: string };
 
 export const mainNav: readonly NavItem[] = [
   { label: 'Accueil', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Réalisations', href: '/realisations' },
-  { label: 'Tarifs', href: '/tarifs' },
+  { label: 'Formules', href: '/tarifs' },
   { label: 'À propos', href: '/a-propos' },
   { label: 'Contact', href: '/contact' },
 ];

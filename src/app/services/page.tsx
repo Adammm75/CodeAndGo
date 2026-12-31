@@ -30,7 +30,6 @@ export default function ServicesPage() {
       />
 
       <PageHeader
-        eyebrow="Nos prestations"
         title={
           <>
             Ce que nous <span className="gradient-text">construisons pour vous.</span>

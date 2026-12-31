@@ -10,7 +10,7 @@
 }
 
 .demoText {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
@@ -61,7 +61,7 @@
 }
 
 .answer p {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.62;
   color: var(--muted);
   max-width: 58ch;
@@ -70,8 +70,8 @@
 
 .answerIndex {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   color: var(--muted-dim);
   padding-top: 0.28rem;
 }
@@ -101,15 +101,13 @@
 }
 
 .meta dt {
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--muted-dim);
   margin-bottom: 0.25rem;
 }
 
 .meta dd {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--text);
 }
 
@@ -122,10 +120,8 @@
 }
 
 .asideTitle {
-  font-size: 0.64rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--muted-dim);
 }
 
@@ -157,9 +153,7 @@
 }
 
 .nextLabel {
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--muted-dim);
   flex: none;
 }
@@ -228,9 +222,11 @@
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--glass);
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--text);
-  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
 }
 
 .liveLink:hover {
@@ -249,7 +245,7 @@
 
 .liveHost {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--muted-dim);
   overflow-wrap: anywhere;
 }

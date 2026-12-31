@@ -25,7 +25,7 @@
 }
 
 .meta {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
 }
 
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 0.35rem;
   margin-top: 0.25rem;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--accent);
 }

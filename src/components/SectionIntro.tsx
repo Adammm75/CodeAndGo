@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 
 import { Reveal } from './Reveal';
 import styles from './SectionIntro.module.css';
+import { SplitTitle } from './SplitTitle';
 
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   align?: 'start' | 'center';
@@ -21,20 +22,20 @@ export function SectionIntro({
   lead,
   align = 'start',
   aside,
-  as: Heading = 'h2',
+  as = 'h2',
   id,
 }: Props) {
   return (
     <div className={`${styles.wrap} ${align === 'center' ? styles.center : ''}`}>
       <div className={styles.main}>
-        <Reveal as="p" className="eyebrow">
-          {eyebrow}
-        </Reveal>
-        <Reveal delay={80}>
-          <Heading id={id} className={`h2 ${styles.title}`}>
-            {title}
-          </Heading>
-        </Reveal>
+        {eyebrow ? (
+          <Reveal as="p" className="eyebrow">
+            {eyebrow}
+          </Reveal>
+        ) : null}
+        <SplitTitle as={as} id={id} className={`h2 ${styles.title}`}>
+          {title}
+        </SplitTitle>
         {lead ? (
           <Reveal as="p" delay={150} className={`lead ${styles.lead}`}>
             {lead}

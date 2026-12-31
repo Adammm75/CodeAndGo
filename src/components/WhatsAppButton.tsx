@@ -7,10 +7,10 @@ import { site } from '@/data/site';
 import { WhatsApp } from './Icons';
 import styles from './WhatsAppButton.module.css';
 
-/** Bouton flottant WhatsApp, présent sur toutes les pages sauf le devis. */
+/** Bouton flottant WhatsApp, présent sur toutes les pages sauf celles d'un formulaire. */
 export function WhatsAppButton() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/devis')) return null;
+  if (pathname === '/devis' || pathname === '/contact') return null;
 
   return (
     <a

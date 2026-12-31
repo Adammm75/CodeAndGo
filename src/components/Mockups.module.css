@@ -1,0 +1,69 @@
+.browser {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--navy);
+  box-shadow: 0 40px 80px -34px rgba(11, 16, 32, 0.55);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 38px;
+  padding: 0 1rem;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #46527a;
+}
+
+.host {
+  overflow: hidden;
+  font-size: 0.875rem;
+  color: #b3bdd1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #fff;
+}
+
+.page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone {
+  container-type: inline-size;
+  aspect-ratio: 9 / 19;
+  border-radius: 14% / 6.8%;
+  background: var(--navy);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 34px 60px -24px rgba(11, 16, 32, 0.65);
+}
+
+.screen {
+  position: relative;
+  top: 3.6cqw;
+  left: 3.6cqw;
+  width: calc(100% - 7.2cqw);
+  height: calc(100% - 7.2cqw);
+  overflow: hidden;
+  border-radius: 11cqw;
+  background: #fff;
+}

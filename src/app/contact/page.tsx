@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { ContactForm } from '@/components/ContactForm';
@@ -7,6 +8,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { QrDevis } from '@/components/QrDevis';
 import { Reveal } from '@/components/Reveal';
+import { SectionIntro } from '@/components/SectionIntro';
+import { SplitTitle } from '@/components/SplitTitle';
 import { site } from '@/data/site';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
@@ -14,10 +17,18 @@ import styles from './contact.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact',
-  description:
-    `Contactez CodeAndGo : téléphone ${site.contact.phone}, e-mail ${site.contact.email}. Réponse sous 24 à 48 heures ouvrées.`,
+  description: `Contactez CodeAndGo : téléphone ${site.contact.phone}, e-mail ${site.contact.email}. Réponse sous 24 à 48 heures ouvrées.`,
   path: '/contact',
 });
+
+const steps = [
+  { title: 'Votre message arrive', text: 'Directement chez la personne qui fera votre projet.' },
+  { title: 'On vous répond', text: 'Sous 24 à 48\u00a0h ouvrées, par téléphone ou par e-mail.' },
+  { title: 'Vous recevez un devis', text: 'Gratuit, écrit et sans engagement.' },
+  { title: 'On démarre', text: 'Quand vous le décidez, étape par étape.' },
+];
+
+const [mailUser, mailHost] = site.contact.email.split('@');
 
 export default function ContactPage() {
   return (
@@ -30,100 +41,86 @@ export default function ContactPage() {
       />
 
       <PageHeader
-        eyebrow="Contact"
         title={
           <>
-            Écrivez-nous, <span className="gradient-text">on vous répond vite.</span>
+            Appelez ou écrivez. <span className="gradient-text">On vous répond vite.</span>
           </>
         }
-        lead="Une question, un projet en réflexion ou un simple avis à demander : le premier échange est gratuit et sans engagement."
+        lead="Une question ou un projet en tête : le premier échange est gratuit."
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Contact', href: '/contact' },
         ]}
-      />
+        side={
+          <div className="on-light">
+            <ContactForm />
+          </div>
+        }
+      >
+        <div className={styles.quick}>
+          <p className={styles.quickLabel}>Le plus rapide</p>
+          <a href={site.contact.phoneHref} className={styles.phone}>
+            <Phone width={26} height={26} />
+            {site.contact.phone.replace(/ /g, '\u00a0')}
+          </a>
+          <p className={styles.hours}>
+            Du lundi au vendredi, de 9{'\u00a0'}h à 19{'\u00a0'}h
+          </p>
+          <div className={styles.others}>
+            <a href={site.contact.whatsappHref} target="_blank" rel="noreferrer noopener">
+              <WhatsApp width={20} height={20} />
+              WhatsApp
+            </a>
+            <a href={site.contact.emailHref}>
+              <Mail width={18} height={18} />
+              <span>
+                {mailUser}@<wbr />
+                {mailHost}
+              </span>
+            </a>
+          </div>
+        </div>
+      </PageHeader>
 
-      <section className="section" aria-label="Formulaire de contact">
+      <section className="section" aria-labelledby="suite-titre">
         <div className="container">
-          <div className={styles.layout}>
-            <div className={styles.form}>
-              <ContactForm />
-            </div>
+          <SectionIntro id="suite-titre" title={'Et après\u00a0? Quatre étapes simples.'} />
+          <ol className={styles.steps}>
+            {steps.map((step, index) => (
+              <Reveal as="li" key={step.title} className={styles.step} delay={index * 100}>
+                <span className={styles.number} aria-hidden="true">
+                  {index + 1}
+                </span>
+                <h3 className="h4">{step.title}</h3>
+                <p>{step.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-            <Reveal from="right" delay={120} className={styles.asideWrap}>
-              <aside className={styles.aside} aria-label="Coordonnées directes">
-                <div className={styles.block}>
-                  <h2 className={styles.blockTitle}>Sur WhatsApp</h2>
-                  <a
-                    href={site.contact.whatsappHref}
-                    className="btn btn--whatsapp btn--block"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <WhatsApp />
-                    Écrire sur WhatsApp
-                  </a>
-                  <p className={styles.note}>Le moyen le plus rapide pour une première question.</p>
-                </div>
-
-                <div className={styles.block}>
-                  <h2 className={styles.blockTitle}>Par téléphone</h2>
-                  <a href={site.contact.phoneHref} className={styles.value}>
-                    <Phone width={15} height={15} />
-                    {site.contact.phone}
-                  </a>
-                  <p className={styles.note}>Du lundi au vendredi, de 9 h à 19 h.</p>
-                </div>
-
-                <div className={styles.block}>
-                  <h2 className={styles.blockTitle}>Par e-mail</h2>
-                  <a href={site.contact.emailHref} className={styles.value}>
-                    <Mail width={15} height={15} />
-                    <span>
-                      {site.contact.email.split('@')[0]}@<wbr />
-                      {site.contact.email.split('@')[1]}
-                    </span>
-                  </a>
-                  <p className={styles.note}>Réponse sous 24 à 48 heures ouvrées.</p>
-                </div>
-
-                <div className={styles.block}>
-                  <h2 className={styles.blockTitle}>Zone d’intervention</h2>
-                  <p className={styles.value}>{site.contact.area}</p>
-                </div>
-
-                <div className={styles.block}>
-                  <h2 className={styles.blockTitle}>Réseaux</h2>
-                  <ul className={styles.socials}>
-                    {site.socials.map((social) => (
-                      <li key={social.href}>
-                        <a
-                          href={social.href}
-                          className={styles.social}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                        >
-                          {social.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <QrDevis />
-
-                <div className={styles.quote}>
-                  <p className={styles.quoteText}>
-                    Vous avez déjà un projet précis&nbsp;? Le formulaire de devis permet de cadrer
-                    le besoin plus finement.
-                  </p>
-                  <Link href="/devis" className="btn btn--ghost btn--sm btn--block">
-                    Demander un devis
-                    <ArrowRight />
-                  </Link>
-                </div>
-              </aside>
+      <section className={`section section--dark ${styles.area}`} aria-labelledby="zone-titre">
+        <div className={`container ${styles.areaInner}`}>
+          <div className={styles.areaCopy}>
+            <SplitTitle id="zone-titre" className="h2">
+              Partout en France.
+            </SplitTitle>
+            <Reveal as="p" className="lead" delay={120}>
+              À distance ou sur site, selon votre projet.
             </Reveal>
+            <Reveal delay={180}>
+              <Link href="/devis" className="btn btn--dark">
+                Demander un devis précis
+                <ArrowRight />
+              </Link>
+            </Reveal>
+            <QrDevis />
+          </div>
+          <div className={styles.radar} data-scene aria-hidden="true">
+            <span className={styles.wave} />
+            <span className={styles.wave} />
+            <span className={styles.wave} />
+            <Image src={site.brand.circle} alt="" width={256} height={256} sizes="180px" />
           </div>
         </div>
       </section>

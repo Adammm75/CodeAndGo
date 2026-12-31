@@ -1,9 +1,9 @@
 /* ==========================================================================
    CodeAndGo — feuille de style globale
-   Direction : la palette du logo (marine profond, bleu, cyan, violet) posée
-   sur une base claire. Le marine habille les zones fortes (en-têtes de page,
-   méthode, appel à l'action, pied de page) ; le dégradé de marque reste un
-   détail (filets, logo), jamais un fond.
+   Direction : la palette du logo (marine profond, bleu, cyan, violet) en
+   aplats francs. Le bleu ouvre chaque page, le marine habille la méthode et
+   le pied de page. La pente du « G » du logo donne les bandes obliques et le
+   sens de tous les mouvements ; le dégradé de marque reste un détail.
 
    1. Jetons de design      5. Boutons
    2. Réinitialisation      6. Cartes & surfaces
@@ -30,7 +30,7 @@
   /* Texte */
   --text: #0e1424;
   --muted: #4a5468;
-  --muted-dim: #667089;
+  --muted-dim: #5d6780;
 
   /* Couleurs de marque, reprises du logo. */
   --cyan: #20d8f3;
@@ -38,6 +38,12 @@
   --violet: #9250ff;
   --gradient: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 50%, var(--violet) 100%);
   --gradient-soft: linear-gradient(100deg, #e6fbfe 0%, #e8efff 50%, #f1e9ff 100%);
+
+  /* Aplats de marque (texte blanc par-dessus). */
+  --brand: #2557e6;
+  --brand-deep: #1a43c2;
+  --brand-light: #3f76ff;
+  --violet-deep: #6a34e0;
 
   /* Accent de lecture : le bleu du logo, assombri pour rester lisible sur blanc. */
   --accent: #2557e6;
@@ -64,27 +70,31 @@
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif;
   --font-display:
-    var(--font-schibsted), var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Helvetica, Arial, sans-serif;
   /* Serif du logotype « CodeAndGo », utilisée pour les mots mis en avant. */
   --font-serif:
     var(--font-playfair), 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
 
   /* Rythme */
-  --container: 1200px;
+  --container: 1280px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-y: clamp(4rem, 8vw, 7rem);
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
 
   /* Mouvement */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: var(--ease);
   --dur: 0.25s;
 
-  --header-h: 72px;
+  --header-h: 76px;
+
+  /* Pente du « G » du logo. */
+  --slant: -22deg;
 
   color-scheme: light;
 }
@@ -114,6 +124,45 @@
   color-scheme: dark;
 }
 
+/* Aplat bleu de marque : ouvertures de page et appels à l'action. */
+.section--brand {
+  --text: #ffffff;
+  --muted: #dfe8ff;
+  --muted-dim: #c9d7ff;
+  --surface: rgba(255, 255, 255, 0.1);
+  --surface-2: rgba(255, 255, 255, 0.14);
+  --surface-3: rgba(255, 255, 255, 0.2);
+  --border: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.45);
+  --accent: #ffffff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.16);
+  --highlight: #c3d4ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--brand);
+}
+
+/* Carte claire posée sur un aplat : on y retrouve les jetons d'origine. */
+.on-light {
+  --text: #0e1424;
+  --muted: #4a5468;
+  --muted-dim: #5d6780;
+  --surface: #ffffff;
+  --surface-2: #eef2f9;
+  --surface-3: #e2e8f3;
+  --border: rgba(14, 20, 36, 0.1);
+  --border-strong: rgba(14, 20, 36, 0.18);
+  --accent: #2557e6;
+  --accent-ink: #1a43c2;
+  --accent-soft: #e8eeff;
+  --highlight: var(--accent);
+  color: var(--text);
+  color-scheme: light;
+}
+
 /* 2. Réinitialisation ----------------------------------------------------- */
 
 *,
@@ -137,8 +186,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -244,41 +293,41 @@ ol {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
-  line-height: 1.04;
-  letter-spacing: -0.032em;
+  font-weight: 700;
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 .h2 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.85rem, 3.6vw, 2.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.028em;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 .h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
-  line-height: 1.22;
-  letter-spacing: -0.018em;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 .lead {
-  font-size: clamp(1.04rem, 1.4vw, 1.18rem);
-  line-height: 1.6;
+  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
   color: var(--muted);
   max-width: 60ch;
   text-wrap: pretty;
@@ -293,33 +342,30 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.78rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--accent);
 }
 
-/* Petit filet aux couleurs du logo : la signature de marque, en discret. */
+/* Petite barre oblique, reprise du « / » du logo. */
 .eyebrow::before {
   content: '';
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--gradient);
+  width: 5px;
+  height: 1.05em;
+  border-radius: 1px;
+  background: currentColor;
+  transform: skewX(var(--slant));
 }
 
 .eyebrow--plain {
   color: var(--muted);
 }
 
-/* Mot ou fin de titre mis en avant : la serif du logotype, en italique. */
+/* Mot ou fin de titre mis en avant : même police, ton de la marque. */
 .gradient-text,
 .accent-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.01em;
   color: var(--highlight);
 }
 
@@ -339,12 +385,14 @@ ol {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 48px;
-  padding: 0.8rem 1.35rem;
-  border-radius: var(--radius-sm);
+  min-height: 54px;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 0.94rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   transition:
     background-color var(--dur) var(--ease),
@@ -390,13 +438,35 @@ ol {
   background: #fff;
 }
 
+/* Sur l'aplat bleu, l'action principale passe en marine. */
+.section--brand .btn--primary {
+  background: var(--navy);
+  box-shadow: none;
+}
+
+.section--brand .btn--primary:hover {
+  background: var(--navy-3);
+}
+
+.section--brand .btn--ghost {
+  background: transparent;
+}
+
+.section--brand .on-light .btn--primary {
+  background: var(--brand);
+}
+
+.section--brand .on-light .btn--primary:hover {
+  background: var(--brand-deep);
+}
+
 .btn--whatsapp {
   color: #fff;
-  background: #1fa855;
+  background: #15803d;
 }
 
 .btn--whatsapp:hover {
-  background: #178a45;
+  background: #116631;
 }
 
 .btn--ghost {
@@ -410,9 +480,9 @@ ol {
 }
 
 .btn--sm {
-  min-height: 40px;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.97rem;
 }
 
 .btn--block {
@@ -430,7 +500,8 @@ ol {
   align-items: center;
   gap: 0.45rem;
   font-weight: 600;
-  font-size: 0.94rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
   color: var(--text);
   padding-block: 0.15rem;
   text-decoration: underline;
@@ -455,10 +526,10 @@ ol {
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
   background: var(--surface-2);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 
@@ -531,15 +602,109 @@ ol {
   /* Entrée du premier écran, sans attendre le défilement. */
   .enter {
     animation: enter 0.8s var(--ease) both;
-    animation-delay: var(--enter-delay, 0ms);
+    animation-delay: calc(var(--enter-delay, 0ms) + 180ms);
   }
 
   @keyframes enter {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(22px);
     }
   }
+
+  /* Titres écrits mot par mot : chaque mot monte derrière sa ligne. */
+  .split .sw > span {
+    display: inline-block;
+    transform-origin: 0 100%;
+  }
+
+  .split--now .sw > span {
+    animation: write 0.85s var(--ease) both;
+    animation-delay: calc(var(--i) * 55ms + 80ms);
+  }
+
+  .js .split--view .sw > span {
+    transform: translateY(115%) rotate(5deg);
+    transition: transform 0.85s var(--ease);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+
+  .js .split--view.is-visible .sw > span {
+    transform: none;
+  }
+
+  @keyframes write {
+    from {
+      transform: translateY(115%) rotate(5deg);
+    }
+  }
+
+  /* Pendant qu'un rideau couvre la page, les entrées attendent leur tour. */
+  .cg-covered .enter,
+  .cg-covered .split--now .sw > span {
+    animation-play-state: paused;
+  }
+
+  .js.cg-covered .reveal {
+    opacity: 0;
+  }
+
+  /* Chiffres qui roulent jusqu'à leur valeur. */
+  .js .roll:not(.is-visible) .roll-digits {
+    transform: translateY(0);
+  }
+
+  .roll-digits {
+    transition: transform 1.4s cubic-bezier(0.2, 0.85, 0.2, 1);
+    transition-delay: calc(var(--i) * 90ms);
+  }
+}
+
+/* Masque de chaque mot : la marge basse évite de rogner les jambages. */
+.sw {
+  display: inline-block;
+  overflow: hidden;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0.12em 0.06em 0.2em 0;
+  margin: -0.12em -0.06em -0.2em 0;
+}
+
+.roll {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.roll-in {
+  display: inline-flex;
+  line-height: 1.1;
+}
+
+.roll-col {
+  display: inline-block;
+  /* Marge de sécurité : l'interlettrage serré rognerait le bord du chiffre. */
+  padding-inline: 0.05em 0.09em;
+  margin-inline: -0.05em -0.09em;
+  height: 1.1em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.roll-digits {
+  display: block;
+  transform: translateY(calc(var(--d) * -1.1em));
+}
+
+.roll-digits > span {
+  display: block;
+  height: 1.1em;
+}
+
+/* Petites scènes animées : elles ne tournent que lorsqu'on les voit. */
+[data-scene]:not(.is-on) *,
+[data-scene]:not(.is-on) *::before,
+[data-scene]:not(.is-on) *::after {
+  animation-play-state: paused !important;
 }
 
 .page-main {
@@ -583,6 +748,7 @@ ol {
   *::before,
   *::after {
     transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
