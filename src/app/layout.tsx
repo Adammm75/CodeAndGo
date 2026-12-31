@@ -86,9 +86,12 @@ export const metadata: Metadata = {
      navigateur a la premiere visite, pour une icone de 16 px. */
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
-      { url: '/brand/logo-32.png', type: 'image/png', sizes: '32x32' },
-      { url: '/brand/logo-192.png', type: 'image/png', sizes: '192x192' },
+      // « ?v= » : à augmenter à chaque changement d'icône, sinon les navigateurs
+      // continuent d'afficher l'ancienne, gardée en mémoire sous la même adresse.
+      { url: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48' },
+      { url: '/brand/onglet-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/brand/onglet-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/brand/onglet.svg', type: 'image/svg+xml', sizes: 'any' },
     ],
     apple: [{ url: '/brand/logo-apple.png', sizes: '180x180' }],
   },
