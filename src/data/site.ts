@@ -52,7 +52,7 @@ export const site = {
    * Mentions obligatoires de l'éditeur. Chaque ligne apparaît sur la page
    * « Mentions légales » dès qu'elle est renseignée.
    */
-  legal: { address: '' as string, siret: '' as string, vat: '' as string },
+  legal: { address: '' as string, siret: '106 875 925 00021' as string, vat: '' as string },
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/codeandgoo/' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@codeandgoweb' },

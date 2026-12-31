@@ -35,7 +35,7 @@ export const faq: readonly FaqItem[] = [
     id: 'hebergement',
     question: 'Qui gère le nom de domaine et l’hébergement ?',
     answer:
-      'Les comptes sont créés à votre nom et vous en restez propriétaire, ce qui vous garantit de pouvoir partir à tout moment. Nous nous occupons de la configuration technique, de la mise en ligne et du certificat de sécurité. Les frais de domaine et d’hébergement sont facturés par les prestataires, directement à vous, en toute transparence.',
+      'Les comptes sont créés à votre nom et vous en restez propriétaire, ce qui vous garantit de pouvoir partir à tout moment. Nous nous occupons de la configuration technique, de la mise en ligne et du certificat de sécurité. Le nom de domaine est inclus dans la formule Essentiel, à 230 €. Les éventuels frais d’hébergement sont facturés par le prestataire, directement à vous, en toute transparence.',
   },
   {
     id: 'refonte',
