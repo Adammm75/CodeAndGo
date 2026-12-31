@@ -1,39 +1,68 @@
 .hero {
-  position: relative;
-  isolation: isolate;
-  padding-bottom: clamp(1rem, 3vw, 2.5rem);
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 3.2vw, 2.75rem));
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
 }
 
-/* L'aplat s'arrête avant le bas : la maquette déborde sur la page claire. */
-.backdrop {
-  position: absolute;
-  inset: 0 0 clamp(8rem, 13vw, 12rem);
-  z-index: -1;
-}
-
-.inner {
+.top {
   display: grid;
-  gap: 3rem;
-  padding-top: calc(var(--header-h) + clamp(1.75rem, 4vw, 3.5rem));
-}
-
-.copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: #fff;
+  gap: 1.75rem;
 }
 
 .title {
-  font-size: clamp(3.3rem, 6.9vw, 6.4rem);
+  font-size: clamp(3.4rem, 17.2vw, 5rem);
   text-wrap: initial;
 }
 
+.site,
+.app,
+.ia {
+  white-space: nowrap;
+}
+
+/* L'offre montrée dans le cadre s'allume et s'incline, comme le « G » du logo. */
+.title :global(.sw) {
+  transition: transform 0.6s var(--ease);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .title :global(.sw) > span {
+    background-image: var(--gradient), linear-gradient(#fff, #fff);
+    background-repeat: no-repeat;
+    background-size:
+      0% 100%,
+      100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: background-size 0.7s var(--ease);
+  }
+
+  .hero[data-view='site'] .site :global(.sw) > span,
+  .hero[data-view='app'] .app :global(.sw) > span,
+  .hero[data-view='ia'] .ia :global(.sw) > span {
+    background-size:
+      100% 100%,
+      100% 100%;
+  }
+}
+
+.hero[data-view='site'] .site :global(.sw),
+.hero[data-view='app'] .app :global(.sw),
+.hero[data-view='ia'] .ia :global(.sw) {
+  transform: skewX(var(--slant));
+}
+
+.side {
+  display: grid;
+  justify-items: start;
+  gap: 1.4rem;
+}
+
 .intro {
-  max-width: 30ch;
-  margin-top: 1.5rem;
-  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
-  line-height: 1.45;
+  max-width: 40ch;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .actions {
@@ -41,84 +70,118 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
-  margin-top: 2rem;
 }
 
 .cta {
-  min-height: 62px;
-  padding-inline: 1.9rem;
-  background: var(--navy);
-  color: #fff;
+  min-height: 60px;
+  padding-inline: 1.7rem;
   font-size: 1.15rem;
 }
 
-.cta:hover {
-  background: var(--navy-3);
-}
-
 .call {
-  padding-block: 0.35rem;
-  border-bottom: 2px solid currentColor;
+  padding-block: 0.5rem;
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 
-.price {
-  margin-top: 1.6rem;
-  font-size: 1.0625rem;
+/* Le cadre part de la marge gauche et file jusqu'au bord droit de l'écran. */
+.stage {
+  margin-top: clamp(2rem, 3.4vw, 3rem);
+  margin-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
 }
 
-.price strong {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+.shot,
+.shotMobile {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
-.visual {
-  min-width: 0;
+.shotMobile {
+  display: none;
 }
 
-@media (min-width: 1000px) {
-  .inner {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
+.stage .scene {
+  position: absolute;
+  top: 50%;
+  right: 3%;
+  width: min(64%, 62rem);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 759px) {
+  .shot {
+    display: none;
   }
 
-  .copy {
-    padding-bottom: clamp(9rem, 14vw, 13.5rem);
+  .shotMobile {
+    display: block;
+  }
+
+  .stage .scene {
+    right: 0;
+    width: 100%;
+  }
+}
+
+/* Deux lignes : la seconde partage sa rangée avec l'accroche. */
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 clamp(2rem, 5vw, 5rem);
+    align-items: end;
   }
 
   .title {
-    max-width: 7.2ch;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: clamp(4.6rem, 8.2vw, 7.4rem);
   }
 
-  /* La maquette file jusqu'au bord droit de l'écran. */
-  .visual {
-    margin-top: clamp(5.5rem, 10.5vw, 10rem);
-    margin-right: calc((100vw - min(100vw, var(--container))) / -2 - var(--gutter) - 3vw);
+  .ia {
+    display: block;
+    width: max-content;
   }
-}
 
-/* Écran intermédiaire : la maquette est basse, on la cale sur le bas de l'aplat. */
-@media (min-width: 1000px) and (max-width: 1240px) {
-  .visual {
-    align-self: end;
-  }
-}
-
-@media (max-width: 999px) {
-  .visual {
-    margin-right: calc(var(--gutter) * -1.5);
+  .side {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: max-content;
   }
 }
 
-@media (max-width: 560px) {
-  .title {
-    font-size: clamp(3.2rem, 16.5vw, 4.6rem);
+@media (min-width: 900px) {
+  .intro {
+    max-width: none;
+    font-size: clamp(1rem, 1.28vw, 1.1875rem);
   }
 
-  .backdrop {
-    bottom: 9rem;
+  .side {
+    gap: 0.6rem;
+  }
+
+  .cta {
+    min-height: 56px;
+  }
+}
+
+/* Écran intermédiaire : l'accroche passe sous le titre, sur une seule rangée. */
+@media (min-width: 900px) and (max-width: 1240px) {
+  .side {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: center;
+    justify-content: space-between;
+    justify-self: stretch;
+    width: auto;
+    margin-top: 1.5rem;
   }
 }

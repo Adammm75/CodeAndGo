@@ -16,7 +16,7 @@
   padding: clamp(1.6rem, 2.6vw, 2.4rem);
   border-radius: clamp(26px, 2.6vw, 36px);
   background: #fff;
-  box-shadow: 0 30px 60px -44px rgba(14, 20, 36, 0.5);
+  box-shadow: 0 30px 60px -44px rgba(12, 12, 22, 0.5);
   transition: transform 0.5s var(--ease);
 }
 
@@ -25,7 +25,9 @@
 }
 
 .recommended {
-  background: var(--navy);
+  background:
+    radial-gradient(30rem 22rem at 100% 0, rgba(110, 52, 178, 0.6), transparent 72%),
+    radial-gradient(26rem 22rem at 0 100%, rgba(14, 116, 134, 0.55), transparent 72%), var(--night);
   color: #fff;
 }
 
@@ -36,7 +38,7 @@
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   background: var(--cyan);
-  color: var(--navy);
+  color: var(--night);
   font-family: var(--font-display);
   font-size: 0.97rem;
   font-weight: 700;
@@ -47,7 +49,7 @@
   font-size: clamp(1.9rem, 2.6vw, 2.4rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .summary {
@@ -72,8 +74,7 @@
   font-size: clamp(3.2rem, 5vw, 4.4rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.055em;
-  color: var(--brand);
+  letter-spacing: -0.035em;
 }
 
 /* Le prix sur devis est un mot : un cran plus petit, sur la même ligne de base. */
@@ -118,7 +119,7 @@
 }
 
 .recommended :is(.summary, .from, .note, .audience) {
-  color: #c3cce0;
+  color: #b9b9cb;
 }
 
 .recommended .value {
@@ -130,13 +131,13 @@
 }
 
 .recommended .check {
-  background: rgba(32, 216, 243, 0.18);
+  background: rgba(34, 211, 238, 0.18);
   color: var(--cyan);
 }
 
 .ctaLight {
   background: var(--cyan);
-  color: var(--navy);
+  color: var(--night);
 }
 
 .ctaLight:hover {

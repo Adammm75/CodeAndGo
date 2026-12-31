@@ -1,4 +1,4 @@
-/* Les cartes remontent sur l'aplat bleu de l'en-tête. */
+/* Les cartes remontent sur la nuit de l'en-tête. */
 .cards {
   position: relative;
   z-index: 1;
@@ -17,7 +17,7 @@
 }
 
 .dark {
-  background: var(--navy);
+  background: var(--night);
   color: #fff;
 }
 

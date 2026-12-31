@@ -256,12 +256,12 @@ export function QuoteForm({ initialType = '' }: Props) {
         </button>
         <a
           href={site.contact.whatsappHref}
-          className={styles.alt}
+          className="btn btn--whatsapp"
           target="_blank"
           rel="noreferrer noopener"
         >
-          <WhatsApp width={16} height={16} />
-          ou sur WhatsApp
+          <WhatsApp width={22} height={22} />
+          Ou sur WhatsApp
         </a>
       </div>
 

@@ -2,10 +2,8 @@
   width: 100%;
   max-width: 34rem;
   margin-top: 1rem;
-  padding: clamp(1.4rem, 2.4vw, 2rem);
-  border-radius: clamp(24px, 2.4vw, 32px);
-  background: var(--navy);
-  color: #fff;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border-strong);
 }
 
 .quickLabel {
@@ -23,7 +21,7 @@
   font-size: clamp(1.9rem, 3.4vw, 2.9rem);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .phone:hover {
@@ -36,7 +34,7 @@
 
 .hours {
   margin-top: 0.3rem;
-  color: #c3cce0;
+  color: var(--muted);
 }
 
 .others {
@@ -46,23 +44,20 @@
   margin-top: 1.2rem;
 }
 
-.others a {
+.mail {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.4rem 1.1rem;
-  border-radius: 999px;
-  background: var(--navy-3);
+  min-height: 52px;
+  padding: 0.4rem 0.6rem;
   font-weight: 500;
-  transition: background-color var(--dur) var(--ease);
 }
 
-.others a:hover {
-  background: #2a386a;
+.mail:hover {
+  color: var(--cyan);
 }
 
-.others svg {
+.mail svg {
   flex: none;
 }
 
@@ -89,7 +84,7 @@
   font-size: 4.6rem;
   font-weight: 700;
   line-height: 0.9;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
   color: var(--brand);
 }
 
@@ -120,14 +115,13 @@
   margin-inline: auto;
   border-radius: 50%;
   background:
-    radial-gradient(circle, transparent 66%, var(--navy-3) 66.2%, transparent 66.8%),
-    radial-gradient(circle, transparent 46%, var(--navy-3) 46.2%, transparent 46.8%);
+    radial-gradient(circle, transparent 66%, rgba(255, 255, 255, 0.16) 66.2%, transparent 66.8%),
+    radial-gradient(circle, transparent 46%, rgba(255, 255, 255, 0.16) 46.2%, transparent 46.8%);
 }
 
-.radar img {
+.logo {
   position: relative;
-  width: 36%;
-  border-radius: 50%;
+  width: 44%;
 }
 
 .wave {

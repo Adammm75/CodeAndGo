@@ -1,8 +1,8 @@
 .browser {
   overflow: hidden;
   border-radius: 18px;
-  background: var(--navy);
-  box-shadow: 0 40px 80px -34px rgba(11, 16, 32, 0.55);
+  background: var(--night);
+  box-shadow: 0 40px 80px -34px rgba(7, 7, 15, 0.55);
 }
 
 .bar {
@@ -22,13 +22,13 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #46527a;
+  background: #4b4b66;
 }
 
 .host {
   overflow: hidden;
   font-size: 0.875rem;
-  color: #b3bdd1;
+  color: #b9b9cb;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -51,10 +51,10 @@
   container-type: inline-size;
   aspect-ratio: 9 / 19;
   border-radius: 14% / 6.8%;
-  background: var(--navy);
+  background: var(--night);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 34px 60px -24px rgba(11, 16, 32, 0.65);
+    0 34px 60px -24px rgba(7, 7, 15, 0.65);
 }
 
 .screen {

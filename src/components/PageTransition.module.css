@@ -1,149 +1,18 @@
-.curtain {
+.line {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
   z-index: 300;
-  overflow: hidden;
-}
-
-.opening {
+  height: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.25s var(--ease);
 }
 
-/* Plus large que l'écran de ce que la pente fait perdre en haut et en bas. */
-.band {
-  position: absolute;
-  inset: 0 calc(-22vh - 12vw);
-  transform: skewX(var(--slant));
-}
-
-.cyan {
-  background: var(--cyan);
-}
-
-.violet {
-  background: var(--violet);
-}
-
-.blue {
-  background: var(--brand);
-}
-
-.navy {
-  background: var(--navy);
-}
-
-.closing .band {
-  animation: close 0.36s cubic-bezier(0.5, 0, 0.2, 1) both;
-}
-
-.closing .violet {
-  animation-delay: 35ms;
-}
-
-.closing .blue {
-  animation-delay: 65ms;
-}
-
-.closing .navy {
-  animation-delay: 100ms;
-}
-
-.opening .band {
-  animation: open 0.46s cubic-bezier(0.6, 0, 0.2, 1) both;
-}
-
-.opening .blue {
-  animation-delay: 50ms;
-}
-
-.opening .violet {
-  animation-delay: 95ms;
-}
-
-.opening .cyan {
-  animation-delay: 140ms;
-}
-
-.label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.4rem;
-  padding: 1.5rem;
-  color: #fff;
-}
-
-.label img {
-  border-radius: 50%;
-  animation: mark 0.5s var(--ease) 0.24s both;
-}
-
-.word {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 0.25em;
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 9vw, 7rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  text-align: center;
-}
-
-.group {
-  white-space: nowrap;
-}
-
-.letter {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.05em 0.04em 0.16em 0;
-  margin-right: -0.04em;
-}
-
-.letter > span {
-  display: inline-block;
-  animation: letter 0.5s var(--ease) both;
-  animation-delay: calc(var(--i) * 22ms + 230ms);
-}
-
-.opening .label {
-  animation: leave 0.24s ease-in both;
-}
-
-@keyframes close {
-  from {
-    transform: translateX(-101%) skewX(var(--slant));
-  }
-}
-
-@keyframes open {
-  to {
-    transform: translateX(101%) skewX(var(--slant));
-  }
-}
-
-@keyframes letter {
-  from {
-    transform: translateY(120%) rotate(8deg);
-  }
-}
-
-@keyframes mark {
-  from {
-    opacity: 0;
-    transform: scale(0.5) rotate(-40deg);
-  }
-}
-
-@keyframes leave {
-  to {
-    opacity: 0;
-    transform: translateX(8vw);
-  }
+.running {
+  opacity: 1;
+  transform: scaleX(0.92);
+  transition: transform 2.4s cubic-bezier(0.1, 0.8, 0.2, 1);
 }

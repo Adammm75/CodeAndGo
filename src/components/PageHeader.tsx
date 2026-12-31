@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 
-import { Bands } from './Bands';
+import { Backdrop } from './Backdrop';
 import styles from './PageHeader.module.css';
 import { SplitTitle } from './SplitTitle';
 
@@ -17,15 +17,29 @@ type Props = {
   children?: ReactNode;
   /** Colonne de droite : l'en-tête passe alors en deux colonnes. */
   side?: ReactNode;
-  /** Laisse de la place en bas pour des cartes à cheval sur l'aplat. */
+  /** Laisse de la place en bas pour des cartes à cheval sur la nuit. */
   overlap?: boolean;
+  /** Couleurs propres à la page (fiche d'un projet) : `--glow-a`, `--glow-b`. */
+  style?: CSSProperties;
 };
 
 /** En-tête commun aux pages intérieures. */
-export function PageHeader({ eyebrow, title, lead, breadcrumb, children, side, overlap }: Props) {
+export function PageHeader({
+  eyebrow,
+  title,
+  lead,
+  breadcrumb,
+  children,
+  side,
+  overlap,
+  style,
+}: Props) {
   return (
-    <header className={`section--brand ${styles.header} ${overlap ? styles.overlap : ''}`}>
-      <Bands />
+    <header
+      className={`section--night ${styles.header} ${overlap ? styles.overlap : ''}`}
+      style={style}
+    >
+      {side ? null : <Backdrop />}
       <div className={`container ${side ? styles.columns : ''}`}>
         <div className={styles.inner}>
           {breadcrumb && breadcrumb.length > 0 ? (

@@ -20,7 +20,7 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const scrolledRef = useRef(false);
 
-  // Transparent sur l'aplat bleu du haut de page, l'en-tête s'éclaircit au défilement.
+  // Transparent en haut de page, l'en-tête prend un fond nuit au défilement.
   useEffect(() => {
     const onScroll = () => {
       // On ne sollicite React qu'au franchissement du seuil.
@@ -100,10 +100,10 @@ export function Header() {
 
   return (
     <header
-      className={`${styles.header} ${scrolled ? styles.isScrolled : ''} ${open ? styles.isOpen : ''}`}
+      className={`on-dark ${styles.header} ${scrolled ? styles.isScrolled : ''} ${open ? styles.isOpen : ''}`}
     >
       <div className={`container ${styles.bar}`}>
-        <BrandLockup priority />
+        <BrandLockup />
 
         <nav className={styles.nav} aria-label="Navigation principale">
           <ul className={styles.navList}>
@@ -126,7 +126,7 @@ export function Header() {
             <Phone />
             <span className={styles.phoneText}>{site.contact.phone}</span>
           </a>
-          <Link href="/devis" className={`btn btn--sm ${styles.cta}`}>
+          <Link href="/devis" className={`btn btn--sm btn--primary ${styles.cta}`}>
             Devis gratuit
           </Link>
 

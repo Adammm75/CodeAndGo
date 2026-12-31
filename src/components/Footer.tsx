@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 
 import { services } from '@/data/services';
 import { legalNav, mainNav, site } from '@/data/site';
@@ -106,15 +105,6 @@ export function Footer() {
           </div>
         </nav>
       </div>
-
-      {/* Le nom en très grand, lettre par lettre. */}
-      <p className={`split split--view ${styles.wordmark}`} aria-hidden="true">
-        {'CodeAndGo'.split('').map((letter, index) => (
-          <span className="sw" key={index}>
-            <span style={{ '--i': index } as CSSProperties}>{letter}</span>
-          </span>
-        ))}
-      </p>
 
       <div className={`container ${styles.bottom}`}>
         <p className={styles.copy}>

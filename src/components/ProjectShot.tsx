@@ -1,7 +1,8 @@
 import Image from 'next/image';
 
-import type { Project } from '@/data/projects';
+import { displayHost, themeStyle, type Project } from '@/data/projects';
 
+import { Browser } from './Mockups';
 import styles from './ProjectShot.module.css';
 
 type Props = {
@@ -13,33 +14,26 @@ type Props = {
 };
 
 /**
- * Capture réelle du site publié, dans un cadre de navigateur sobre.
- * L'image est décorative (le titre et le résumé du projet sont juste à côté),
+ * Capture réelle du site publié, dans un navigateur posé sur les couleurs du
+ * client. L'image est décorative (le titre et le résumé sont juste à côté),
  * d'où l'`alt` vide plutôt qu'une description redondante à l'oral.
  */
 export function ProjectShot({ project, featured = false, priority = false }: Props) {
   return (
-    <div className={styles.frame}>
-      <div className={styles.bar} aria-hidden="true">
-        <span className={styles.dots}>
-          <span />
-          <span />
-          <span />
-        </span>
-        {project.host ? <span className={styles.address}>{project.host}</span> : null}
-      </div>
-      <Image
-        src={project.image}
-        alt=""
-        width={1600}
-        height={1000}
-        className={styles.image}
-        sizes={featured ? '(min-width: 1200px) 1140px, 100vw' : '(min-width: 900px) 50vw, 100vw'}
-        placeholder="blur"
-        blurDataURL={project.blur}
-        priority={priority}
-        loading={priority ? undefined : 'lazy'}
-      />
+    <div className={styles.panel} style={themeStyle(project)}>
+      <Browser host={displayHost(project)} className={styles.browser}>
+        <Image
+          src={project.image}
+          alt=""
+          width={1600}
+          height={1000}
+          sizes={featured ? '(min-width: 1200px) 1140px, 100vw' : '(min-width: 900px) 50vw, 100vw'}
+          placeholder="blur"
+          blurDataURL={project.blur}
+          priority={priority}
+          loading={priority ? undefined : 'lazy'}
+        />
+      </Browser>
     </div>
   );
 }

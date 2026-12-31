@@ -47,11 +47,12 @@
 }
 
 .approachIndex {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  color: var(--muted-dim);
-  padding-top: 0.3rem;
+  min-width: 1.1em;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
 }
 
 .approachTitle {
@@ -138,7 +139,7 @@
 .check {
   margin-top: 0.26rem;
   flex: none;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 /* --- Autres prestations --- */
@@ -175,13 +176,6 @@
   background: var(--glass-strong);
 }
 
-.otherIndex {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  color: var(--muted-dim);
-}
-
 .otherTitle {
   font-family: var(--font-display);
   font-size: 1.08rem;
@@ -195,7 +189,7 @@
 }
 
 .otherLink:hover .otherArrow {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 @media (min-width: 980px) {
@@ -220,11 +214,6 @@
   }
 }
 
-.cover {
-  aspect-ratio: 16 / 9;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-}
-
 .heroActions {
   display: flex;
   flex-wrap: wrap;
@@ -235,4 +224,11 @@
 .heroPrice {
   font-size: 1rem;
   color: var(--muted);
+}
+
+/* La scène déborde un peu à droite : le fil sort du cadre. */
+@media (min-width: 1000px) {
+  .scene {
+    width: 112%;
+  }
 }

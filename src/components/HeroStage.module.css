@@ -1,153 +1,171 @@
-.stage {
-  position: relative;
-}
-
-.devices {
-  position: relative;
-  padding-left: 11%;
-}
-
-.phone {
-  position: absolute;
-  left: 0;
-  bottom: -5%;
-  z-index: 2;
-  width: 25%;
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
+.root {
+  --frame: 5px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  background: #0c0c18;
 }
 
-.hidden {
-  visibility: hidden;
-}
-
-.previous {
-  z-index: 1;
-}
-
-.active,
-.first {
-  z-index: 2;
-}
-
-.phone .pan {
-  width: 100%;
-  height: auto;
-}
-
-.controls {
+.tabs {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 1.4rem 0 0 34%;
-  padding-right: calc(var(--gutter) + 4vw);
-  color: var(--navy);
+  gap: 0.25rem;
+  height: 58px;
+  padding: var(--frame) 1rem 0 clamp(1.4rem, 3vw, 2.4rem);
+  border-bottom: 1px solid var(--border);
 }
 
-.toggle {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--navy);
+.tab {
+  position: relative;
+  height: 100%;
+  padding: 0 clamp(0.6rem, 1.6vw, 1.1rem);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: auto clamp(0.6rem, 1.6vw, 1.1rem) -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease);
+}
+
+.tab:hover,
+.tab[aria-pressed='true'] {
   color: #fff;
 }
 
-.dots {
-  display: flex;
+.tab[aria-pressed='true']::after {
+  transform: none;
 }
 
-/* Zone tactile confortable, point visuellement petit. */
-.dot {
+.play {
   display: grid;
   place-items: center;
-  height: 32px;
-  padding: 0 4px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 12px;
+  color: var(--muted);
 }
 
-.dot::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 9px;
-  background: #aeb8cf;
-  transition:
-    width 0.4s var(--ease),
-    background-color 0.4s var(--ease);
+.play:hover {
+  color: #fff;
 }
 
-.dotOn::before {
-  width: 30px;
-  background: var(--brand);
-}
-
-.caption {
+.stage {
+  container-type: size;
+  position: relative;
+  height: clamp(27rem, 136vw, 36rem);
   overflow: hidden;
-  font-size: 1rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  transition: --p 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Le nouveau site arrive en biais, à la pente du logo. */
-  .active {
-    animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
-  }
+.dragging {
+  transition: none;
+}
 
-  .phone .active {
-    animation-delay: 0.12s;
-  }
+.view {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
 
-  .running .active .pan,
-  .running .first .pan {
-    animation: pan 4.2s cubic-bezier(0.5, 0, 0.3, 1) 1.4s both;
-  }
+.current {
+  visibility: visible;
+}
 
-  .caption {
-    animation: caption 0.5s var(--ease) both;
-  }
+.result {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40rem 26rem at 88% 0, rgba(110, 52, 178, 0.5), transparent 72%),
+    radial-gradient(36rem 26rem at 40% 100%, rgba(14, 116, 134, 0.4), transparent 72%), #0c0c18;
+}
 
-  @keyframes wipe {
-    from {
-      clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%);
-    }
-    to {
-      clip-path: polygon(-30% 0, 130% 0, 100% 100%, -60% 100%);
-    }
-  }
+.result img {
+  pointer-events: none;
+}
 
-  @keyframes pan {
-    to {
-      transform: translateY(-34%);
-    }
-  }
+/* 0,194 = tan(11°) : le bord du code suit exactement l'inclinaison du trait. */
+.code {
+  position: absolute;
+  inset: 0;
+  padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.1rem, 3vw, 2.6rem);
+  background: #0c0c18;
+  clip-path: polygon(
+    0 0,
+    calc(var(--p) * 1% + 9.7cqh) 0,
+    calc(var(--p) * 1% - 9.7cqh) 100%,
+    0 100%
+  );
+}
 
-  @keyframes caption {
-    from {
-      opacity: 0;
-      transform: translateX(14px);
-    }
+.divider {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--p) * 1%);
+  width: 5px;
+  margin-left: -2.5px;
+  background: linear-gradient(var(--cyan), var(--blue) 50%, var(--violet));
+  transform: skewX(var(--slant));
+}
+
+.handle {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--night);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%) skewX(calc(var(--slant) * -1));
+  transition: scale 0.3s var(--ease);
+}
+
+.stage:hover .handle,
+.dragging .handle {
+  scale: 1.08;
+}
+
+.range {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage:has(.range:focus-visible) .handle {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+@media (min-width: 760px) {
+  .stage {
+    height: clamp(26rem, 44vw, 38rem);
   }
 }
 
-@media (max-width: 999px) {
-  .phone {
-    width: 28%;
-  }
-
-  .controls {
-    margin-left: 31%;
-    padding-right: calc(var(--gutter) * 1.5);
-    gap: 0.5rem;
-  }
-
-  .caption span {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
   }
 }

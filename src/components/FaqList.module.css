@@ -38,7 +38,7 @@
   height: 44px;
   flex: none;
   border-radius: 50%;
-  background: var(--navy);
+  background: var(--night);
   color: #fff;
   transition: transform var(--dur) var(--ease);
 }

@@ -1,35 +1,12 @@
-.badge {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(72vw, 400px);
+.mark {
+  display: block;
+  width: min(100%, 40rem);
   margin-inline: auto;
 }
 
-.badge img {
-  position: relative;
-  width: 100%;
-  border-radius: 50%;
-}
-
-/* Anneau aux trois couleurs du logo, qui tourne lentement. */
-.orbit {
-  position: absolute;
-  inset: -16px;
-  border-radius: 50%;
-  background: conic-gradient(
-    var(--cyan) 0 16%,
-    transparent 0 34%,
-    #fff 0 58%,
-    transparent 0 68%,
-    var(--violet) 0 88%,
-    transparent 0
-  );
-  mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
-}
-
 .stats {
-  background: var(--navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--night);
   color: #fff;
 }
 
@@ -49,7 +26,7 @@
 .stat dt {
   max-width: 16ch;
   line-height: 1.35;
-  color: #c3cce0;
+  color: #b9b9cb;
 }
 
 .stat dd {
@@ -57,7 +34,7 @@
   font-size: clamp(3.6rem, 7.5vw, 6.5rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
 }
 
 .stat:nth-child(1) dd {
@@ -65,11 +42,11 @@
 }
 
 .stat:nth-child(2) dd {
-  color: #7fa6ff;
+  color: #7fb0ff;
 }
 
 .stat:nth-child(3) dd {
-  color: #b18bff;
+  color: #c08bff;
 }
 
 .name {
@@ -82,15 +59,7 @@
   font-size: clamp(2.5rem, 6.6vw, 6rem);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.045em;
-}
-
-.code {
-  color: var(--brand);
-}
-
-.go {
-  color: var(--violet-deep);
+  letter-spacing: -0.03em;
 }
 
 .compare {
@@ -109,7 +78,7 @@
 }
 
 .after {
-  background: var(--brand);
+  background: var(--gradient-deep);
   color: #fff;
 }
 
@@ -163,20 +132,8 @@
   font-size: 3.6rem;
   font-weight: 700;
   line-height: 0.8;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
   color: var(--cyan);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .orbit {
-    animation: turn 18s linear infinite;
-  }
-
-  @keyframes turn {
-    to {
-      transform: rotate(1turn);
-    }
-  }
 }
 
 @media (min-width: 860px) {

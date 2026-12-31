@@ -1,28 +1,25 @@
 import Link from 'next/link';
 
 import { FaqSplit } from '@/components/FaqSplit';
+import { FinalCta } from '@/components/FinalCta';
 import { Hero } from '@/components/Hero';
 import { ArrowRight } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
-import { OfferBento } from '@/components/OfferBento';
-import { PhoneBand } from '@/components/PhoneBand';
 import { ProjectStack } from '@/components/ProjectStack';
 import { Reveal } from '@/components/Reveal';
 import { RollingNumber } from '@/components/RollingNumber';
 import { SectionIntro } from '@/components/SectionIntro';
+import { ServicePicker } from '@/components/ServicePicker';
+import { ServiceScene } from '@/components/ServiceScene';
 import { SplitTitle } from '@/components/SplitTitle';
+import { Steps } from '@/components/Steps';
 import { essentialFaq } from '@/data/faq';
 import { plans } from '@/data/pricing';
 import { projects } from '@/data/projects';
+import { services } from '@/data/services';
 import { faqJsonLd } from '@/lib/seo';
 
 import styles from './home.module.css';
-
-const steps = [
-  { title: 'Vous demandez un devis', text: '30 secondes, trois questions.' },
-  { title: 'On en parle', text: 'Un appel de 20 minutes sous 24\u00a0h ouvrées.' },
-  { title: 'On réalise', text: 'Vous validez chaque étape, on met en ligne.' },
-];
 
 export default function HomePage() {
   return (
@@ -59,27 +56,26 @@ export default function HomePage() {
               </Link>
             }
           />
-          <OfferBento />
+          <ServicePicker
+            items={services.map((service) => ({
+              slug: service.slug,
+              title: service.title,
+              promise: service.promise,
+              price: service.priceFrom,
+              quoteType: service.quoteType,
+              scene: <ServiceScene slug={service.slug} />,
+            }))}
+          />
         </div>
       </section>
 
-      <section className={`section section--dark ${styles.method}`} aria-labelledby="etapes-titre">
+      <section className="section section--night" aria-labelledby="etapes-titre">
         <div className="container">
           <SplitTitle id="etapes-titre" className="h2">
             Trois étapes, zéro prise de tête.
           </SplitTitle>
-          <ol className={styles.steps}>
-            {steps.map((step, index) => (
-              <Reveal as="li" key={step.title} className={styles.step} delay={index * 140}>
-                <span className={styles.numeral} aria-hidden="true">
-                  <span>{index + 1}</span>
-                </span>
-                <h3 className="h3">{step.title}</h3>
-                <p>{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-          <Link href="/devis" className="btn btn--dark">
+          <Steps />
+          <Link href="/devis" className="btn btn--primary">
             Commencer maintenant
             <ArrowRight />
           </Link>
@@ -127,8 +123,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <PhoneBand />
       <FaqSplit id="faq-titre" />
+      <FinalCta />
     </>
   );
 }

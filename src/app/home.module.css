@@ -1,81 +1,5 @@
-.method {
-  overflow: hidden;
-}
-
-.steps {
-  display: grid;
-  gap: 2.5rem;
-  margin-block: clamp(2.5rem, 5vw, 4rem);
-}
-
-.step {
-  position: relative;
-}
-
-.step p {
-  margin-top: 0.5rem;
-  font-size: 1.125rem;
-  color: var(--muted);
-}
-
-/* Chiffre géant, posé contre une barre oblique : le « / » du logo. */
-.numeral {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 19vw, 16rem);
-  font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.07em;
-  margin-bottom: 1.5rem;
-  color: #fff;
-}
-
-.numeral > span {
-  display: inline-block;
-}
-
-.numeral::after {
-  content: '';
-  position: absolute;
-  top: -5%;
-  left: 0.92em;
-  width: clamp(14px, 1.6vw, 24px);
-  height: 110%;
-  background: var(--brand-light);
-  transform: skewX(var(--slant));
-  transform-origin: 50% 100%;
-}
-
-.step:nth-child(2) .numeral::after {
-  background: var(--violet);
-}
-
-.step:nth-child(3) .numeral::after {
-  background: var(--cyan);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :global(.js) .numeral > span {
-    transition: transform 1s var(--ease) var(--reveal-delay, 0ms);
-  }
-
-  :global(.js) .numeral::after {
-    transition: transform 0.9s var(--ease) calc(var(--reveal-delay, 0ms) + 250ms);
-  }
-
-  :global(.js) .step:not(:global(.is-visible)) .numeral > span {
-    transform: translateY(105%);
-  }
-
-  :global(.js) .step:not(:global(.is-visible)) .numeral::after {
-    transform: skewX(var(--slant)) scaleY(0);
-  }
-}
-
 .plans {
-  border-top: 2px solid var(--navy);
+  border-top: 2px solid var(--night);
 }
 
 .plan {
@@ -96,7 +20,7 @@
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   transition: transform 0.5s var(--ease);
 }
 
@@ -109,7 +33,7 @@
 .planBadge {
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  background: var(--brand);
+  background: var(--gradient-deep);
   color: #fff;
   font-size: 0.95rem;
   letter-spacing: -0.01em;
@@ -126,8 +50,7 @@
   font-size: clamp(2.6rem, 5vw, 4.4rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.05em;
-  color: var(--brand);
+  letter-spacing: -0.03em;
 }
 
 .planPrice > span:first-child:not(:only-child) {
@@ -137,11 +60,6 @@
 }
 
 @media (min-width: 800px) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
-  }
-
   .plan {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
   }
