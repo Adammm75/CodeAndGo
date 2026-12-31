@@ -1,8 +1,9 @@
 import { site } from '@/data/site';
 
+import { BrandLogo } from './BrandLogo';
 import { CodeBlock } from './CodeBlock';
 import styles from './FounderSection.module.css';
-import { ArrowUpRight, Check, LinkedIn, Mail, Phone } from './Icons';
+import { ArrowUpRight, Check } from './Icons';
 import { LogoMark } from './LogoMark';
 import { Reveal } from './Reveal';
 import { SplitTitle } from './SplitTitle';
@@ -69,17 +70,17 @@ export function FounderSection() {
               target="_blank"
               rel="noreferrer noopener"
             >
-              <LinkedIn width={20} height={20} />
+              <BrandLogo brand="linkedin" />
               Mon profil LinkedIn
               <ArrowUpRight />
             </a>
           ) : null}
           <a href={site.contact.phoneHref} className={styles.contact}>
-            <Phone />
+            <BrandLogo brand="phone" />
             {site.contact.phone}
           </a>
           <a href={site.contact.emailHref} className={styles.contact}>
-            <Mail />
+            <BrandLogo brand="mail" />
             {site.contact.email}
           </a>
         </Reveal>

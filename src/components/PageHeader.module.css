@@ -1,14 +1,14 @@
 .header {
-  padding-block: calc(var(--header-h) + clamp(2.75rem, 5.5vw, 5rem)) clamp(4rem, 8vw, 7.5rem);
+  padding-block: calc(var(--header-h) + clamp(2rem, 3.4vw, 3.25rem)) clamp(3rem, 5vw, 4.75rem);
 }
 
 .overlap {
-  padding-bottom: clamp(13rem, 24vw, 21rem);
+  padding-bottom: clamp(11rem, 17vw, 15rem);
 }
 
 .columns {
   display: grid;
-  gap: 3.5rem clamp(2.5rem, 6vw, 6rem);
+  gap: 2.75rem clamp(2.5rem, 6vw, 6rem);
   align-items: center;
 }
 
@@ -16,15 +16,20 @@
   min-width: 0;
 }
 
+/* Face à un formulaire plus haut, le texte et les contacts restent en vue. */
+.columns > .inner {
+  align-self: start;
+}
+
 .inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 1.1rem;
 }
 
 .breadcrumb {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .crumbs {
@@ -32,7 +37,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
 }
 
 .crumb {
@@ -60,11 +65,11 @@
 }
 
 .title {
-  max-width: 16ch;
+  max-width: 18ch;
 }
 
 .titleSide {
-  font-size: clamp(2.75rem, 5.2vw, 4.7rem);
+  font-size: clamp(2.1rem, 3.7vw, 3.1rem);
 }
 
 .lead {

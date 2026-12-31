@@ -1,3 +1,7 @@
+.section {
+  padding-top: 0;
+}
+
 .inner {
   display: grid;
   gap: 3rem clamp(3rem, 7vw, 7rem);

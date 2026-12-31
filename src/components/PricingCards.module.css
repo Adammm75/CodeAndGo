@@ -13,7 +13,7 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(1.75rem, 3vw, 2.75rem);
+  padding: clamp(1.6rem, 2.5vw, 2.25rem);
   border-radius: clamp(26px, 2.6vw, 36px);
   background: #fff;
   box-shadow: 0 30px 60px -44px rgba(12, 12, 22, 0.5);
@@ -40,13 +40,13 @@
   background: var(--cyan);
   color: var(--night);
   font-family: var(--font-display);
-  font-size: 0.97rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
 .name {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -54,14 +54,14 @@
 
 .summary {
   flex: 1;
-  margin-bottom: 1.9rem;
+  margin-bottom: 1.5rem;
   color: var(--muted);
 }
 
 .price {
   display: flex;
   flex-direction: column;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .from {
@@ -71,7 +71,7 @@
 
 .value {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 5vw, 4.4rem);
+  font-size: clamp(2.4rem, 3.4vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -79,26 +79,26 @@
 
 /* Le prix sur devis est un mot : un cran plus petit, sur la même ligne de base. */
 .slot:last-child .value {
-  font-size: clamp(2.6rem, 3.7vw, 3.3rem);
-  line-height: 1.47;
+  font-size: clamp(1.95rem, 2.75vw, 2.4rem);
+  line-height: 1.375;
 }
 
 .note {
-  margin: 0.5rem 0 1.4rem;
+  margin: 0.4rem 0 1rem;
   color: var(--muted);
 }
 
 .audience {
-  margin-top: 2rem;
-  padding-top: 1.75rem;
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
   border-top: 1px solid var(--border-strong);
   color: var(--muted);
 }
 
 .includes {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.6rem;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
 }
 
 .includes li {

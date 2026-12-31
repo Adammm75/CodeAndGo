@@ -22,7 +22,7 @@
 
 .name {
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -71,5 +71,15 @@
 
   .name {
     font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 345px) {
+  .mark {
+    height: 25px;
+  }
+
+  .name {
+    font-size: 1.1rem;
   }
 }

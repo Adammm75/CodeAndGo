@@ -76,15 +76,16 @@ export default function ServicesPage() {
           { label: 'Accueil', href: '/' },
           { label: 'Services', href: '/services' },
         ]}
-      >
-        <ul className={styles.jump} aria-label="Aller à un service">
-          {services.map((service) => (
-            <li key={service.slug}>
-              <a href={`#${service.slug}`}>{service.title}</a>
-            </li>
-          ))}
-        </ul>
-      </PageHeader>
+        side={
+          <ul className={styles.jump} aria-label="Aller à un service">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <a href={`#${service.slug}`}>{service.title}</a>
+              </li>
+            ))}
+          </ul>
+        }
+      />
 
       <div className={`on-dark ${styles.strip}`} data-scene>
         <p className="sr-only">

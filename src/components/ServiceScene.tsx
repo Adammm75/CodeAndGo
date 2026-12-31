@@ -85,7 +85,7 @@ function wire(index: number, count: number, side: 'in' | 'out', portrait: boolea
   }
   const y = Math.round(80 + ratio * 840);
   return side === 'in'
-    ? `M190 ${y}C560 ${y} 440 500 800 500`
+    ? `M70 ${y}H190C560 ${y} 440 500 800 500`
     : `M800 500C1160 500 1040 ${y} 1410 ${y}`;
 }
 

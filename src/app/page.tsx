@@ -11,7 +11,6 @@ import { RollingNumber } from '@/components/RollingNumber';
 import { SectionIntro } from '@/components/SectionIntro';
 import { ServicePicker } from '@/components/ServicePicker';
 import { ServiceScene } from '@/components/ServiceScene';
-import { SplitTitle } from '@/components/SplitTitle';
 import { Steps } from '@/components/Steps';
 import { essentialFaq } from '@/data/faq';
 import { plans } from '@/data/pricing';
@@ -75,14 +74,17 @@ export default function HomePage() {
 
       <section className="section section--panel section--soft" aria-labelledby="etapes-titre">
         <div className="container">
-          <SplitTitle id="etapes-titre" className="h2">
-            Trois étapes, zéro prise de tête.
-          </SplitTitle>
+          <SectionIntro
+            id="etapes-titre"
+            title="Trois étapes, zéro prise de tête."
+            aside={
+              <Link href="/devis" className="btn btn--primary">
+                Commencer maintenant
+                <ArrowRight />
+              </Link>
+            }
+          />
           <Steps />
-          <Link href="/devis" className="btn btn--primary">
-            Commencer maintenant
-            <ArrowRight />
-          </Link>
         </div>
       </section>
 

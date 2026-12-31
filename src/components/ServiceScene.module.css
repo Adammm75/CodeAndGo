@@ -69,7 +69,7 @@
 }
 
 .side .tile {
-  font-size: clamp(0.8125rem, 2.1cqw, 1.0625rem);
+  font-size: clamp(0.8125rem, 2.05cqw, 1rem);
   box-shadow: 0 1.2cqw 3cqw -1cqw rgba(0, 0, 0, 0.6);
 }
 
@@ -89,7 +89,7 @@
 }
 
 .list .core {
-  width: 34%;
+  width: max(34%, 12rem);
 }
 
 .browser {
@@ -99,7 +99,7 @@
 
 .flow {
   --flow-pad: clamp(0.6rem, 1.8cqw, 1rem);
-  --flow-size: clamp(0.875rem, 2.35cqw, 1.0625rem);
+  --flow-size: clamp(0.8125rem, 2.3cqw, 1rem);
 
   padding: var(--flow-pad);
   border-radius: 24px;
@@ -107,13 +107,52 @@
 }
 
 /* Vignette étroite : les outils passent au-dessus et en dessous. */
-@container (max-width: 599px) {
+/* Vignette moyenne : tout se resserre pour garder de l'air autour de la maquette. */
+@container (max-width: 640px) {
+  .flow {
+    --node-x: 0.6rem;
+    --node-y: 0.5rem;
+    --node-dot: 22px;
+  }
+
+  .side .tile {
+    padding-inline: 0.75em;
+    font-size: 0.75rem;
+  }
+
+  .inputs {
+    left: 2.5%;
+  }
+
+  .outputs {
+    right: 2.5%;
+  }
+
+  .wide .core {
+    width: 30%;
+  }
+
+  .browser {
+    --bar-h: 28px;
+    --bar-gap: 0.65rem;
+    --bar-font: 0.75rem;
+  }
+
+  .list .core {
+    width: max(32%, 11.4rem);
+  }
+}
+
+@container (max-width: 519px) {
   .canvas {
-    aspect-ratio: 5 / 7.8;
+    aspect-ratio: var(--scene-ratio, 5 / 7.8);
   }
 
   .flow {
-    --flow-size: 1.0625rem;
+    --flow-size: 1rem;
+    --node-x: 0.9rem;
+    --node-y: 0.65rem;
+    --node-dot: 28px;
   }
 
   .landscape {
@@ -158,6 +197,12 @@
     width: 82%;
   }
 
+  .browser {
+    --bar-h: 34px;
+    --bar-gap: 0.9rem;
+    --bar-font: 0.875rem;
+  }
+
   .phone .core {
     width: 40%;
   }
@@ -167,10 +212,42 @@
   }
 }
 
+/* Accueil : les entrées restent sous le code tant qu'on n'a pas fait glisser le trait. */
+@container (min-width: 520px) {
+  .bare .inputs {
+    left: -7%;
+  }
+
+  /* Le téléphone reste entier, quelle que soit la hauteur du cadre. */
+  .bare.phone .core {
+    width: min(25.5%, 41cqh);
+  }
+}
+
+@container (max-width: 519px) {
+  .bare .flow {
+    --node-y: 0.45rem;
+    --node-gap: 0.5rem;
+    --node-dot: 24px;
+    --flow-size: 0.9375rem;
+  }
+
+  .bare.phone .core {
+    width: 33%;
+  }
+}
+
 /* Très petit téléphone : le décor s'allonge pour garder de l'air. */
 @container (max-width: 339px) {
   .canvas {
-    aspect-ratio: 5 / 9;
+    aspect-ratio: var(--scene-ratio-small, 5 / 9);
+  }
+
+  .bare .flow {
+    --node-y: 0.3rem;
+    --node-gap: 0.35rem;
+    --node-dot: 22px;
+    --flow-size: 0.875rem;
   }
 
   .side .tile {

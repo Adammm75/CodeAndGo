@@ -4,13 +4,16 @@ import { services } from '@/data/services';
 import { legalNav, mainNav, site } from '@/data/site';
 
 import { BrandLockup } from './BrandLockup';
-import { ArrowUpRight, Mail, Phone, WhatsApp } from './Icons';
+import { BrandLogo } from './BrandLogo';
 import styles from './Footer.module.css';
 
 export function Footer() {
   const year = new Date().getFullYear();
   const socials = site.founder.linkedin
-    ? [...site.socials, { label: 'LinkedIn', href: site.founder.linkedin }]
+    ? [
+        ...site.socials,
+        { label: 'LinkedIn', brand: 'linkedin' as const, href: site.founder.linkedin },
+      ]
     : site.socials;
 
   return (
@@ -31,8 +34,8 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer noopener"
                 >
+                  <BrandLogo brand={social.brand} />
                   {social.label}
-                  <ArrowUpRight width={13} height={13} />
                 </a>
               </li>
             ))}
@@ -76,13 +79,13 @@ export function Footer() {
             <ul className={styles.links}>
               <li>
                 <a href={site.contact.phoneHref} className={`${styles.link} ${styles.contact}`}>
-                  <Phone width={14} height={14} />
+                  <BrandLogo brand="phone" />
                   {site.contact.phone}
                 </a>
               </li>
               <li>
                 <a href={site.contact.emailHref} className={`${styles.link} ${styles.contact}`}>
-                  <Mail width={14} height={14} />
+                  <BrandLogo brand="mail" />
                   {site.contact.email}
                 </a>
               </li>
@@ -93,7 +96,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  <WhatsApp width={14} height={14} />
+                  <BrandLogo brand="whatsapp" />
                   WhatsApp
                 </a>
               </li>

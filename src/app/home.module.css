@@ -11,7 +11,7 @@
   display: grid;
   gap: 0.9rem 2.5rem;
   align-items: center;
-  padding-block: clamp(2rem, 3.6vw, 3.25rem);
+  padding-block: clamp(1.5rem, 2.3vw, 2rem);
   border-bottom: 1px solid var(--border-strong);
 }
 
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 0.5rem 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -39,26 +39,26 @@
   border-radius: 999px;
   background: var(--gradient-deep);
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   letter-spacing: -0.01em;
 }
 
 .planText {
   max-width: 34ch;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
 .planPrice {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-size: clamp(1.9rem, 2.9vw, 2.5rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
 .planPrice > span:first-child:not(:only-child) {
-  font-size: 1.125rem;
+  font-size: 1rem;
   letter-spacing: 0;
   color: var(--muted);
 }

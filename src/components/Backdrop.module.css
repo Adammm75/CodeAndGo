@@ -1,12 +1,14 @@
 .backdrop {
   position: absolute;
-  top: 50%;
-  right: -9vw;
+  /* Sous la barre de navigation, jamais derrière elle. */
+  top: calc(var(--header-h) + 1rem);
+  right: -3vw;
   z-index: -1;
-  width: max(46rem, 62vw);
-  max-width: none;
-  color: rgba(160, 150, 255, 0.34);
-  transform: translateY(-46%);
+  width: auto;
+  max-width: 54vw;
+  height: calc(100% - var(--header-h) - 2.75rem);
+  max-height: 27rem;
+  color: rgba(160, 150, 255, 0.3);
   pointer-events: none;
 }
 
@@ -17,8 +19,10 @@
 
 @media (max-width: 760px) {
   .backdrop {
-    right: -34rem;
-    color: rgba(160, 150, 255, 0.22);
+    right: auto;
+    left: 58%;
+    max-width: none;
+    color: rgba(160, 150, 255, 0.2);
   }
 }
 
