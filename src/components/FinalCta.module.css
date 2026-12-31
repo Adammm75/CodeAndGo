@@ -1,11 +1,11 @@
 .section {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(4rem, 9vw, 8rem);
 }
 
 .inner {
   display: grid;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
 
 .copy {
@@ -15,43 +15,75 @@
 }
 
 .title {
-  max-width: 9ch;
+  max-width: 10ch;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.whatsapp {
-  background: #fff;
-  color: var(--navy);
-}
-
-.whatsapp svg {
-  color: #15803d;
-}
-
-.text {
-  margin-top: 1.4rem;
-  font-size: 1.125rem;
+  margin-top: 2.25rem;
 }
 
 .phone {
-  border-bottom: 2px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
   font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.photo {
-  aspect-ratio: 4 / 3;
-  border-radius: clamp(26px, 3vw, 40px);
+.phone:hover {
+  color: var(--cyan);
 }
 
-@media (min-width: 900px) {
+.ring {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+}
+
+.mark {
+  width: min(100%, 38rem);
+  justify-self: center;
+}
+
+@media (min-width: 940px) {
   .inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  }
+}
+
+/* Le combiné sonne par à-coups, comme un vrai téléphone. */
+@media (prefers-reduced-motion: no-preference) {
+  .ring svg {
+    animation: ringing 4.5s ease-in-out infinite;
+  }
+
+  @keyframes ringing {
+    0%,
+    62%,
+    100% {
+      transform: none;
+    }
+    66%,
+    74%,
+    82% {
+      transform: rotate(-16deg);
+    }
+    70%,
+    78%,
+    86% {
+      transform: rotate(16deg);
+    }
+    91% {
+      transform: none;
+    }
   }
 }

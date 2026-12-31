@@ -1,51 +1,35 @@
-.frame {
+.panel {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 9% 0 0 8%;
+  border-radius: clamp(20px, 2.4vw, 34px);
+  background: var(--card-bg);
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 30px;
-  padding: 0 0.75rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-2);
+/* Mêmes bandes inclinées que les cartes de l'accueil. */
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  transform: skewX(var(--slant));
 }
 
-.dots {
-  display: inline-flex;
-  gap: 5px;
+.panel::before {
+  right: 14%;
+  width: 30%;
+  background: var(--stripe-1);
 }
 
-.dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--surface-3);
+.panel::after {
+  right: 47%;
+  width: 5%;
+  background: var(--stripe-2);
 }
 
-.address {
-  flex: 1;
-  max-width: 340px;
-  margin-inline: auto;
-  overflow: hidden;
-  padding: 0.1rem 0.6rem;
-  border-radius: 4px;
-  background: var(--surface);
-  font-size: 0.875rem;
-  color: var(--muted-dim);
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+.browser {
+  border-radius: 16px 0 0;
+  transition: transform 0.6s var(--ease);
 }

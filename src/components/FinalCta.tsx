@@ -1,57 +1,50 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { site } from '@/data/site';
 
-import { Bands } from './Bands';
 import styles from './FinalCta.module.css';
-import { ArrowRight, WhatsApp } from './Icons';
+import { ArrowRight, Phone, WhatsApp } from './Icons';
+import { LogoMark } from './LogoMark';
 import { Reveal } from './Reveal';
 import { SplitTitle } from './SplitTitle';
 
+/** Dernier appel avant le pied de page : trois façons de nous joindre. */
 export function FinalCta() {
   return (
-    <section className={`section--brand ${styles.section}`} aria-labelledby="cta-titre">
-      <Bands />
+    <section className={`section--night ${styles.section}`} aria-labelledby="cta-titre">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <SplitTitle id="cta-titre" className={`display ${styles.title}`}>
-            Un projet en tête{'\u00a0'}? Parlons-en.
+            Un projet en tête{'\u00a0'}? <span className="gradient-text">Go.</span>
           </SplitTitle>
 
           <Reveal className={styles.actions} delay={120}>
+            <a
+              href={site.contact.whatsappHref}
+              className="btn btn--whatsapp"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <WhatsApp width={24} height={24} />
+              Écrire sur WhatsApp
+            </a>
             <Link href="/devis" className="btn btn--primary">
               Mon devis gratuit
               <ArrowRight />
             </Link>
-            <a
-              href={site.contact.whatsappHref}
-              className={`btn ${styles.whatsapp}`}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <WhatsApp />
-              WhatsApp
-            </a>
           </Reveal>
 
-          <Reveal as="p" className={styles.text} delay={180}>
-            Ou appelez le{' '}
-            <a href={site.contact.phoneHref} className={styles.phone}>
+          <Reveal delay={180}>
+            <a href={site.contact.phoneHref} className={styles.phone} data-scene>
+              <span className={styles.ring}>
+                <Phone width={22} height={22} />
+              </span>
               {site.contact.phone.replace(/ /g, '\u00a0')}
             </a>
           </Reveal>
         </div>
 
-        <Reveal className={`photo ${styles.photo}`} delay={120}>
-          <Image
-            src="/images/rencontre.webp"
-            alt="Un premier rendez-vous en terrasse de café : une commerçante et un designer échangent autour d’un ordinateur, d’un carnet de croquis et de deux expressos."
-            width={1600}
-            height={1062}
-            sizes="(min-width: 900px) 45vw, 100vw"
-          />
-        </Reveal>
+        <LogoMark draw className={styles.mark} />
       </div>
     </section>
   );

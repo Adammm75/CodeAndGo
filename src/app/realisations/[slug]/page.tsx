@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { CSSProperties } from 'react';
 
 import { FinalCta } from '@/components/FinalCta';
 import { ArrowRight, ArrowUpRight } from '@/components/Icons';
@@ -61,6 +62,7 @@ export default async function ProjectPage({ params }: Params) {
         eyebrow={`${project.category} · ${project.year}`}
         title={project.title}
         lead={project.summary}
+        style={{ '--glow-a': project.theme.glow } as CSSProperties}
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Réalisations', href: '/realisations' },
@@ -114,9 +116,7 @@ export default async function ProjectPage({ params }: Params) {
               <ul className={styles.answers}>
                 {project.answer.map((item, itemIndex) => (
                   <Reveal as="li" key={item} delay={itemIndex * 80} className={styles.answer}>
-                    <span className={styles.answerIndex}>
-                      {String(itemIndex + 1).padStart(2, '0')}
-                    </span>
+                    <span className={styles.answerIndex}>{itemIndex + 1}</span>
                     <p>{item}</p>
                   </Reveal>
                 ))}

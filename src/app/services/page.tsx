@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 import { FinalCta } from '@/components/FinalCta';
 import { ArrowRight } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
-import { serviceFamilies, services } from '@/data/services';
+import { ServiceScene } from '@/components/ServiceScene';
+import { ToolLogo, type Tool } from '@/components/ToolLogo';
+import { services } from '@/data/services';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
 import styles from './services.module.css';
@@ -18,6 +20,40 @@ export const metadata: Metadata = pageMetadata({
     'Création de sites vitrines, boutiques en ligne et applications mobiles, automatisations IA avec n8n, Make ou Power Automate, agents IA, référencement SEO & GEO.',
   path: '/services',
 });
+
+/** Outils que nous savons brancher, dans le bandeau défilant. */
+const tools: readonly Tool[] = [
+  'n8n',
+  'make',
+  'powerautomate',
+  'zapier',
+  'whatsapp',
+  'stripe',
+  'shopify',
+  'agenda',
+  'gmail',
+  'hubspot',
+  'notion',
+  'airtable',
+  'chatgpt',
+  'claude',
+  'mistral',
+];
+
+/** Fil entre deux services : il part d'une illustration et rejoint la suivante. */
+function Wire({ flip }: { flip: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 1280 200"
+      className={`reveal ${styles.link} ${flip ? styles.flip : ''}`}
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M905 0C905 130 375 70 375 200" pathLength={1} />
+    </svg>
+  );
+}
 
 export default function ServicesPage() {
   return (
@@ -32,69 +68,76 @@ export default function ServicesPage() {
       <PageHeader
         title={
           <>
-            Ce que nous <span className="gradient-text">construisons pour vous.</span>
+            On construit. <span className="gradient-text">On connecte.</span>
           </>
         }
-        lead="Six expertises, un seul interlocuteur. Choisissez la vôtre, on s’occupe du reste."
+        lead="Six services, reliés aux outils que vous utilisez déjà."
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Services', href: '/services' },
         ]}
-      />
+      >
+        <ul className={styles.jump} aria-label="Aller à un service">
+          {services.map((service) => (
+            <li key={service.slug}>
+              <a href={`#${service.slug}`}>{service.title}</a>
+            </li>
+          ))}
+        </ul>
+      </PageHeader>
 
-      <section className="section" aria-label="Liste des prestations">
-        <div className={`container ${styles.families}`}>
-          {serviceFamilies.map((family) => (
-            <section
-              key={family.id}
-              className={styles.family}
-              aria-labelledby={`famille-${family.id}`}
-            >
-              <Reveal className={styles.familyHead}>
-                <p className="eyebrow">{family.label}</p>
-                <h2 id={`famille-${family.id}`} className="h2">
-                  {family.title}
-                </h2>
-                <p className={`lead ${styles.familyText}`}>{family.text}</p>
-              </Reveal>
+      <div className={`on-dark ${styles.strip}`} data-scene>
+        <p className="sr-only">
+          Outils que nous connectons : n8n, Make, Power Automate, Zapier, WhatsApp, Stripe, Shopify,
+          Google Agenda, Gmail, HubSpot, Notion, Airtable, ChatGPT, Claude et Mistral.
+        </p>
+        <div className={styles.track} aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div key={copy} className={styles.run}>
+              {tools.map((tool) => (
+                <ToolLogo key={tool} tool={tool} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
-              <ul className={styles.list}>
-                {services
-                  .filter((service) => service.family === family.id)
-                  .map((service, index) => (
-                    <Reveal as="li" key={service.slug} delay={index * 80} className={styles.item}>
-                      <article className={styles.card}>
-                        <div className={`photo ${styles.photo}`}>
-                          <Image
-                            src={service.image.src}
-                            alt={service.image.alt}
-                            width={1600}
-                            height={1062}
-                            sizes="(min-width: 1000px) 380px, (min-width: 700px) 50vw, 100vw"
-                          />
-                        </div>
-
-                        <div className={styles.cardHead}>
-                          <span className={styles.index}>{service.index}</span>
-                          <h3 className={`h3 ${styles.title}`}>
-                            <Link href={`/services/${service.slug}`} className={styles.link}>
-                              {service.title}
-                              <ArrowRight className={styles.arrow} />
-                            </Link>
-                          </h3>
-                        </div>
-
-                        <p className={styles.promise}>{service.promise}</p>
-
-                        <Link href={`/devis?type=${service.quoteType}`} className={styles.quote}>
-                          {service.priceFrom ? `Dès ${service.priceFrom} · ` : ''}
-                          Demander un devis
-                        </Link>
-                      </article>
-                    </Reveal>
-                  ))}
-              </ul>
-            </section>
+      <section className="section" aria-label="Nos services">
+        <div className="container">
+          {services.map((service, index) => (
+            <Fragment key={service.slug}>
+              <article id={service.slug} className={styles.row}>
+                <Reveal className={styles.scene}>
+                  <ServiceScene slug={service.slug} />
+                </Reveal>
+                <Reveal className={styles.copy} delay={90}>
+                  <h2 className={`h2 ${styles.title}`}>
+                    <Link href={`/services/${service.slug}`}>{service.title}</Link>
+                  </h2>
+                  <p className={styles.promise}>{service.promise}</p>
+                  <div className={styles.actions}>
+                    <Link
+                      href={`/devis?type=${service.quoteType}`}
+                      className="btn btn--primary"
+                      aria-label={`Devis gratuit : ${service.title}`}
+                    >
+                      Devis gratuit
+                      <ArrowRight />
+                    </Link>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="link-arrow"
+                      aria-label={`En savoir plus : ${service.title}`}
+                    >
+                      {service.priceFrom
+                        ? `Dès ${service.priceFrom}, voir le détail`
+                        : 'Voir le détail'}
+                    </Link>
+                  </div>
+                </Reveal>
+              </article>
+              {index < services.length - 1 ? <Wire flip={index % 2 === 0} /> : null}
+            </Fragment>
           ))}
         </div>
       </section>

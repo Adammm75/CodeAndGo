@@ -1,23 +1,24 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { projects } from '@/data/projects';
+import { displayHost, projects, themeStyle } from '@/data/projects';
 
 import { ArrowRight, ArrowUpRight } from './Icons';
 import { Browser, PhoneFrame } from './Mockups';
 import styles from './ProjectStack.module.css';
 
-const tones = [styles.navy, styles.blue, styles.violet];
-
-/** Réalisations en pile : chaque carte vient recouvrir la précédente. */
+/**
+ * Réalisations en pile : chaque carte vient recouvrir la précédente. Elle porte
+ * les couleurs du site du client, pas les nôtres.
+ */
 export function ProjectStack() {
   const items = projects.filter((project) => project.mobile);
 
   return (
     <ul className={styles.stack} data-stack>
-      {items.map((project, index) => (
+      {items.map((project) => (
         <li key={project.slug} className={styles.slot}>
-          <article className={`${styles.card} ${tones[index % tones.length]}`}>
+          <article className={`reveal ${styles.card}`} style={themeStyle(project)}>
             <div className={styles.copy}>
               <p className={styles.kind}>{project.kind}</p>
               <h3 className={styles.title}>{project.title}</h3>
@@ -43,7 +44,7 @@ export function ProjectStack() {
             </div>
 
             <div className={styles.visual}>
-              <Browser host={project.host ?? ''} className={styles.browser}>
+              <Browser host={displayHost(project)} className={styles.browser}>
                 <Image
                   src={project.image}
                   alt=""

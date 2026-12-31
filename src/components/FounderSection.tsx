@@ -1,9 +1,9 @@
-import Image from 'next/image';
-
 import { site } from '@/data/site';
 
+import { CodeBlock } from './CodeBlock';
 import styles from './FounderSection.module.css';
 import { ArrowUpRight, Check, Mail, Phone } from './Icons';
+import { LogoMark } from './LogoMark';
 import { Reveal } from './Reveal';
 import { SplitTitle } from './SplitTitle';
 
@@ -13,21 +13,30 @@ const points = [
   'Je reste votre contact après la mise en ligne.',
 ];
 
+const profile = `const adam = {
+  metier: 'développeur full stack',
+  aussi: 'Product Owner IA',
+  construit: [
+    'sites',
+    'applications',
+    'automatisations',
+  ],
+  intermediaires: 0,
+};
+
+adam.appeler('${site.contact.phone}');`;
+
 /** Fiche du fondateur : nom, métier, engagements et liens directs. */
 export function FounderSection() {
   const [firstName, ...rest] = site.founder.name.split(' ');
 
   return (
     <div className={styles.layout}>
-      <Reveal className={`photo ${styles.photo}`}>
-        <Image
-          src="/images/bureau.webp"
-          alt="Un bureau de travail : la maquette d’un site affichée à l’écran, un carnet de croquis et une tasse de café."
-          width={785}
-          height={1062}
-          sizes="(max-width: 900px) 100vw, 45vw"
-        />
-      </Reveal>
+      <div className={`reveal on-dark ${styles.file}`} aria-hidden="true">
+        <p className={styles.fileName}>adam.ts</p>
+        <CodeBlock code={profile} />
+        <LogoMark className={styles.mark} />
+      </div>
 
       <div className={styles.card}>
         <Reveal as="p" className={styles.role}>

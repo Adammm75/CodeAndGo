@@ -6,7 +6,6 @@ import { Check } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { PaymentSplit } from '@/components/PaymentSplit';
-import { PhoneBand } from '@/components/PhoneBand';
 import { PricingCards } from '@/components/PricingCards';
 import { Reveal } from '@/components/Reveal';
 import { SectionIntro } from '@/components/SectionIntro';
@@ -95,7 +94,6 @@ export default function TarifsPage() {
         </div>
       </section>
 
-      <PhoneBand />
       <FaqSplit id="tarifs-faq" />
       <FinalCta />
     </>

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { ContactForm } from '@/components/ContactForm';
 import { ArrowRight, Mail, Phone, WhatsApp } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
+import { LogoMark } from '@/components/LogoMark';
 import { PageHeader } from '@/components/PageHeader';
 import { QrDevis } from '@/components/QrDevis';
 import { Reveal } from '@/components/Reveal';
@@ -67,11 +67,16 @@ export default function ContactPage() {
             Du lundi au vendredi, de 9{'\u00a0'}h à 19{'\u00a0'}h
           </p>
           <div className={styles.others}>
-            <a href={site.contact.whatsappHref} target="_blank" rel="noreferrer noopener">
-              <WhatsApp width={20} height={20} />
+            <a
+              href={site.contact.whatsappHref}
+              className="btn btn--whatsapp"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <WhatsApp width={24} height={24} />
               WhatsApp
             </a>
-            <a href={site.contact.emailHref}>
+            <a href={site.contact.emailHref} className={styles.mail}>
               <Mail width={18} height={18} />
               <span>
                 {mailUser}@<wbr />
@@ -99,7 +104,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className={`section section--dark ${styles.area}`} aria-labelledby="zone-titre">
+      <section className={`section section--night ${styles.area}`} aria-labelledby="zone-titre">
         <div className={`container ${styles.areaInner}`}>
           <div className={styles.areaCopy}>
             <SplitTitle id="zone-titre" className="h2">
@@ -109,7 +114,7 @@ export default function ContactPage() {
               À distance ou sur site, selon votre projet.
             </Reveal>
             <Reveal delay={180}>
-              <Link href="/devis" className="btn btn--dark">
+              <Link href="/devis" className="btn btn--primary">
                 Demander un devis précis
                 <ArrowRight />
               </Link>
@@ -120,7 +125,7 @@ export default function ContactPage() {
             <span className={styles.wave} />
             <span className={styles.wave} />
             <span className={styles.wave} />
-            <Image src={site.brand.circle} alt="" width={256} height={256} sizes="180px" />
+            <LogoMark className={styles.logo} />
           </div>
         </div>
       </section>

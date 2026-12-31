@@ -1,9 +1,9 @@
 /* ==========================================================================
    CodeAndGo — feuille de style globale
-   Direction : la palette du logo (marine profond, bleu, cyan, violet) en
-   aplats francs. Le bleu ouvre chaque page, le marine habille la méthode et
-   le pied de page. La pente du « G » du logo donne les bandes obliques et le
-   sens de tous les mouvements ; le dégradé de marque reste un détail.
+   Direction : tout part du logo. Son fond (nuit, lueur turquoise en bas à
+   gauche, violette en haut à droite, fine grille) ouvre les pages. Son cadre
+   ouvert à droite devient `.open-frame`. Le « C » blanc et le « G » incliné en
+   dégradé donnent la règle des titres : un mot sur la fin penche et se colore.
 
    1. Jetons de design      5. Boutons
    2. Réinitialisation      6. Cartes & surfaces
@@ -14,54 +14,58 @@
 /* 1. Jetons de design ---------------------------------------------------- */
 
 :root {
-  /* Marine du logo */
-  --navy: #0b1020;
-  --navy-2: #111933;
-  --navy-3: #1a2444;
+  /* Nuit du logo */
+  --night: #07070f;
+  --night-2: #11111d;
+  --night-3: #1e1e30;
 
-  /* Fonds clairs, légèrement bleutés pour s'accorder au marine. */
-  --bg: #f5f7fb;
-  --bg-deep: #eef2f8;
+  /* Fonds clairs, à peine teintés pour s'accorder à la nuit. */
+  --bg: #f7f7fb;
+  --bg-deep: #efeff6;
   --surface: #ffffff;
-  --surface-2: #eef2f9;
-  --surface-3: #e2e8f3;
-  --ink: var(--navy);
+  --surface-2: #f0f0f7;
+  --surface-3: #e3e3ee;
+  --ink: var(--night);
 
   /* Texte */
-  --text: #0e1424;
-  --muted: #4a5468;
-  --muted-dim: #5d6780;
+  --text: #0c0c16;
+  --muted: #4a4a5c;
+  --muted-dim: #60606f;
 
-  /* Couleurs de marque, reprises du logo. */
-  --cyan: #20d8f3;
-  --blue: #3478ff;
-  --violet: #9250ff;
+  /* Couleurs du logo. */
+  --cyan: #22d3ee;
+  --blue: #3b82f6;
+  --violet: #a855f7;
   --gradient: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 50%, var(--violet) 100%);
-  --gradient-soft: linear-gradient(100deg, #e6fbfe 0%, #e8efff 50%, #f1e9ff 100%);
+  /* Le même dégradé, assombri : lisible sous un texte blanc ou sur fond clair. */
+  --gradient-deep: linear-gradient(100deg, #0a789d 0%, #3d56e0 50%, #8a32de 100%);
+  --gradient-text: var(--gradient-deep);
 
-  /* Aplats de marque (texte blanc par-dessus). */
-  --brand: #2557e6;
-  --brand-deep: #1a43c2;
-  --brand-light: #3f76ff;
-  --violet-deep: #6a34e0;
+  /* Teinte unique quand un dégradé serait de trop : le milieu bleu-violet du logo. */
+  --brand: #5646e5;
+  --brand-deep: #4335c4;
+  --brand-light: #7d6cff;
+  --violet-deep: #8a32de;
 
-  /* Accent de lecture : le bleu du logo, assombri pour rester lisible sur blanc. */
-  --accent: #2557e6;
-  --accent-ink: #1a43c2;
-  --accent-soft: #e8eeff;
-  /* Ton secondaire, réservé aux mots mis en avant dans les titres. */
+  --accent: #5646e5;
+  --accent-ink: #4335c4;
+  --accent-soft: #ecebfe;
   --highlight: var(--accent);
 
+  /* Vert officiel de WhatsApp ; le texte y est presque noir pour rester lisible. */
+  --whatsapp: #25d366;
+  --whatsapp-ink: #04240f;
+
   /* Bordures & voiles */
-  --border: rgba(14, 20, 36, 0.1);
-  --border-strong: rgba(14, 20, 36, 0.18);
-  --glass: rgba(14, 20, 36, 0.025);
-  --glass-strong: rgba(14, 20, 36, 0.05);
+  --border: rgba(12, 12, 22, 0.1);
+  --border-strong: rgba(12, 12, 22, 0.18);
+  --glass: rgba(12, 12, 22, 0.025);
+  --glass-strong: rgba(12, 12, 22, 0.05);
 
   /* Ombres discrètes */
-  --shadow-sm: 0 1px 2px rgba(14, 20, 36, 0.06);
-  --shadow-md: 0 1px 2px rgba(14, 20, 36, 0.05), 0 10px 28px -14px rgba(14, 20, 36, 0.18);
-  --shadow-lg: 0 2px 4px rgba(14, 20, 36, 0.05), 0 28px 56px -28px rgba(14, 20, 36, 0.3);
+  --shadow-sm: 0 1px 2px rgba(12, 12, 22, 0.06);
+  --shadow-md: 0 1px 2px rgba(12, 12, 22, 0.05), 0 10px 28px -14px rgba(12, 12, 22, 0.18);
+  --shadow-lg: 0 2px 4px rgba(12, 12, 22, 0.05), 0 28px 56px -28px rgba(12, 12, 22, 0.3);
   --glow-cyan: none;
   --glow-violet: none;
 
@@ -70,13 +74,10 @@
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif;
   --font-display:
-    var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Helvetica, Arial, sans-serif;
-  /* Serif du logotype « CodeAndGo », utilisée pour les mots mis en avant. */
-  --font-serif:
-    var(--font-playfair), 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --font-mono:
-    ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+    var(--font-jetbrains), ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
 
   /* Rythme */
   --container: 1280px;
@@ -93,72 +94,85 @@
 
   --header-h: 76px;
 
-  /* Pente du « G » du logo. */
-  --slant: -22deg;
+  /* Inclinaison du « G » et du « / » du logo. */
+  --slant: -11deg;
 
   color-scheme: light;
 }
 
-/* Zones marine : les composants y basculent d'eux-mêmes, puisqu'ils lisent
+/* Zones de nuit : les composants y basculent d'eux-mêmes, puisqu'ils lisent
    ces mêmes variables. */
 .on-dark,
-.section--dark {
-  --text: #f3f6fc;
-  --muted: #b3bdd1;
-  --muted-dim: #8d98b0;
-  --surface: var(--navy-2);
-  --surface-2: var(--navy-3);
-  --surface-3: #232f55;
+.section--dark,
+.section--night {
+  --text: #f6f6fb;
+  --muted: #b9b9cb;
+  --muted-dim: #9292a8;
+  --surface: var(--night-2);
+  --surface-2: var(--night-3);
+  --surface-3: #2a2a40;
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.2);
   --glass: rgba(255, 255, 255, 0.04);
   --glass-strong: rgba(255, 255, 255, 0.07);
-  --accent: #6f9bff;
-  --accent-ink: #9ab9ff;
-  --accent-soft: rgba(111, 155, 255, 0.14);
-  --highlight: #7fd8ff;
+  --accent: #67e0f3;
+  --accent-ink: #a5eefa;
+  --accent-soft: rgba(103, 224, 243, 0.14);
+  --highlight: #8fd6ff;
+  --gradient-text: var(--gradient);
   --shadow-md: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 28px 60px -30px rgba(0, 0, 0, 0.7);
   color: var(--text);
-  background-color: var(--navy);
+  background-color: var(--night);
   color-scheme: dark;
 }
 
-/* Aplat bleu de marque : ouvertures de page et appels à l'action. */
-.section--brand {
-  --text: #ffffff;
-  --muted: #dfe8ff;
-  --muted-dim: #c9d7ff;
-  --surface: rgba(255, 255, 255, 0.1);
-  --surface-2: rgba(255, 255, 255, 0.14);
-  --surface-3: rgba(255, 255, 255, 0.2);
-  --border: rgba(255, 255, 255, 0.22);
-  --border-strong: rgba(255, 255, 255, 0.45);
-  --accent: #ffffff;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.16);
-  --highlight: #c3d4ff;
+/* Le fond du logo, tel quel : deux lueurs et une grille de 40 px. */
+.section--night {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: var(--text);
-  background: var(--brand);
+  overflow: clip;
+  background:
+    radial-gradient(
+      58rem 40rem at var(--glow-x, 84%) var(--glow-y, 6%),
+      var(--glow-a, rgba(110, 52, 178, 0.5)),
+      transparent 70%
+    ),
+    radial-gradient(
+      52rem 38rem at 4% 104%,
+      var(--glow-b, rgba(14, 116, 134, 0.42)),
+      transparent 70%
+    ),
+    var(--night);
 }
 
-/* Carte claire posée sur un aplat : on y retrouve les jetons d'origine. */
+.section--night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px) 0 0 / 40px 40px;
+  pointer-events: none;
+}
+
+/* Carte claire posée sur la nuit : on y retrouve les jetons d'origine. */
 .on-light {
-  --text: #0e1424;
-  --muted: #4a5468;
-  --muted-dim: #5d6780;
+  --text: #0c0c16;
+  --muted: #4a4a5c;
+  --muted-dim: #60606f;
   --surface: #ffffff;
-  --surface-2: #eef2f9;
-  --surface-3: #e2e8f3;
-  --border: rgba(14, 20, 36, 0.1);
-  --border-strong: rgba(14, 20, 36, 0.18);
-  --accent: #2557e6;
-  --accent-ink: #1a43c2;
-  --accent-soft: #e8eeff;
+  --surface-2: #f0f0f7;
+  --surface-3: #e3e3ee;
+  --border: rgba(12, 12, 22, 0.1);
+  --border-strong: rgba(12, 12, 22, 0.18);
+  --accent: #5646e5;
+  --accent-ink: #4335c4;
+  --accent-soft: #ecebfe;
   --highlight: var(--accent);
+  --gradient-text: var(--gradient-deep);
   color: var(--text);
   color-scheme: light;
 }
@@ -237,8 +251,8 @@ ol {
 }
 
 ::selection {
-  background: #cddafe;
-  color: var(--navy);
+  background: #d9d4ff;
+  color: var(--night);
 }
 
 /* 3. Mise en page --------------------------------------------------------- */
@@ -273,11 +287,6 @@ ol {
   background: var(--surface-2);
 }
 
-/* Fond marine : un très léger éclairage venu du haut, sans halo coloré. */
-.section--dark {
-  background: linear-gradient(180deg, var(--navy) 0%, #0d1428 100%);
-}
-
 .stack {
   display: flex;
   flex-direction: column;
@@ -295,8 +304,8 @@ ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.75rem, 7vw, 6rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -304,8 +313,8 @@ ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -313,8 +322,8 @@ ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
 .h4 {
@@ -322,7 +331,7 @@ ol {
   font-weight: 700;
   font-size: 1.25rem;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .lead {
@@ -363,10 +372,53 @@ ol {
   color: var(--muted);
 }
 
-/* Mot ou fin de titre mis en avant : même police, ton de la marque. */
-.gradient-text,
-.accent-serif {
+/* Mot mis en avant : incliné et en dégradé, comme le « G » du logo. */
+.gradient-text {
   color: var(--highlight);
+}
+
+.gradient-text .sw {
+  transform: skewX(var(--slant));
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .gradient-text .sw > span {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-text:not(:has(.sw)) {
+    display: inline-block;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: skewX(var(--slant));
+  }
+}
+
+/* Le cadre du logo : fermé à gauche, ouvert à droite. */
+.open-frame {
+  --frame: 4px;
+  --frame-r: clamp(30px, 5vw, 64px);
+  position: relative;
+  border-radius: var(--frame-r) 0 0 var(--frame-r);
+}
+
+.open-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: var(--frame) 0 var(--frame) var(--frame);
+  border-radius: inherit;
+  background: linear-gradient(112deg, var(--cyan), var(--blue) 50%, var(--violet));
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
 }
 
 .num {
@@ -387,12 +439,12 @@ ol {
   gap: 0.55rem;
   min-height: 54px;
   padding: 0.85rem 1.6rem;
-  border-radius: 999px;
+  border-radius: 16px;
   border: 1px solid transparent;
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: 1.0938rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
   transition:
     background-color var(--dur) var(--ease),
@@ -410,63 +462,42 @@ ol {
 }
 
 .btn:hover svg:last-child:not(:first-child) {
-  transform: translateX(2px);
+  transform: translateX(4px);
 }
 
 .btn--primary {
   color: #fff;
-  background: #2557e6;
-  box-shadow: 0 6px 18px -10px rgba(37, 87, 230, 0.8);
+  background: var(--gradient-deep) 0 50% / 135% 100% border-box;
+  transition:
+    background-position 0.5s var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .btn--primary:hover {
-  background: #1a43c2;
+  background-position: 100% 50%;
 }
 
 .btn--dark {
   color: #fff;
-  background: var(--navy);
+  background: var(--night);
 }
 
 .btn--dark:hover {
-  background: var(--navy-3);
+  background: var(--night-3);
 }
 
-.on-dark .btn--dark,
-.section--dark .btn--dark {
-  color: var(--navy);
+:is(.on-dark, .section--dark, .section--night) .btn--dark {
+  color: var(--night);
   background: #fff;
 }
 
-/* Sur l'aplat bleu, l'action principale passe en marine. */
-.section--brand .btn--primary {
-  background: var(--navy);
-  box-shadow: none;
-}
-
-.section--brand .btn--primary:hover {
-  background: var(--navy-3);
-}
-
-.section--brand .btn--ghost {
-  background: transparent;
-}
-
-.section--brand .on-light .btn--primary {
-  background: var(--brand);
-}
-
-.section--brand .on-light .btn--primary:hover {
-  background: var(--brand-deep);
-}
-
 .btn--whatsapp {
-  color: #fff;
-  background: #15803d;
+  color: var(--whatsapp-ink);
+  background: var(--whatsapp);
 }
 
 .btn--whatsapp:hover {
-  background: #116631;
+  background: #1fbe5a;
 }
 
 .btn--ghost {
@@ -482,7 +513,8 @@ ol {
 .btn--sm {
   min-height: 44px;
   padding: 0.5rem 1.15rem;
-  font-size: 0.97rem;
+  border-radius: 13px;
+  font-size: 1rem;
 }
 
 .btn--block {
@@ -556,30 +588,7 @@ ol {
   color: var(--muted-dim);
 }
 
-/* 7. Images éditoriales --------------------------------------------------- */
-
-.photo {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--surface-3);
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.photo-caption {
-  margin-top: 0.7rem;
-  font-size: 0.8rem;
-  color: var(--muted-dim);
-}
-
-.photo img {
-  transition: transform 0.8s var(--ease);
-}
+/* 7. Apparitions -------------------------------------------------------- */
 
 /* Apparition au défilement : un fondu court, une seule fois. Le contenu reste
    visible sans JavaScript (la classe `js` est posée par un script en tête)
@@ -624,7 +633,7 @@ ol {
   }
 
   .js .split--view .sw > span {
-    transform: translateY(115%) rotate(5deg);
+    transform: translateY(115%);
     transition: transform 0.85s var(--ease);
     transition-delay: calc(var(--i) * 45ms);
   }
@@ -635,18 +644,20 @@ ol {
 
   @keyframes write {
     from {
-      transform: translateY(115%) rotate(5deg);
+      transform: translateY(115%);
     }
   }
 
-  /* Pendant qu'un rideau couvre la page, les entrées attendent leur tour. */
-  .cg-covered .enter,
-  .cg-covered .split--now .sw > span {
-    animation-play-state: paused;
+  /* Changement de page : la nouvelle page glisse à peine en place. */
+  .page-main.is-entering {
+    animation: page-in 0.36s var(--ease);
   }
 
-  .js.cg-covered .reveal {
-    opacity: 0;
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
   }
 
   /* Chiffres qui roulent jusqu'à leur valeur. */
@@ -709,6 +720,13 @@ ol {
 
 .page-main {
   overflow-x: clip;
+}
+
+/* Position du curseur « Code | Go » : enregistrée pour pouvoir être animée. */
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 46;
 }
 
 /* 8. Utilitaires ---------------------------------------------------------- */

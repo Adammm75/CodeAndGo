@@ -22,7 +22,6 @@ export const serviceFamilies: readonly {
 
 export type Service = {
   readonly slug: string;
-  readonly index: string;
   readonly title: string;
   readonly promise: string;
   readonly audience: string;
@@ -33,8 +32,6 @@ export type Service = {
   readonly intro: string;
   readonly deliverables: readonly string[];
   readonly approach: readonly { readonly title: string; readonly text: string }[];
-  /** Photographie d'illustration (1600 x 1062). */
-  readonly image: { readonly src: string; readonly alt: string };
   /** Famille d'offre, pour regrouper les prestations à l'affichage. */
   readonly family: ServiceFamily;
   /** Outils et plateformes cités, quand ils parlent au client. */
@@ -49,13 +46,8 @@ export const services: readonly Service[] = [
   {
     slug: 'sites-web',
     family: 'creer',
-    image: {
-      src: '/images/site-vitrine.webp',
-      alt: 'Une fleuriste vérifie le site de sa boutique sur son ordinateur portable, entre deux bouquets.',
-    },
     quoteType: 'site-vitrine',
     priceFrom: '230 €',
-    index: '01',
     title: 'Sites web',
     promise: 'Un site vitrine qui explique votre métier et déclenche la prise de contact.',
     audience: 'Artisans, professions libérales, PME, studios et indépendants.',
@@ -92,13 +84,8 @@ export const services: readonly Service[] = [
   {
     slug: 'e-commerce',
     family: 'creer',
-    image: {
-      src: '/images/boutique-en-ligne.webp',
-      alt: 'Une céramiste emballe une commande passée sur sa boutique en ligne, l’ordinateur ouvert sur la liste des commandes.',
-    },
     quoteType: 'e-commerce',
     priceFrom: null,
-    index: '02',
     title: 'E-commerce',
     promise: 'Une boutique en ligne lisible, rassurante et pensée pour aller jusqu’au paiement.',
     audience: 'Commerçants, créateurs, marques et petites structures de vente en ligne.',
@@ -135,13 +122,8 @@ export const services: readonly Service[] = [
   {
     slug: 'applications-mobiles',
     family: 'creer',
-    image: {
-      src: '/images/app-mobile.webp',
-      alt: 'Dans un salon de coiffure, une cliente réserve son prochain rendez-vous depuis l’application, sur son téléphone.',
-    },
     quoteType: 'application',
     priceFrom: null,
-    index: '03',
     title: 'Applications mobiles',
     promise: 'Une application iOS et Android simple à utiliser, pensée pour un usage précis.',
     audience:
@@ -178,13 +160,8 @@ export const services: readonly Service[] = [
   {
     slug: 'automatisation-ia',
     family: 'automatiser',
-    image: {
-      src: '/images/workflow-ia.webp',
-      alt: 'Le gérant d’une entreprise de plomberie, café à la main, regarde ses e-mails et son tableau de suivi se remplir tout seuls.',
-    },
     quoteType: 'ia',
     priceFrom: null,
-    index: '04',
     title: 'Automatisation IA',
     promise:
       'Vos tâches répétitives prises en charge par des scénarios fiables, avec n8n, Make ou Power Automate.',
@@ -223,13 +200,8 @@ export const services: readonly Service[] = [
   {
     slug: 'agents-ia',
     family: 'automatiser',
-    image: {
-      src: '/images/assistant-ia.webp',
-      alt: 'Après le service, un restaurateur consulte sur son téléphone les réservations et réponses gérées par son assistant IA.',
-    },
     quoteType: 'agent-ia',
     priceFrom: null,
-    index: '05',
     title: 'Agents IA',
     promise:
       'Des assistants qui répondent, qualifient et agissent dans vos outils, dans un cadre que vous fixez.',
@@ -268,13 +240,8 @@ export const services: readonly Service[] = [
   {
     slug: 'seo-geo',
     family: 'automatiser',
-    image: {
-      src: '/images/seo-geo.webp',
-      alt: 'Dans une rue commerçante, une passante cherche un commerce à proximité sur son téléphone.',
-    },
     quoteType: 'seo',
     priceFrom: null,
-    index: '06',
     title: 'SEO & GEO',
     promise: 'Être trouvé sur Google et cité dans les réponses de ChatGPT, Perplexity ou Gemini.',
     audience:

@@ -1,0 +1,21 @@
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.7em;
+  padding: 0.5em 0.95em;
+  border-radius: 0.85em;
+  background: #fff;
+  color: var(--night);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.tool svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display, Space_Grotesk } from 'next/font/google';
+import { Inter, JetBrains_Mono, Outfit } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { Analytics } from '@vercel/analytics/next';
@@ -13,9 +13,7 @@ import { PageTransition } from '@/components/PageTransition';
 import { RevealObserver } from '@/components/RevealObserver';
 import { ScrollEffects } from '@/components/ScrollEffects';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { projects } from '@/data/projects';
-import { services } from '@/data/services';
-import { legalNav, mainNav, site, siteUrl } from '@/data/site';
+import { site, siteUrl } from '@/data/site';
 import { organizationJsonLd } from '@/lib/seo';
 
 import './globals.css';
@@ -24,20 +22,16 @@ import './globals.css';
    l'exécution, et une police système de repli déclarée dans globals.css. */
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
-/* Titres : une grotesque large et franche, très lisible en grand. */
-const grotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['500', '600', '700'],
-  variable: '--font-grotesk',
-});
+/* Titres et nom de marque : Outfit, la géométrique la plus proche du « CG » du logo. */
+const outfit = Outfit({ subsets: ['latin'], display: 'swap', variable: '--font-outfit' });
 
-/* Serif du logotype : réservée au nom de marque. */
-const playfair = Playfair_Display({
+/* Réservée aux extraits de code. */
+const mono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['600'],
-  variable: '--font-playfair',
+  weight: ['500'],
+  variable: '--font-jetbrains',
+  preload: false,
 });
 
 /* Pose la classe `js` avant le premier rendu pour préparer les apparitions.
@@ -45,14 +39,6 @@ const playfair = Playfair_Display({
    2,5 s : le contenu ne reste jamais masqué. */
 const revealBootstrap =
   "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},2500);";
-
-/** Nom écrit sur le rideau pendant le passage d'une page à l'autre. */
-const transitionLabels: Record<string, string> = {
-  '/devis': 'Votre devis',
-  ...Object.fromEntries([...mainNav, ...legalNav].map((item) => [item.href, item.label])),
-  ...Object.fromEntries(services.map((item) => [`/services/${item.slug}`, item.title])),
-  ...Object.fromEntries(projects.map((item) => [`/realisations/${item.slug}`, item.title])),
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -101,10 +87,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
-      { url: '/brand/icon-32.png', type: 'image/png', sizes: '32x32' },
-      { url: '/brand/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/brand/logo-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/brand/logo-192.png', type: 'image/png', sizes: '192x192' },
     ],
-    apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180' }],
+    apple: [{ url: '/brand/logo-apple.png', sizes: '180x180' }],
   },
   robots: {
     index: true,
@@ -115,7 +101,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#2557e6',
+  themeColor: '#07070f',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -125,7 +111,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${grotesk.variable} ${playfair.variable}`}
+      className={`${inter.variable} ${outfit.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -146,7 +132,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <WhatsAppButton />
         <MobileBar />
-        <PageTransition labels={transitionLabels} />
+        <PageTransition />
         <ScrollEffects />
         <RevealObserver />
         <AnalyticsBridge />

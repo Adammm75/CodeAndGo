@@ -51,13 +51,14 @@ export const site = {
     { label: 'TikTok', href: 'https://www.tiktok.com/@codeandgoweb' },
   ],
   brand: {
-    /* Version web du logo : 256 px, 15 Ko. L'original 1080 px est conserve
+    /* Logo sur son fond nuit, 512 px, pour les moteurs de recherche. À l'écran,
+       le site utilise le tracé vectoriel (`LogoMark`). L'original est conservé
        hors du dossier servi, dans `assets-source/brand/`. */
-    circle: '/brand/logo-circle.webp',
+    square: '/brand/logo-512.png',
     /* Carte de partage au format attendu par les reseaux (1200x630), et non
        le logo carre : un logo 1:1 est recadre au centre par la plupart des
        plateformes. */
-    ogImage: '/og.jpg',
+    ogImage: '/og-codeandgo.jpg',
   },
 } as const;
 

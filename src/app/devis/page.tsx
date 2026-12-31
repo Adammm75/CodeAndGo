@@ -64,7 +64,7 @@ export default async function DevisPage({ searchParams }: Props) {
                 <ol className={styles.steps}>
                   {steps.map((text, index) => (
                     <li key={text} className={styles.step}>
-                      <span className={styles.stepIndex}>{String(index + 1).padStart(2, '0')}</span>
+                      <span className={styles.stepIndex}>{index + 1}</span>
                       <p>{text}</p>
                     </li>
                   ))}

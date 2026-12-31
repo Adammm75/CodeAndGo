@@ -2,7 +2,7 @@
   height: 100%;
   padding: clamp(1.6rem, 2.6vw, 2.4rem);
   border-radius: clamp(26px, 2.6vw, 36px);
-  background: #d9e4ff;
+  background: #e6e3ff;
 }
 
 .switch {
@@ -20,7 +20,7 @@
   inset: 5px auto 5px 5px;
   width: calc(50% - 5px);
   border-radius: 999px;
-  background: var(--navy);
+  background: var(--night);
   transition: transform 0.45s var(--ease);
 }
 

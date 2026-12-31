@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 /**
  * Sélection de projets.
  *
@@ -13,8 +15,22 @@
 
 export type ProjectCategory = 'Site vitrine' | 'E-commerce' | 'Refonte & SEO' | 'Solutions IA';
 
+/** Couleurs relevées sur le site du client, pour habiller sa carte. */
+export type ProjectTheme = {
+  readonly bg: string;
+  readonly ink: string;
+  /** Bouton principal. */
+  readonly accent: string;
+  readonly accentInk: string;
+  /** Deux bandes inclinées derrière la maquette. */
+  readonly stripes: readonly [string, string];
+  /** Lueur de l'en-tête de la fiche, sur fond nuit. */
+  readonly glow: string;
+};
+
 export type Project = {
   readonly slug: string;
+  readonly theme: ProjectTheme;
   readonly title: string;
   readonly category: ProjectCategory;
   readonly year: string;
@@ -43,6 +59,14 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     slug: 'b2d-conduite',
+    theme: {
+      bg: '#1746ae',
+      ink: '#ffffff',
+      accent: '#d3181c',
+      accentInk: '#ffffff',
+      stripes: ['#ffffff', '#d3181c'],
+      glow: 'rgba(23, 70, 174, 0.75)',
+    },
     image: '/realisations/b2d-conduite.webp',
     mobile: '/realisations/mobile/b2d-conduite.webp',
     kind: 'auto-école',
@@ -68,6 +92,14 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'dao-cleaning',
+    theme: {
+      bg: '#dff1fa',
+      ink: '#0b2f47',
+      accent: '#0b6ca3',
+      accentInk: '#ffffff',
+      stripes: ['#0b6ca3', '#f4713f'],
+      glow: 'rgba(11, 108, 163, 0.7)',
+    },
     image: '/realisations/dao-cleaning.webp',
     mobile: '/realisations/mobile/dao-cleaning.webp',
     kind: 'entreprise de nettoyage',
@@ -93,6 +125,14 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'baak-cafe',
+    theme: {
+      bg: '#12100d',
+      ink: '#f4ead8',
+      accent: '#f0e4cb',
+      accentInk: '#1b1409',
+      stripes: ['#b98b4b', '#4d3018'],
+      glow: 'rgba(150, 104, 48, 0.55)',
+    },
     image: '/realisations/baak-cafe.webp',
     mobile: '/realisations/mobile/baak-cafe.webp',
     kind: 'torréfacteur parisien',
@@ -118,6 +158,14 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'logbook',
+    theme: {
+      bg: '#f4f1e2',
+      ink: '#00414c',
+      accent: '#00545f',
+      accentInk: '#ffffff',
+      stripes: ['#00545f', '#f3c15f'],
+      glow: 'rgba(0, 112, 124, 0.65)',
+    },
     image: '/realisations/logbook.webp',
     blur: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoQAAoAAwBSJZgC7AEVchWiTY6gAP73WrCNCYHoDaIkQh6R2N/JYUjansCeCtUM2AVepNR/Ro7dspqVtib+GeF4lBHzOzQ/MbcL+NkfHlx59w/Lv3GUVXC3TkPyUMyVVo55hpbM6AAAAA==',
     title: 'Logbook',
@@ -140,6 +188,14 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'maivana-editions',
+    theme: {
+      bg: '#4b4036',
+      ink: '#f6eee2',
+      accent: '#f0e2c8',
+      accentInk: '#2c241c',
+      stripes: ['#b08d4f', '#74634f'],
+      glow: 'rgba(176, 141, 79, 0.45)',
+    },
     image: '/realisations/maivana-editions.webp',
     blur: 'data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAoAAwBSJYwCdADB4IsgAP7R8RYwgagvhddZFvdUfbILV0x/KP1EXQvxJ+n5XqbTHJoFWh4A0c3VRIAAAA==',
     title: 'Maïvana Éditions',
@@ -169,6 +225,23 @@ export const projects: readonly Project[] = [
 export const projectCategories: readonly ProjectCategory[] = [
   ...new Set(projects.map((project) => project.category)),
 ];
+
+/** Variables CSS lues par les cartes et les fiches. */
+export function themeStyle({ theme }: Project): CSSProperties {
+  return {
+    '--card-bg': theme.bg,
+    '--card-ink': theme.ink,
+    '--card-accent': theme.accent,
+    '--card-accent-ink': theme.accentInk,
+    '--stripe-1': theme.stripes[0],
+    '--stripe-2': theme.stripes[1],
+  } as CSSProperties;
+}
+
+/** Nom affiché dans la barre du navigateur : le domaine s'il est propre au client. */
+export function displayHost({ host, title }: Project): string {
+  return host && !host.endsWith('.vercel.app') ? host : title;
+}
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

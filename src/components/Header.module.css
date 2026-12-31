@@ -1,12 +1,11 @@
-/* L'en-tête se superpose à l'aplat bleu : la marge négative le sort du flux. */
-.header {
+/* L'en-tête se superpose à la nuit : la marge négative le sort du flux. */
+.header.header {
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--header-h);
   margin-bottom: calc(-1 * var(--header-h));
-  color: #fff;
-  transition: color var(--dur) var(--ease);
+  background: transparent;
 }
 
 /* Le fond flouté est porté par un pseudo-élément : un backdrop-filter posé
@@ -17,21 +16,16 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(245, 247, 251, 0.97);
+  background: rgba(7, 7, 15, 0.97);
   opacity: 0;
   transition: opacity var(--dur) var(--ease);
 }
 
-@supports (backdrop-filter: blur(12px)) {
+@supports (backdrop-filter: blur(14px)) {
   .header::before {
-    background: rgba(245, 247, 251, 0.93);
-    backdrop-filter: blur(12px);
+    background: rgba(7, 7, 15, 0.94);
+    backdrop-filter: blur(14px);
   }
-}
-
-.isScrolled,
-.isOpen {
-  color: var(--navy);
 }
 
 .isScrolled::before,
@@ -62,54 +56,48 @@
   height: var(--header-h);
 }
 
-/* Le nom de marque suit la couleur de l'en-tête. */
-.bar > a > span > span {
-  color: inherit;
-}
-
 .navList {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
-  padding: 0.25rem;
-  border-radius: 999px;
-  transition:
-    background-color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-
-.isScrolled .navList {
-  background: #fff;
-  box-shadow: 0 6px 22px -12px rgba(14, 20, 36, 0.35);
+  gap: 0.2rem;
 }
 
 .navLink {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
-  padding: 0 1rem;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 0.85rem;
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition:
-    background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #d9d9e6;
+  transition: color var(--dur) var(--ease);
 }
 
-.navLink:hover {
-  background: rgba(255, 255, 255, 0.16);
+/* Un trait de vitesse sous la page en cours. */
+.navLink::after {
+  content: '';
+  position: absolute;
+  right: 0.85rem;
+  bottom: 5px;
+  left: 0.85rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease);
 }
 
-.isScrolled .navLink:hover {
-  background: var(--surface-2);
-}
-
-.navLink[aria-current='page'],
-.isScrolled .navLink[aria-current='page'] {
-  background: var(--navy);
+.navLink:hover,
+.navLink[aria-current='page'] {
   color: #fff;
+}
+
+.navLink:hover::after,
+.navLink[aria-current='page']::after {
+  transform: none;
 }
 
 .actions {
@@ -123,21 +111,15 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0 1.1rem;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
+  padding: 0 0.6rem;
   font-family: var(--font-display);
+  font-size: 1.0625rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.cta {
-  background: var(--navy);
-  color: #fff;
-}
-
-.cta:hover {
-  background: var(--navy-3);
+.phone:hover {
+  color: var(--cyan);
 }
 
 .toggle {
@@ -146,8 +128,8 @@
   height: 46px;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
 }
 
 .panel {
@@ -159,7 +141,9 @@
   justify-content: space-between;
   gap: 2rem;
   padding: 1rem var(--gutter) 2rem;
-  background: var(--bg);
+  background:
+    radial-gradient(30rem 26rem at 100% 0, rgba(110, 52, 178, 0.45), transparent 70%),
+    radial-gradient(28rem 26rem at 0 100%, rgba(14, 116, 134, 0.4), transparent 70%), var(--night);
   overflow-y: auto;
 }
 
@@ -184,7 +168,7 @@
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .panelLink[aria-current='page'] {
@@ -230,7 +214,8 @@
     height: 46px;
     justify-content: center;
     padding: 0;
-    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 14px;
   }
 }
 
@@ -245,7 +230,7 @@
 }
 
 @media (max-width: 480px) {
-  .cta {
+  .actions .cta {
     display: none;
   }
 }

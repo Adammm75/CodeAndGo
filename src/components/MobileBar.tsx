@@ -38,7 +38,7 @@ export function MobileBar() {
         rel="noreferrer noopener"
         aria-label="Discuter sur WhatsApp (nouvel onglet)"
       >
-        <WhatsApp width={22} height={22} />
+        <WhatsApp width={28} height={28} />
       </a>
       <Link href="/devis" className={styles.cta}>
         Devis gratuit

@@ -20,7 +20,7 @@ export function WhatsAppButton() {
       rel="noreferrer noopener"
       aria-label="Discuter sur WhatsApp (nouvel onglet)"
     >
-      <WhatsApp width={24} height={24} />
+      <WhatsApp width={34} height={34} />
       <span className={styles.label}>WhatsApp</span>
     </a>
   );

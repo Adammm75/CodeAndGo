@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 
 import { FinalCta } from '@/components/FinalCta';
 import { FounderSection } from '@/components/FounderSection';
 import { Check, Cross } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
+import { LogoMark } from '@/components/LogoMark';
 import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
 import { RollingNumber } from '@/components/RollingNumber';
@@ -60,19 +60,7 @@ export default function AProposPage() {
           { label: 'Accueil', href: '/' },
           { label: 'À propos', href: '/a-propos' },
         ]}
-        side={
-          <div className={styles.badge} data-scene>
-            <span className={styles.orbit} aria-hidden="true" />
-            <Image
-              src="/brand/icon-512.png"
-              alt="Logo de CodeAndGo"
-              width={512}
-              height={512}
-              priority
-              sizes="(min-width: 1000px) 400px, 70vw"
-            />
-          </div>
-        }
+        side={<LogoMark title="Logo de CodeAndGo" draw className={styles.mark} />}
       />
 
       <section className={styles.stats} aria-label="CodeAndGo en chiffres">
@@ -97,8 +85,8 @@ export default function AProposPage() {
       <section className={styles.name} aria-label="Notre nom">
         <div className="container">
           <SplitTitle as="p" className={styles.statement}>
-            <span className={styles.code}>Code</span>, parce que tout est développé pour vous.{' '}
-            <span className={styles.go}>Go</span>, parce que le but, c’est d’être en ligne.
+            Code, parce que tout est développé pour vous. <span className="gradient-text">Go</span>,
+            parce que le but, c’est d’être en ligne.
           </SplitTitle>
         </div>
       </section>

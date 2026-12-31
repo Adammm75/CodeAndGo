@@ -63,7 +63,7 @@
 .stepCurrent {
   color: #fff;
   border-color: transparent;
-  background: var(--navy);
+  background: var(--night);
   opacity: 1;
 }
 
@@ -240,7 +240,7 @@
   border: 1px solid var(--border-strong);
   background: #fff;
   color: var(--text);
-  box-shadow: inset 0 1px 2px rgba(14, 20, 36, 0.04);
+  box-shadow: inset 0 1px 2px rgba(12, 12, 22, 0.04);
   font-size: 1.0625rem;
   transition:
     border-color 0.2s var(--ease),
@@ -271,7 +271,7 @@
 
 .input:hover,
 .textarea:hover {
-  border-color: rgba(14, 20, 36, 0.45);
+  border-color: rgba(12, 12, 22, 0.45);
 }
 
 .input:focus,

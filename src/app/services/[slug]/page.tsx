@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -8,6 +7,7 @@ import { ArrowRight, Check } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
+import { ServiceScene } from '@/components/ServiceScene';
 import { getService, services } from '@/data/services';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
@@ -58,7 +58,6 @@ export default async function ServiceDetailPage({ params }: Params) {
       />
 
       <PageHeader
-        eyebrow={`Prestation ${service.index}`}
         title={service.title}
         lead={service.promise}
         breadcrumb={[
@@ -66,6 +65,7 @@ export default async function ServiceDetailPage({ params }: Params) {
           { label: 'Services', href: '/services' },
           { label: service.title, href: `/services/${service.slug}` },
         ]}
+        side={<ServiceScene slug={service.slug} bare className={styles.scene} />}
       >
         <div className={styles.heroActions}>
           <Link href={quoteHref} className="btn btn--primary">
@@ -83,15 +83,6 @@ export default async function ServiceDetailPage({ params }: Params) {
         <div className="container">
           <div className={styles.layout}>
             <div className={styles.main}>
-              <figure className={`photo ${styles.cover}`}>
-                <Image
-                  src={service.image.src}
-                  alt={service.image.alt}
-                  fill
-                  priority
-                  sizes="(min-width: 1000px) 720px, 100vw"
-                />
-              </figure>
               <Reveal as="p" className={styles.intro}>
                 {service.intro}
               </Reveal>
@@ -108,9 +99,7 @@ export default async function ServiceDetailPage({ params }: Params) {
                     delay={index * 80}
                     className={styles.approachItem}
                   >
-                    <span className={styles.approachIndex}>
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                    <span className={styles.approachIndex}>{index + 1}</span>
                     <div>
                       <h3 className={`h4 ${styles.approachTitle}`}>{step.title}</h3>
                       <p className={styles.approachText}>{step.text}</p>
@@ -158,7 +147,6 @@ export default async function ServiceDetailPage({ params }: Params) {
             {others.map((item) => (
               <li key={item.slug}>
                 <Link href={`/services/${item.slug}`} className={styles.otherLink}>
-                  <span className={styles.otherIndex}>{item.index}</span>
                   <span className={styles.otherTitle}>{item.title}</span>
                   <ArrowRight className={styles.otherArrow} />
                 </Link>
