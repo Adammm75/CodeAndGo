@@ -1,6 +1,7 @@
 .lockup {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.7rem;
   min-width: 0;
   color: var(--text);

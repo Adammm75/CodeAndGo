@@ -17,7 +17,7 @@ export const faq: readonly FaqItem[] = [
     id: 'contenus',
     question: 'Dois-je fournir les textes et les photos ?',
     answer:
-      'Vous connaissez votre métier mieux que quiconque : la matière vient de vous. En revanche, vous n’êtes pas seul face à la page blanche — je structure les contenus, propose des formulations et vous indique précisément ce qui manque. Si vous n’avez pas de photographies exploitables, nous en parlons dès le cadrage.',
+      'Vous connaissez votre métier mieux que quiconque : la matière vient de vous. En revanche, vous n’êtes pas seul face à la page blanche — nous structurons les contenus, proposons des formulations et vous indiquons précisément ce qui manque. Si vous n’avez pas de photographies exploitables, nous en parlons dès le cadrage.',
   },
   {
     id: 'autonomie',
@@ -35,7 +35,7 @@ export const faq: readonly FaqItem[] = [
     id: 'hebergement',
     question: 'Qui gère le nom de domaine et l’hébergement ?',
     answer:
-      'Les comptes sont créés à votre nom et vous en restez propriétaire, ce qui vous garantit de pouvoir partir à tout moment. Je m’occupe de la configuration technique, de la mise en ligne et du certificat de sécurité. Les frais de domaine et d’hébergement sont facturés par les prestataires, directement à vous, en toute transparence.',
+      'Les comptes sont créés à votre nom et vous en restez propriétaire, ce qui vous garantit de pouvoir partir à tout moment. Nous nous occupons de la configuration technique, de la mise en ligne et du certificat de sécurité. Les frais de domaine et d’hébergement sont facturés par les prestataires, directement à vous, en toute transparence.',
   },
   {
     id: 'refonte',
@@ -47,7 +47,7 @@ export const faq: readonly FaqItem[] = [
     id: 'automatisation',
     question: 'Quelles tâches peut-on automatiser, et avec quels outils ?',
     answer:
-      'Toute tâche répétitive qui suit une règle : copier les demandes du site dans un CRM, relancer un devis resté sans réponse, classer les factures reçues par e-mail, générer un document, prévenir une équipe. Selon vos logiciels et vos contraintes de données, j’utilise n8n, Make, Power Automate ou Zapier, avec des étapes d’IA pour trier, résumer ou rédiger quand c’est utile.',
+      'Toute tâche répétitive qui suit une règle : copier les demandes du site dans un CRM, relancer un devis resté sans réponse, classer les factures reçues par e-mail, générer un document, prévenir une équipe. Selon vos logiciels et vos contraintes de données, nous utilisons n8n, Make, Power Automate ou Zapier, avec des étapes d’IA pour trier, résumer ou rédiger quand c’est utile.',
   },
   {
     id: 'agents',
@@ -71,7 +71,7 @@ export const faq: readonly FaqItem[] = [
     id: 'apres',
     question: 'Que se passe-t-il après la mise en ligne ?',
     answer:
-      'Le site vous appartient et reste utilisable sans moi. L’offre Professionnel inclut un mois d’accompagnement pour les ajustements qui apparaissent une fois le site en usage réel. Au-delà, les évolutions sont réalisées à la demande, chiffrées à l’avance, sans abonnement imposé.',
+      'Le site vous appartient et reste utilisable sans nous. L’offre Professionnel inclut un mois d’accompagnement pour les ajustements qui apparaissent une fois le site en usage réel. Au-delà, les évolutions sont réalisées à la demande, chiffrées à l’avance, sans abonnement imposé.',
   },
 ];
 

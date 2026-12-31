@@ -131,6 +131,7 @@ export function ServiceScene({ slug, className = '', bare = false }: Props) {
             key={String(portrait)}
             viewBox={portrait ? '0 0 800 1120' : '0 0 1600 1000'}
             className={`${styles.wires} ${portrait ? styles.portrait : styles.landscape}`}
+            preserveAspectRatio={portrait ? 'none' : undefined}
             fill="none"
             focusable="false"
           >

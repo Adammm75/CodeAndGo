@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { site } from '@/data/site';
 import { clientKey, isMailerConfigured, rateLimit, recipients, sendMail } from '@/lib/mailer';
 
 export const runtime = 'nodejs';
@@ -119,6 +120,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    message: 'Votre message a bien été envoyé. Nous vous répondons sous 24 à 48 heures ouvrées.',
+    message: `Votre message a bien été envoyé. Nous vous répondons sous ${site.contact.response}.`,
   });
 }

@@ -7,8 +7,7 @@ import styles from './status.module.css';
 
 export default function NotFound() {
   return (
-    <section className={`section--dark ${styles.screen}`} aria-labelledby="notfound-titre">
-
+    <section className={`section--night ${styles.screen}`} aria-labelledby="notfound-titre">
       <div className={`container ${styles.inner}`}>
         <p className={styles.code} aria-hidden="true">
           404

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { LegalContent, ToComplete } from '@/components/LegalContent';
+import { LegalContent } from '@/components/LegalContent';
 import { PageHeader } from '@/components/PageHeader';
 import { site } from '@/data/site';
 import { pageMetadata } from '@/lib/seo';
@@ -47,9 +47,8 @@ export default function ConfidentialitePage() {
                 entreprise et formule envisagée (facultatives), et contenu de votre message.
               </li>
               <li>
-                <strong>Formulaire de devis</strong> : type de projet, objectifs, fourchette de
-                budget, échéance souhaitée, besoins complémentaires, nom, adresse e-mail, téléphone
-                et structure (facultatifs pour les deux derniers), ainsi que votre message éventuel.
+                <strong>Formulaire de devis</strong> : type de projet, nom, adresse e-mail ou
+                téléphone, fourchette de budget et précisions sur votre projet (facultatives).
               </li>
             </ul>
             <p>
@@ -65,9 +64,9 @@ export default function ConfidentialitePage() {
             <h2>Finalité et base légale</h2>
             <p>
               Ces données servent uniquement à traiter votre demande, vous recontacter et, le cas
-              échéant, établir un devis. La base légale du traitement est votre consentement
-              explicite, recueilli par une case à cocher non pré-remplie, ainsi que l’exécution de
-              mesures précontractuelles prises à votre demande.
+              échéant, établir un devis. Pour le formulaire de contact, la base légale est votre
+              consentement, recueilli par une case à cocher non pré-remplie. Pour une demande de
+              devis, il s’agit de mesures précontractuelles prises à votre demande.
             </p>
             <p>
               Vos données ne sont ni revendues, ni louées, ni utilisées à des fins publicitaires, ni
@@ -81,11 +80,10 @@ export default function ConfidentialitePage() {
               technique d’envoi, qui agit en qualité de sous-traitant et n’exploite pas ces données
               pour son propre compte.
             </p>
-            <ToComplete>
-              À compléter si l’hébergement, la messagerie ou un outil de suivi retenus impliquent un
-              transfert de données hors de l’Union européenne : mentionner le prestataire concerné
-              et le cadre juridique du transfert.
-            </ToComplete>
+            <p>
+              Le site est hébergé par Vercel Inc., société établie aux États-Unis et certifiée au
+              titre du cadre de protection des données UE – États-Unis (Data Privacy Framework).
+            </p>
 
             <h2>Durée de conservation</h2>
             <ul>

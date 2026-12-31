@@ -2,17 +2,17 @@
 .cards {
   position: relative;
   z-index: 1;
-  margin-top: calc(clamp(13rem, 24vw, 21rem) * -1 + clamp(1.5rem, 3vw, 2.5rem));
+  margin-top: calc(clamp(13rem, 24vw, 21rem) * -1 + clamp(2.5rem, 5vw, 4rem));
 }
 
 .infos {
   display: grid;
-  gap: 1rem;
+  gap: var(--grid-gap);
 }
 
 .dark,
 .white {
-  padding: clamp(1.6rem, 2.6vw, 2.4rem);
+  padding: clamp(1.75rem, 3vw, 2.75rem);
   border-radius: clamp(26px, 2.6vw, 36px);
 }
 
@@ -30,7 +30,7 @@
 }
 
 .factors li {
-  padding-block: 0.95rem;
+  padding-block: 1.15rem;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 1.125rem;
 }
@@ -41,8 +41,8 @@
 
 .terms {
   display: grid;
-  gap: 1.1rem;
-  margin-top: 1.6rem;
+  gap: 1.4rem;
+  margin-top: 2rem;
 }
 
 .terms li {
@@ -66,7 +66,7 @@
 
 .disclaimer {
   max-width: 85ch;
-  margin-top: 1.75rem;
+  margin-top: 3rem;
   color: var(--muted);
 }
 

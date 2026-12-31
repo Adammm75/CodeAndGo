@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+import { site } from '@/data/site';
+
 import styles from './QrDevis.module.css';
 
 /**
@@ -29,7 +31,7 @@ export function QrDevis() {
       <div className={styles.text}>
         <p className={styles.title}>Scannez pour un devis gratuit</p>
         <p className={styles.note}>
-          Ouvre le formulaire sur votre téléphone. Réponse sous 24 à 48 heures ouvrées.
+          Ouvre le formulaire sur votre téléphone. Réponse sous {site.contact.response}.
         </p>
       </div>
     </div>

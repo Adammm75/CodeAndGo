@@ -38,6 +38,7 @@ export default function RealisationsPage() {
 
       <section className="section" aria-label="Liste des réalisations">
         <div className="container">
+          <h2 className="sr-only">Nos projets</h2>
           <ProjectFilter />
         </div>
       </section>

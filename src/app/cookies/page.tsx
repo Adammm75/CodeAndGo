@@ -77,9 +77,9 @@ export default function CookiesPage() {
 
             <h2>Liens vers les réseaux sociaux</h2>
             <p>
-              Les liens vers nos comptes Instagram et TikTok sont de simples liens hypertexte : ils
-              ne chargent aucun script tiers et ne déposent rien tant que vous ne les suivez pas.
-              Une fois sur ces plateformes, leurs propres politiques s’appliquent.
+              Les liens vers nos comptes Instagram, TikTok et LinkedIn sont de simples liens
+              hypertexte : ils ne chargent aucun script tiers et ne déposent rien tant que vous ne
+              les suivez pas. Une fois sur ces plateformes, leurs propres politiques s’appliquent.
             </p>
 
             <h2>Vos données personnelles</h2>

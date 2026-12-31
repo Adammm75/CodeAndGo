@@ -17,8 +17,3 @@ export function LegalContent({ children, updatedAt }: Props) {
     </div>
   );
 }
-
-/** Encart signalant une information que l'exploitant doit renseigner. */
-export function ToComplete({ children }: { children: ReactNode }) {
-  return <p className={styles.toComplete}>{children}</p>;
-}

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #0c0c18;
+  background: var(--night-deep);
 }
 
 .tabs {
@@ -90,8 +90,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(40rem 26rem at 88% 0, rgba(110, 52, 178, 0.5), transparent 72%),
-    radial-gradient(36rem 26rem at 40% 100%, rgba(14, 116, 134, 0.4), transparent 72%), #0c0c18;
+    radial-gradient(40rem 26rem at 88% 0, rgba(134, 72, 214, 0.6), transparent 72%),
+    radial-gradient(36rem 26rem at 40% 100%, rgba(20, 142, 168, 0.55), transparent 72%),
+    var(--night-deep);
 }
 
 .result img {
@@ -103,7 +104,7 @@
   position: absolute;
   inset: 0;
   padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.1rem, 3vw, 2.6rem);
-  background: #0c0c18;
+  background: var(--night-deep);
   clip-path: polygon(
     0 0,
     calc(var(--p) * 1% + 9.7cqh) 0,

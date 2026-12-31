@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 const steps = [
   'Vous remplissez ce formulaire (30 secondes).',
-  'Nous vous rappelons sous 24 h ouvrées.',
+  `Nous vous répondons sous ${site.contact.response}.`,
   'Vous recevez votre devis gratuit, sans engagement.',
 ];
 
@@ -44,7 +44,7 @@ export default async function DevisPage({ searchParams }: Props) {
             Votre devis gratuit, <span className="gradient-text">en 30 secondes.</span>
           </>
         }
-        lead="Trois questions, pas plus. Nous vous répondons sous 24 h ouvrées."
+        lead={`Trois questions, pas plus. Nous vous répondons sous ${site.contact.response}.`}
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Devis', href: '/devis' },
@@ -76,8 +76,7 @@ export default async function DevisPage({ searchParams }: Props) {
                     {site.contact.phone}
                   </a>
                   <a href={site.contact.emailHref} className={styles.directLink}>
-                    {site.contact.email.split('@')[0]}@<wbr />
-                    {site.contact.email.split('@')[1]}
+                    {site.contact.email}
                   </a>
                   <a
                     href={site.contact.whatsappHref}

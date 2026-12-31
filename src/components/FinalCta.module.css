@@ -5,7 +5,7 @@
 .inner {
   display: grid;
   align-items: center;
-  gap: clamp(2.5rem, 6vw, 5rem);
+  gap: clamp(3.5rem, 7vw, 6rem);
 }
 
 .copy {
@@ -21,15 +21,15 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
+  gap: 1rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
 }
 
 .phone {
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
-  margin-top: 1.6rem;
+  margin-top: 2.25rem;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.3rem);
   font-weight: 600;

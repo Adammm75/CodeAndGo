@@ -44,7 +44,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--sand" id="services" aria-labelledby="services-titre">
+      <section
+        className={`section ${styles.services}`}
+        id="services"
+        aria-labelledby="services-titre"
+      >
         <div className="container">
           <SectionIntro
             id="services-titre"
@@ -69,7 +73,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--night" aria-labelledby="etapes-titre">
+      <section className="section section--panel section--soft" aria-labelledby="etapes-titre">
         <div className="container">
           <SplitTitle id="etapes-titre" className="h2">
             Trois étapes, zéro prise de tête.

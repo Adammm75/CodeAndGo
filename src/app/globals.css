@@ -15,9 +15,11 @@
 
 :root {
   /* Nuit du logo */
-  --night: #07070f;
-  --night-2: #11111d;
-  --night-3: #1e1e30;
+  --night: #15152e;
+  --night-2: #1f1f3d;
+  --night-3: #2c2c52;
+  /* Fond des blocs de code, un cran plus profond. */
+  --night-deep: #0f0f22;
 
   /* Fonds clairs, à peine teintés pour s'accorder à la nuit. */
   --bg: #f7f7fb;
@@ -82,7 +84,9 @@
   /* Rythme */
   --container: 1280px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-y: clamp(4rem, 8vw, 7rem);
+  --section-y: clamp(5rem, 9.5vw, 9rem);
+  /* Écart entre deux cartes voisines. */
+  --grid-gap: clamp(1.25rem, 2.2vw, 2rem);
   --radius-sm: 12px;
   --radius: 18px;
   --radius-lg: 26px;
@@ -106,13 +110,13 @@
 .section--dark,
 .section--night {
   --text: #f6f6fb;
-  --muted: #b9b9cb;
-  --muted-dim: #9292a8;
+  --muted: #c9c9dc;
+  --muted-dim: #a6a6bf;
   --surface: var(--night-2);
   --surface-2: var(--night-3);
-  --surface-3: #2a2a40;
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
+  --surface-3: #3a3a63;
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --glass: rgba(255, 255, 255, 0.04);
   --glass-strong: rgba(255, 255, 255, 0.07);
   --accent: #67e0f3;
@@ -136,12 +140,12 @@
   background:
     radial-gradient(
       58rem 40rem at var(--glow-x, 84%) var(--glow-y, 6%),
-      var(--glow-a, rgba(110, 52, 178, 0.5)),
+      var(--glow-a, rgba(134, 72, 214, 0.58)),
       transparent 70%
     ),
     radial-gradient(
       52rem 38rem at 4% 104%,
-      var(--glow-b, rgba(14, 116, 134, 0.42)),
+      var(--glow-b, rgba(20, 142, 168, 0.5)),
       transparent 70%
     ),
     var(--night);
@@ -201,7 +205,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.7;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -274,17 +278,26 @@ ol {
 }
 
 .section--tight {
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
 }
 
-/* Section sur fond blanc, pour rythmer la page sans changer de couleur. */
-.section--paper {
-  background: var(--surface);
-  border-block: 1px solid var(--border);
+/* Bloc coloré au milieu d'une page : arrondi et détaché de ses voisins, pour
+   que deux aplats ne se touchent jamais, pied de page compris. */
+.section--panel {
+  width: min(100% - 2 * clamp(0.75rem, 2.4vw, 2rem), 1440px);
+  margin-inline: auto;
+  border-radius: clamp(28px, 4vw, 56px);
 }
 
-.section--sand {
-  background: var(--surface-2);
+.section--panel:last-child {
+  margin-bottom: var(--section-y);
+}
+
+/* Le même bloc en clair : les lueurs du logo sur un fond lavande. */
+.section--soft {
+  background:
+    radial-gradient(46rem 32rem at 100% 0, rgba(168, 85, 247, 0.2), transparent 70%),
+    radial-gradient(42rem 30rem at 0 100%, rgba(34, 211, 238, 0.24), transparent 70%), #eceafe;
 }
 
 .stack {
@@ -303,9 +316,9 @@ ol {
 .display {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -313,8 +326,8 @@ ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -322,8 +335,8 @@ ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .h4 {
@@ -336,7 +349,7 @@ ol {
 
 .lead {
   font-size: clamp(1.125rem, 1.5vw, 1.3rem);
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--muted);
   max-width: 60ch;
   text-wrap: pretty;
@@ -729,6 +742,12 @@ ol {
   initial-value: 46;
 }
 
+@media (min-width: 1041px) {
+  :root {
+    --header-h: 88px;
+  }
+}
+
 /* 8. Utilitaires ---------------------------------------------------------- */
 
 .sr-only {
@@ -768,6 +787,15 @@ ol {
     transition-duration: 0.001ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Petit téléphone : un long bouton passe à la ligne au lieu de déborder. */
+@media (max-width: 400px) {
+  .btn {
+    padding-inline: 1.25rem;
+    text-align: center;
+    white-space: normal;
   }
 }
 

@@ -29,7 +29,7 @@ const stats = [
   { label: 'Projets en ligne', value: String(projects.length) },
   { label: 'Expertises', value: String(services.length) },
   { label: 'Interlocuteur', value: '1' },
-  { label: 'Pour être rappelé (jours ouvrés)', value: '24\u00a0h' },
+  { label: 'Pour vous répondre, au plus (jours ouvrés)', value: '48\u00a0h' },
 ];
 
 const without = [
@@ -63,7 +63,7 @@ export default function AProposPage() {
         side={<LogoMark title="Logo de CodeAndGo" draw className={styles.mark} />}
       />
 
-      <section className={styles.stats} aria-label="CodeAndGo en chiffres">
+      <section className={`section ${styles.stats}`} aria-label="CodeAndGo en chiffres">
         <dl className={`container ${styles.statsGrid}`}>
           {stats.map((stat) => (
             <div key={stat.label} className={styles.stat}>
@@ -76,13 +76,16 @@ export default function AProposPage() {
         </dl>
       </section>
 
-      <section className="section" aria-label="Le fondateur">
+      <section className={`section ${styles.founder}`} aria-label="Le fondateur">
         <div className="container">
           <FounderSection />
         </div>
       </section>
 
-      <section className={styles.name} aria-label="Notre nom">
+      <section
+        className={`section section--panel section--soft ${styles.name}`}
+        aria-label="Notre nom"
+      >
         <div className="container">
           <SplitTitle as="p" className={styles.statement}>
             Code, parce que tout est développé pour vous. <span className="gradient-text">Go</span>,
@@ -121,7 +124,7 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <section className="section section--dark" aria-labelledby="valeurs-titre">
+      <section className={`section ${styles.commitments}`} aria-labelledby="valeurs-titre">
         <div className="container">
           <SectionIntro id="valeurs-titre" title="Nos engagements, noir sur blanc." />
           <ol className={styles.values}>
