@@ -62,8 +62,8 @@ de passe en 2022. Il faut un mot de passe d'application dédié.
    sur le poste de développement, il n'est jamais lu en ligne.
 
 Les destinataires internes sont déclarés dans `site.contact.notify`
-(`src/data/site.ts`) et surchargeables par `ADMIN_EMAIL` : **codeandgocontact@gmail.com**
-et **adam.mekkiou@outlook.fr**. Chaque demande part vers les deux, avec
+(`src/data/site.ts`) et surchargeables par `ADMIN_EMAIL` : **contact@codeandgo.fr**,
+**codeandgocontact@gmail.com** et **adam.mekkiou@outlook.fr**. Chaque demande part vers les trois, avec
 l'adresse du visiteur en `reply-to` pour répondre d'un simple « Répondre ».
 
 Gmail réécrit l'expéditeur pour qu'il corresponde au compte authentifié : les

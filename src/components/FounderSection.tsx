@@ -2,7 +2,7 @@ import { site } from '@/data/site';
 
 import { CodeBlock } from './CodeBlock';
 import styles from './FounderSection.module.css';
-import { ArrowUpRight, Check, Mail, Phone } from './Icons';
+import { ArrowUpRight, Check, LinkedIn, Mail, Phone } from './Icons';
 import { LogoMark } from './LogoMark';
 import { Reveal } from './Reveal';
 import { SplitTitle } from './SplitTitle';
@@ -69,6 +69,7 @@ export function FounderSection() {
               target="_blank"
               rel="noreferrer noopener"
             >
+              <LinkedIn width={20} height={20} />
               Mon profil LinkedIn
               <ArrowUpRight />
             </a>

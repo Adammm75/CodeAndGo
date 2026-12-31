@@ -35,8 +35,8 @@ export function pageMetadata({
       images: [
         {
           url: site.brand.ogImage,
-          width: 1080,
-          height: 1080,
+          width: 1200,
+          height: 630,
           alt: `${site.name} — ${site.tagline}`,
         },
       ],

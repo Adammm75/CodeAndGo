@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
 import { ServiceScene } from '@/components/ServiceScene';
 import { getService, services } from '@/data/services';
+import { site } from '@/data/site';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
 import styles from './service.module.css';
@@ -74,7 +75,7 @@ export default async function ServiceDetailPage({ params }: Params) {
           </Link>
           <p className={styles.heroPrice}>
             {service.priceFrom ? `À partir de ${service.priceFrom}` : 'Prix sur devis'} · Réponse
-            sous 24 h
+            sous {site.contact.response}
           </p>
         </div>
       </PageHeader>

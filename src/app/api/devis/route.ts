@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { site } from '@/data/site';
 import { clientKey, isMailerConfigured, rateLimit, recipients, sendMail } from '@/lib/mailer';
 import {
   budgetOptions,
@@ -110,6 +111,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    message: 'Merci ! Votre demande est bien arrivée. Nous vous répondons sous 24 h ouvrées.',
+    message: `Merci ! Votre demande est bien arrivée. Nous vous répondons sous ${site.contact.response}.`,
   });
 }

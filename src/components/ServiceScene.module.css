@@ -4,8 +4,8 @@
   overflow: hidden;
   border-radius: clamp(24px, 3vw, 40px);
   background:
-    radial-gradient(60% 70% at 92% 0, rgba(110, 52, 178, 0.55), transparent 72%),
-    radial-gradient(60% 70% at 4% 100%, rgba(14, 116, 134, 0.5), transparent 72%), var(--night);
+    radial-gradient(60% 70% at 92% 0, rgba(134, 72, 214, 0.6), transparent 72%),
+    radial-gradient(60% 70% at 4% 100%, rgba(20, 142, 168, 0.55), transparent 72%), var(--night);
 }
 
 .bare {
@@ -59,17 +59,17 @@
 }
 
 .inputs {
-  left: 4.5%;
+  left: 3.5%;
   align-items: flex-start;
 }
 
 .outputs {
-  right: 4.5%;
+  right: 3.5%;
   align-items: flex-end;
 }
 
-.tile {
-  font-size: clamp(0.8125rem, 2.05cqw, 1.125rem);
+.side .tile {
+  font-size: clamp(0.8125rem, 2.1cqw, 1.0625rem);
   box-shadow: 0 1.2cqw 3cqw -1cqw rgba(0, 0, 0, 0.6);
 }
 
@@ -81,7 +81,7 @@
 }
 
 .wide .core {
-  width: 45%;
+  width: 35%;
 }
 
 .phone .core {
@@ -89,7 +89,7 @@
 }
 
 .list .core {
-  width: 36%;
+  width: 34%;
 }
 
 .browser {
@@ -98,15 +98,22 @@
 }
 
 .flow {
-  padding: 1rem;
+  --flow-pad: clamp(0.6rem, 1.8cqw, 1rem);
+  --flow-size: clamp(0.875rem, 2.35cqw, 1.0625rem);
+
+  padding: var(--flow-pad);
   border-radius: 24px;
-  background: #15152a;
+  background: #262649;
 }
 
 /* Vignette étroite : les outils passent au-dessus et en dessous. */
 @container (max-width: 599px) {
   .canvas {
-    aspect-ratio: 5 / 7;
+    aspect-ratio: 5 / 7.8;
+  }
+
+  .flow {
+    --flow-size: 1.0625rem;
   }
 
   .landscape {
@@ -148,7 +155,7 @@
   }
 
   .wide .core {
-    width: 88%;
+    width: 82%;
   }
 
   .phone .core {
@@ -157,6 +164,17 @@
 
   .list .core {
     width: 76%;
+  }
+}
+
+/* Très petit téléphone : le décor s'allonge pour garder de l'air. */
+@container (max-width: 339px) {
+  .canvas {
+    aspect-ratio: 5 / 9;
+  }
+
+  .side .tile {
+    font-size: 0.6875rem;
   }
 }
 

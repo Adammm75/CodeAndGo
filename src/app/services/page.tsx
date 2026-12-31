@@ -15,7 +15,7 @@ import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import styles from './services.module.css';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Services — sites web, applications mobiles, automatisation IA, SEO & GEO',
+  title: 'Services : sites web, applications et IA',
   description:
     'Création de sites vitrines, boutiques en ligne et applications mobiles, automatisations IA avec n8n, Make ou Power Automate, agents IA, référencement SEO & GEO.',
   path: '/services',

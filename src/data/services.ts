@@ -76,7 +76,7 @@ export const services: readonly Service[] = [
         text: 'Chaque section a une raison d’exister. Si elle ne rapproche pas le visiteur de la prise de contact, elle est retirée.',
       },
       {
-        title: 'Un site que vous gardez la main dessus',
+        title: 'Vous gardez la main sur votre site',
         text: 'Les contenus modifiables sont identifiés dès la conception pour que vous restiez autonome après la livraison.',
       },
     ],

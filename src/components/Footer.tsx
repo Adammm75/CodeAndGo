@@ -83,10 +83,7 @@ export function Footer() {
               <li>
                 <a href={site.contact.emailHref} className={`${styles.link} ${styles.contact}`}>
                   <Mail width={14} height={14} />
-                  <span>
-                    {site.contact.email.split('@')[0]}@<wbr />
-                    {site.contact.email.split('@')[1]}
-                  </span>
+                  {site.contact.email}
                 </a>
               </li>
               <li>
@@ -100,7 +97,7 @@ export function Footer() {
                   WhatsApp
                 </a>
               </li>
-              <li className={styles.area}>{site.contact.area}</li>
+              <li className={styles.area}>{site.contact.area.replace(/(?<!·) /g, '\u00a0')}</li>
             </ul>
           </div>
         </nav>

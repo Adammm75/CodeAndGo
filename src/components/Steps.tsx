@@ -1,3 +1,5 @@
+import { site } from '@/data/site';
+
 import { Reveal } from './Reveal';
 import styles from './Steps.module.css';
 
@@ -9,7 +11,7 @@ const steps = [
   },
   {
     title: 'On en parle',
-    text: 'Un appel de 20 minutes sous 24\u00a0h ouvrées.',
+    text: `Un appel de 20 minutes, sous ${site.contact.response}.`,
     path: 'M50 8L28 112',
   },
   {

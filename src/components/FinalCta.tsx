@@ -11,7 +11,10 @@ import { SplitTitle } from './SplitTitle';
 /** Dernier appel avant le pied de page : trois façons de nous joindre. */
 export function FinalCta() {
   return (
-    <section className={`section--night ${styles.section}`} aria-labelledby="cta-titre">
+    <section
+      className={`section--night section--panel ${styles.section}`}
+      aria-labelledby="cta-titre"
+    >
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <SplitTitle id="cta-titre" className={`display ${styles.title}`}>

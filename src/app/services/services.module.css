@@ -3,7 +3,7 @@
 .jump {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.8rem;
 }
 
 .jump a {
@@ -13,6 +13,7 @@
   padding: 0 1.1rem;
   border: 1.5px solid var(--border-strong);
   border-radius: 14px;
+  background: rgba(21, 21, 46, 0.75);
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -30,7 +31,7 @@
 
 .strip {
   overflow: hidden;
-  padding-block: 1.4rem;
+  padding-block: 2.25rem;
   border-top: 1px solid var(--border);
 }
 
@@ -41,8 +42,8 @@
 
 .run {
   display: flex;
-  gap: 0.8rem;
-  padding-right: 0.8rem;
+  gap: 1.1rem;
+  padding-right: 1.1rem;
 }
 
 /* --- Services reliés par un fil --- */
@@ -50,7 +51,7 @@
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
+  gap: 2.5rem;
   scroll-margin-top: calc(var(--header-h) + 1.5rem);
 }
 
@@ -71,9 +72,9 @@
 
 .promise {
   max-width: 34ch;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   font-size: clamp(1.125rem, 1.5vw, 1.3rem);
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -81,8 +82,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
-  margin-top: 1.75rem;
+  gap: 1.1rem 2rem;
+  margin-top: 2.5rem;
 }
 
 .link {
@@ -91,14 +92,14 @@
 
 @media (max-width: 899px) {
   .row + :global(*) + .row {
-    margin-top: 4rem;
+    margin-top: 6.5rem;
   }
 }
 
 @media (min-width: 900px) {
   .row {
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 5vw, 5rem);
+    gap: clamp(3rem, 6.5vw, 6.5rem);
     align-items: center;
   }
 

@@ -1,15 +1,15 @@
 .hero {
-  padding-top: calc(var(--header-h) + clamp(1.5rem, 3.2vw, 2.75rem));
-  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5.5rem));
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
 }
 
 .top {
   display: grid;
-  gap: 1.75rem;
+  gap: clamp(2rem, 3.4vw, 3rem);
 }
 
 .title {
-  font-size: clamp(3.4rem, 17.2vw, 5rem);
+  font-size: clamp(2.9rem, 16vw, 5rem);
   text-wrap: initial;
 }
 
@@ -55,13 +55,13 @@
 .side {
   display: grid;
   justify-items: start;
-  gap: 1.4rem;
+  gap: 1.9rem;
 }
 
 .intro {
   max-width: 40ch;
   font-size: 1.1875rem;
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -69,7 +69,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
+  gap: 1.1rem 2rem;
 }
 
 .cta {
@@ -91,7 +91,7 @@
 
 /* Le cadre part de la marge gauche et file jusqu'au bord droit de l'écran. */
 .stage {
-  margin-top: clamp(2rem, 3.4vw, 3rem);
+  margin-top: clamp(3rem, 5vw, 4.5rem);
   margin-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
 }
 
@@ -130,18 +130,10 @@
   }
 }
 
-/* Deux lignes : la seconde partage sa rangée avec l'accroche. */
+/* Deux lignes de titre, puis l'accroche et les boutons sur une même rangée. */
 @media (min-width: 900px) {
-  .top {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0 clamp(2rem, 5vw, 5rem);
-    align-items: end;
-  }
-
   .title {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    font-size: clamp(4.6rem, 8.2vw, 7.4rem);
+    font-size: clamp(4.4rem, 7.6vw, 6.9rem);
   }
 
   .ia {
@@ -150,38 +142,9 @@
   }
 
   .side {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    width: max-content;
-  }
-}
-
-@media (min-width: 900px) {
-  .intro {
-    max-width: none;
-    font-size: clamp(1rem, 1.28vw, 1.1875rem);
-  }
-
-  .side {
-    gap: 0.6rem;
-  }
-
-  .cta {
-    min-height: 56px;
-  }
-}
-
-/* Écran intermédiaire : l'accroche passe sous le titre, sur une seule rangée. */
-@media (min-width: 900px) and (max-width: 1240px) {
-  .side {
     display: flex;
-    grid-column: 1 / -1;
-    grid-row: 2;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    justify-self: stretch;
-    width: auto;
-    margin-top: 1.5rem;
+    gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
   }
 }

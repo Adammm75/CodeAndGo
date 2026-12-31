@@ -1,6 +1,6 @@
 .layout {
   display: grid;
-  gap: 1rem;
+  gap: var(--grid-gap);
 }
 
 .file {
@@ -10,8 +10,8 @@
   padding: clamp(1.6rem, 3.4vw, 3rem);
   border-radius: clamp(26px, 3vw, 40px);
   background:
-    radial-gradient(70% 60% at 100% 0, rgba(110, 52, 178, 0.55), transparent 72%),
-    radial-gradient(70% 60% at 0 100%, rgba(14, 116, 134, 0.5), transparent 72%), var(--night);
+    radial-gradient(70% 60% at 100% 0, rgba(134, 72, 214, 0.6), transparent 72%),
+    radial-gradient(70% 60% at 0 100%, rgba(20, 142, 168, 0.55), transparent 72%), var(--night);
 }
 
 .file pre {
@@ -46,20 +46,20 @@
 }
 
 .name {
-  margin-top: 0.8rem;
+  margin-top: 1.1rem;
 }
 
 .bio {
-  margin-top: 1.2rem;
+  margin-top: 1.6rem;
   font-size: 1.2rem;
-  line-height: 1.5;
+  line-height: 1.7;
   color: var(--muted);
 }
 
 .points {
   display: grid;
-  gap: 0.9rem;
-  margin-top: 1.6rem;
+  gap: 1.15rem;
+  margin-top: 2.2rem;
 }
 
 .points li {
@@ -84,8 +84,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1.9rem;
+  gap: 1rem 2rem;
+  margin-top: 2.75rem;
 }
 
 .linkedin {

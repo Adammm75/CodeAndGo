@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { ContactForm } from '@/components/ContactForm';
-import { ArrowRight, Mail, Phone, WhatsApp } from '@/components/Icons';
+import { ArrowRight, LinkedIn, Mail, Phone, WhatsApp } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { LogoMark } from '@/components/LogoMark';
 import { PageHeader } from '@/components/PageHeader';
@@ -17,18 +17,16 @@ import styles from './contact.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact',
-  description: `Contactez CodeAndGo : téléphone ${site.contact.phone}, e-mail ${site.contact.email}. Réponse sous 24 à 48 heures ouvrées.`,
+  description: `Contactez CodeAndGo : téléphone ${site.contact.phone}, e-mail ${site.contact.email}. Réponse sous ${site.contact.response}.`,
   path: '/contact',
 });
 
 const steps = [
   { title: 'Votre message arrive', text: 'Directement chez la personne qui fera votre projet.' },
-  { title: 'On vous répond', text: 'Sous 24 à 48\u00a0h ouvrées, par téléphone ou par e-mail.' },
+  { title: 'On vous répond', text: `Sous ${site.contact.response}, par téléphone ou par e-mail.` },
   { title: 'Vous recevez un devis', text: 'Gratuit, écrit et sans engagement.' },
   { title: 'On démarre', text: 'Quand vous le décidez, étape par étape.' },
 ];
-
-const [mailUser, mailHost] = site.contact.email.split('@');
 
 export default function ContactPage() {
   return (
@@ -76,14 +74,20 @@ export default function ContactPage() {
               <WhatsApp width={24} height={24} />
               WhatsApp
             </a>
-            <a href={site.contact.emailHref} className={styles.mail}>
-              <Mail width={18} height={18} />
-              <span>
-                {mailUser}@<wbr />
-                {mailHost}
-              </span>
+            <a
+              href={site.founder.linkedin}
+              className="btn btn--ghost"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <LinkedIn width={20} height={20} />
+              LinkedIn
             </a>
           </div>
+          <a href={site.contact.emailHref} className={styles.mail}>
+            <Mail width={20} height={20} />
+            {site.contact.email}
+          </a>
         </div>
       </PageHeader>
 
@@ -104,7 +108,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className={`section section--night ${styles.area}`} aria-labelledby="zone-titre">
+      <section className="section section--night section--panel" aria-labelledby="zone-titre">
         <div className={`container ${styles.areaInner}`}>
           <div className={styles.areaCopy}>
             <SplitTitle id="zone-titre" className="h2">

@@ -7,10 +7,7 @@ import { ArrowRight } from '@/components/Icons';
 
 import styles from './status.module.css';
 
-type Props = {
-  error: Error & { digest?: string };
-  reset: () => void;
-};
+type Props = { error: Error & { digest?: string }; reset: () => void };
 
 export default function ErrorBoundary({ error, reset }: Props) {
   useEffect(() => {
@@ -19,8 +16,7 @@ export default function ErrorBoundary({ error, reset }: Props) {
   }, [error]);
 
   return (
-    <section className={`section--dark ${styles.screen}`} aria-labelledby="erreur-titre">
-
+    <section className={`section--night ${styles.screen}`} aria-labelledby="erreur-titre">
       <div className={`container ${styles.inner}`}>
         <p className={styles.code} aria-hidden="true">
           500

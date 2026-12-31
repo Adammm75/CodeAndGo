@@ -5,71 +5,76 @@
 }
 
 .stats {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: var(--night);
-  color: #fff;
+  padding-bottom: 0;
+}
+
+.founder {
+  padding-top: clamp(4rem, 7vw, 6.5rem);
+}
+
+.commitments {
+  padding-top: 0;
 }
 
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
 }
 
 .stat {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: clamp(1.4rem, 3vw, 2.4rem) clamp(0.9rem, 2vw, 1.8rem);
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 2.6vw, 2.25rem);
+  border-radius: clamp(22px, 2.6vw, 34px);
+  background: #fff;
 }
 
 .stat dt {
-  max-width: 16ch;
-  line-height: 1.35;
-  color: #b9b9cb;
+  max-width: 18ch;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .stat dd {
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 7.5vw, 6.5rem);
+  font-size: clamp(3.2rem, 6.6vw, 5.75rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
 .stat:nth-child(1) dd {
-  color: var(--cyan);
+  color: #0a789d;
 }
 
 .stat:nth-child(2) dd {
-  color: #7fb0ff;
+  color: #3d56e0;
 }
 
 .stat:nth-child(3) dd {
-  color: #c08bff;
-}
-
-.name {
-  padding-block: clamp(1rem, 3vw, 3rem);
+  color: #8a32de;
 }
 
 .statement {
-  max-width: 19ch;
+  max-width: 21ch;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6.6vw, 6rem);
+  font-size: clamp(2.2rem, 5.4vw, 4.9rem);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
 }
 
 .compare {
   display: grid;
-  gap: 1rem;
+  gap: var(--grid-gap);
 }
 
 .before,
 .after {
-  padding: clamp(1.6rem, 3.4vw, 3rem);
+  padding: clamp(1.9rem, 3.8vw, 3.5rem);
   border-radius: clamp(26px, 3vw, 40px);
 }
 
@@ -83,7 +88,7 @@
 }
 
 .compare ul {
-  margin-top: 1.4rem;
+  margin-top: 1.9rem;
 }
 
 .compare li {
@@ -91,10 +96,10 @@
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0.9rem;
-  padding-block: 1.05rem;
+  padding-block: 1.35rem;
   border-top: 1px solid var(--border-strong);
   font-size: 1.15rem;
-  line-height: 1.35;
+  line-height: 1.5;
 }
 
 .before li {
@@ -111,29 +116,35 @@
 
 .values {
   display: grid;
-  gap: 0 clamp(2rem, 5vw, 5rem);
+  gap: var(--grid-gap);
 }
 
 .value {
-  display: grid;
-  grid-template-columns: 3.4rem 1fr;
-  gap: 1rem;
-  padding-block: 1.8rem;
-  border-top: 1px solid var(--border-strong);
+  padding: clamp(1.75rem, 2.8vw, 2.6rem);
+  border-radius: clamp(24px, 2.8vw, 36px);
+  background: #fff;
 }
 
 .value p {
-  margin-top: 0.4rem;
+  margin-top: 0.9rem;
   color: var(--muted);
 }
 
 .index {
+  display: block;
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
   font-family: var(--font-display);
-  font-size: 3.6rem;
+  font-size: 3.4rem;
   font-weight: 700;
-  line-height: 0.8;
+  line-height: 0.9;
   letter-spacing: -0.03em;
-  color: var(--cyan);
+  color: var(--brand);
+}
+
+@media (min-width: 640px) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 860px) {
@@ -141,12 +152,13 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .stat + .stat {
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .compare,
-  .values {
+  .compare {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

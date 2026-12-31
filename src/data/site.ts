@@ -12,11 +12,11 @@ export const site = {
   name: 'CodeAndGo',
   legalName: 'CodeAndGo',
   tagline: 'Agence web & solutions IA · France',
-  promise: 'Votre site web, conçu pour convaincre.',
+  promise: 'Agence web & IA : sites, applications, automatisations',
   intro:
     'Sites internet, applications mobiles, automatisations et agents IA : des outils rapides et pensés pour transformer l’intérêt de vos visiteurs en prises de contact.',
   description:
-    'Agence web & IA indépendante en France : création de sites internet et d’applications mobiles, automatisations IA (n8n, Make, Power Automate), agents IA et référencement SEO & GEO.',
+    'Agence web & IA indépendante en France : sites internet, applications mobiles, automatisations (n8n, Make), agents IA et référencement SEO & GEO.',
   availability: 'Studio indépendant · Projets ouverts',
   founder: {
     name: 'Adam Mekkiou',
@@ -27,13 +27,15 @@ export const site = {
      * apparaît sur la page « À propos » et en pied de page dès qu'elle est
      * renseignée ; tant qu'elle est vide, rien n'est affiché.
      */
-    linkedin: '' as string,
+    linkedin: 'https://www.linkedin.com/in/mekkiou-a-b64021262/' as string,
   },
   contact: {
     phone: '06 05 87 80 58',
     phoneHref: 'tel:+33605878058',
-    email: 'codeandgocontact@gmail.com',
-    emailHref: 'mailto:codeandgocontact@gmail.com',
+    email: 'contact@codeandgo.fr',
+    emailHref: 'mailto:contact@codeandgo.fr',
+    /** Délai de réponse annoncé, repris tel quel partout sur le site. */
+    response: '24 à 48\u00a0h ouvrées',
     /** Lien WhatsApp direct, avec un premier message prérempli. */
     whatsappHref: `https://wa.me/33605878058?text=${encodeURIComponent(
       'Bonjour CodeAndGo, je souhaite échanger au sujet de mon projet de site internet.',
@@ -43,9 +45,14 @@ export const site = {
      * Chaque demande part vers TOUTES ces adresses. La variable
      * d'environnement `ADMIN_EMAIL` peut les remplacer sans toucher au code.
      */
-    notify: ['codeandgocontact@gmail.com', 'adam.mekkiou@outlook.fr'],
+    notify: ['contact@codeandgo.fr', 'codeandgocontact@gmail.com', 'adam.mekkiou@outlook.fr'],
     area: 'France · à distance et sur site',
   },
+  /**
+   * Mentions obligatoires de l'éditeur. Chaque ligne apparaît sur la page
+   * « Mentions légales » dès qu'elle est renseignée.
+   */
+  legal: { address: '' as string, siret: '' as string, vat: '' as string },
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/codeandgoo/' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@codeandgoweb' },
