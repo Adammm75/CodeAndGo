@@ -25,10 +25,8 @@
 }
 
 .asideTitle {
-  font-size: 0.66rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--muted-dim);
 }
 
@@ -45,7 +43,7 @@
 }
 
 .step p {
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
@@ -53,8 +51,8 @@
 
 .stepIndex {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   padding-top: 0.18rem;
   background: var(--gradient);
   -webkit-background-clip: text;
@@ -71,16 +69,14 @@
 }
 
 .directTitle {
-  font-size: 0.66rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--muted-dim);
   margin-bottom: 0.25rem;
 }
 
 .directLink {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text);
   overflow-wrap: anywhere;
   transition: color 0.3s var(--ease);
@@ -93,7 +89,7 @@
 .privacy {
   padding-top: 1.35rem;
   border-top: 1px solid var(--border);
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted-dim);
   text-wrap: pretty;

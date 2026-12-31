@@ -1,0 +1,84 @@
+.bands {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--brand);
+}
+
+.bands span {
+  position: absolute;
+  top: -5%;
+  height: 110%;
+  transform: skewX(var(--slant));
+  transform-origin: 50% 100%;
+}
+
+.light {
+  left: 60%;
+  width: 15vw;
+  background: #3567f5;
+}
+
+.cyan {
+  left: calc(60% + 15.8vw);
+  width: 0.55vw;
+  min-width: 4px;
+  background: var(--cyan);
+}
+
+.deep {
+  left: 82%;
+  width: 15vw;
+  background: var(--brand-deep);
+}
+
+.violet {
+  left: calc(82% + 15.8vw);
+  width: 9vw;
+  background: var(--violet-deep);
+}
+
+@media (max-width: 760px) {
+  .light {
+    left: 46%;
+    width: 30vw;
+  }
+
+  .cyan {
+    left: calc(46% + 32vw);
+  }
+
+  .deep {
+    left: 88%;
+    width: 30vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bands span {
+    animation: rise 0.9s var(--ease) 0.15s both;
+  }
+
+  .bands .cyan {
+    animation-delay: 0.3s;
+  }
+
+  .bands .deep {
+    animation-delay: 0.24s;
+  }
+
+  .bands .violet {
+    animation-delay: 0.36s;
+  }
+
+  :global(.cg-covered) .bands span {
+    animation-play-state: paused;
+  }
+
+  @keyframes rise {
+    from {
+      transform: skewX(var(--slant)) scaleY(0);
+    }
+  }
+}

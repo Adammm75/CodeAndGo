@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { faq, type FaqItem } from '@/data/faq';
 
-import { ChevronDown } from './Icons';
+import { Plus } from './Icons';
 import styles from './FaqList.module.css';
 
 /**
@@ -34,7 +34,7 @@ export function FaqList({ items = faq }: { items?: readonly FaqItem[] }) {
                   className={`${styles.icon} ${open ? styles.iconOpen : ''}`}
                   aria-hidden="true"
                 >
-                  <ChevronDown />
+                  <Plus />
                 </span>
               </button>
             </h3>

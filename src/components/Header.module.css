@@ -1,9 +1,12 @@
+/* L'en-tête se superpose à l'aplat bleu : la marge négative le sort du flux. */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur) var(--ease);
+  height: var(--header-h);
+  margin-bottom: calc(-1 * var(--header-h));
+  color: #fff;
+  transition: color var(--dur) var(--ease);
 }
 
 /* Le fond flouté est porté par un pseudo-élément : un backdrop-filter posé
@@ -14,59 +17,99 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(245, 247, 251, 0.96);
+  background: rgba(245, 247, 251, 0.97);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
 }
 
-@supports (backdrop-filter: blur(8px)) {
+@supports (backdrop-filter: blur(12px)) {
   .header::before {
-    background: rgba(245, 247, 251, 0.86);
-    backdrop-filter: blur(8px);
+    background: rgba(245, 247, 251, 0.93);
+    backdrop-filter: blur(12px);
   }
 }
 
-.isScrolled {
-  border-bottom-color: var(--border);
+.isScrolled,
+.isOpen {
+  color: var(--navy);
+}
+
+.isScrolled::before,
+.isOpen::before {
+  opacity: 1;
+}
+
+/* Filet de lecture, à la couleur du logo. */
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--gradient);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+
+.isScrolled .progress {
+  opacity: 1;
 }
 
 .bar {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  justify-content: space-between;
+  gap: 1rem;
   height: var(--header-h);
 }
 
-.nav {
-  margin-left: auto;
+/* Le nom de marque suit la couleur de l'en-tête. */
+.bar > a > span > span {
+  color: inherit;
 }
 
 .navList {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.isScrolled .navList {
+  background: #fff;
+  box-shadow: 0 6px 22px -12px rgba(14, 20, 36, 0.35);
 }
 
 .navLink {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color var(--dur) var(--ease);
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
 .navLink:hover {
-  color: var(--text);
+  background: rgba(255, 255, 255, 0.16);
 }
 
-.navLink[aria-current='page'] {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 0.5em;
+.isScrolled .navLink:hover {
+  background: var(--surface-2);
+}
+
+.navLink[aria-current='page'],
+.isScrolled .navLink[aria-current='page'] {
+  background: var(--navy);
+  color: #fff;
 }
 
 .actions {
@@ -75,15 +118,36 @@
   gap: 0.5rem;
 }
 
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cta {
+  background: var(--navy);
+  color: #fff;
+}
+
+.cta:hover {
+  background: var(--navy-3);
+}
+
 .toggle {
   display: none;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
 }
 
 .panel {
@@ -94,9 +158,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
-  padding: 1.5rem var(--gutter) 2rem;
+  padding: 1rem var(--gutter) 2rem;
   background: var(--bg);
-  border-top: 1px solid var(--border);
   overflow-y: auto;
 }
 
@@ -109,15 +172,19 @@
   flex-direction: column;
 }
 
+.panelNav li {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
 .panelLink {
   display: flex;
   align-items: center;
-  min-height: 56px;
-  border-bottom: 1px solid var(--border);
+  min-height: 62px;
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .panelLink[aria-current='page'] {
@@ -131,17 +198,45 @@
 }
 
 .panelContact {
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   color: var(--muted);
 }
 
-@media (max-width: 980px) {
-  .nav {
-    display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .panelOpen .panelLink {
+    animation: up 0.6s var(--ease) both;
+    animation-delay: calc(var(--i) * 45ms);
   }
 
-  .actions {
-    margin-left: auto;
+  @keyframes up {
+    from {
+      transform: translateY(110%);
+    }
+  }
+}
+
+@media (max-width: 1240px) {
+  .phoneText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .phone {
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 1040px) {
+  .nav {
+    display: none;
   }
 
   .toggle {
@@ -149,7 +244,7 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 480px) {
   .cta {
     display: none;
   }

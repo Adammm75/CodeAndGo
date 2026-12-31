@@ -26,6 +26,12 @@ export type Project = {
   readonly image: string;
   /** Aperçu flouté minuscule (16x10) encodé en base64, pour éviter le trou blanc. */
   readonly blur: string;
+  /** Capture du site sur téléphone (560 x 3015), pour les maquettes animées. */
+  readonly mobile?: string;
+  /** Métier du client, en deux ou trois mots. */
+  readonly kind?: string;
+  /** Une phrase, pour les aperçus. */
+  readonly pitch?: string;
   /** Adresse publique du site en ligne. `null` pour un concept interne. */
   readonly url: string | null;
   /** Nom de domaine affiché à côté du lien, sans protocole. */
@@ -38,8 +44,10 @@ export const projects: readonly Project[] = [
   {
     slug: 'b2d-conduite',
     image: '/realisations/b2d-conduite.webp',
-    blur:
-      'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAoAA4BaJZACdAEQatw1k0AA/rhF+VS8FRY2BP6rj7yjWFm7P0CGD6oesxj+cUtDt9Iu8UYFr9cmExCZOO91SGIv2X4o7TDt/horbXKtsCdvC3ZqR8QGK2QPN6vXQDDgAA==',
+    mobile: '/realisations/mobile/b2d-conduite.webp',
+    kind: 'auto-école',
+    pitch: 'Le futur élève trouve sa formule, son tarif et s’inscrit sans téléphoner.',
+    blur: 'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAoAA4BaJZACdAEQatw1k0AA/rhF+VS8FRY2BP6rj7yjWFm7P0CGD6oesxj+cUtDt9Iu8UYFr9cmExCZOO91SGIv2X4o7TDt/horbXKtsCdvC3ZqR8QGK2QPN6vXQDDgAA==',
     title: 'B2D Conduite',
     category: 'Site vitrine',
     year: '2026',
@@ -61,8 +69,10 @@ export const projects: readonly Project[] = [
   {
     slug: 'dao-cleaning',
     image: '/realisations/dao-cleaning.webp',
-    blur:
-      'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAoAA4BaJQBOj+ADA03ZLgUBEAD+8hZcATKnY+bH2VMdJeIYm4HnLn3GGEjsyGyA9XPb4HV/5pVc2qvA/7IPvMuCLYmrPCwwJniM1R0pkjgA',
+    mobile: '/realisations/mobile/dao-cleaning.webp',
+    kind: 'entreprise de nettoyage',
+    pitch: 'Bureaux ou Airbnb : un devis qui démarre en quelques clics.',
+    blur: 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAoAA4BaJQBOj+ADA03ZLgUBEAD+8hZcATKnY+bH2VMdJeIYm4HnLn3GGEjsyGyA9XPb4HV/5pVc2qvA/7IPvMuCLYmrPCwwJniM1R0pkjgA',
     title: 'DAO Cleaning',
     category: 'Site vitrine',
     year: '2026',
@@ -84,8 +94,10 @@ export const projects: readonly Project[] = [
   {
     slug: 'baak-cafe',
     image: '/realisations/baak-cafe.webp',
-    blur:
-      'data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAoAA4BaJZQAAxamVdjz4AAA/vavm583D7MMw8syjrl4CMF+aaQrmE+Dod88ch9MuSylgNruu6sInAA=',
+    mobile: '/realisations/mobile/baak-cafe.webp',
+    kind: 'torréfacteur parisien',
+    pitch: 'Une seule boutique, pour les professionnels et les particuliers.',
+    blur: 'data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAoAA4BaJZQAAxamVdjz4AAA/vavm583D7MMw8syjrl4CMF+aaQrmE+Dod88ch9MuSylgNruu6sInAA=',
     title: 'Baak Café',
     category: 'E-commerce',
     year: '2026',
@@ -107,8 +119,7 @@ export const projects: readonly Project[] = [
   {
     slug: 'logbook',
     image: '/realisations/logbook.webp',
-    blur:
-      'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoQAAoAAwBSJZgC7AEVchWiTY6gAP73WrCNCYHoDaIkQh6R2N/JYUjansCeCtUM2AVepNR/Ro7dspqVtib+GeF4lBHzOzQ/MbcL+NkfHlx59w/Lv3GUVXC3TkPyUMyVVo55hpbM6AAAAA==',
+    blur: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAgCdASoQAAoAAwBSJZgC7AEVchWiTY6gAP73WrCNCYHoDaIkQh6R2N/JYUjansCeCtUM2AVepNR/Ro7dspqVtib+GeF4lBHzOzQ/MbcL+NkfHlx59w/Lv3GUVXC3TkPyUMyVVo55hpbM6AAAAA==',
     title: 'Logbook',
     category: 'Solutions IA',
     year: '2026',
@@ -130,8 +141,7 @@ export const projects: readonly Project[] = [
   {
     slug: 'maivana-editions',
     image: '/realisations/maivana-editions.webp',
-    blur:
-      'data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAoAAwBSJYwCdADB4IsgAP7R8RYwgagvhddZFvdUfbILV0x/KP1EXQvxJ+n5XqbTHJoFWh4A0c3VRIAAAA==',
+    blur: 'data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAoAAwBSJYwCdADB4IsgAP7R8RYwgagvhddZFvdUfbILV0x/KP1EXQvxJ+n5XqbTHJoFWh4A0c3VRIAAAA==',
     title: 'Maïvana Éditions',
     category: 'E-commerce',
     year: '2026',

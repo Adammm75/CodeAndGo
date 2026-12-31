@@ -1,39 +1,40 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display, Schibsted_Grotesk } from 'next/font/google';
+import { Inter, Playfair_Display, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { AnalyticsBridge } from '@/components/AnalyticsBridge';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
+import { MobileBar } from '@/components/MobileBar';
+import { PageTransition } from '@/components/PageTransition';
 import { RevealObserver } from '@/components/RevealObserver';
+import { ScrollEffects } from '@/components/ScrollEffects';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { site, siteUrl } from '@/data/site';
+import { projects } from '@/data/projects';
+import { services } from '@/data/services';
+import { legalNav, mainNav, site, siteUrl } from '@/data/site';
 import { organizationJsonLd } from '@/lib/seo';
 
 import './globals.css';
 
 /* Polices auto-hébergées à la construction : aucune requête vers un tiers à
    l'exécution, et une police système de repli déclarée dans globals.css. */
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-});
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
-const schibsted = Schibsted_Grotesk({
+/* Titres : une grotesque large et franche, très lisible en grand. */
+const grotesk = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
   weight: ['500', '600', '700'],
-  variable: '--font-schibsted',
+  variable: '--font-grotesk',
 });
 
-/* Serif du logotype : le nom de marque et les mots mis en avant. */
+/* Serif du logotype : réservée au nom de marque. */
 const playfair = Playfair_Display({
   subsets: ['latin'],
   display: 'swap',
-  style: ['normal', 'italic'],
-  weight: ['500', '600'],
+  weight: ['600'],
   variable: '--font-playfair',
 });
 
@@ -43,12 +44,17 @@ const playfair = Playfair_Display({
 const revealBootstrap =
   "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},2500);";
 
+/** Nom écrit sur le rideau pendant le passage d'une page à l'autre. */
+const transitionLabels: Record<string, string> = {
+  '/devis': 'Votre devis',
+  ...Object.fromEntries([...mainNav, ...legalNav].map((item) => [item.href, item.label])),
+  ...Object.fromEntries(services.map((item) => [`/services/${item.slug}`, item.title])),
+  ...Object.fromEntries(projects.map((item) => [`/realisations/${item.slug}`, item.title])),
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: `${site.name} — ${site.promise}`,
-    template: `%s — ${site.name}`,
-  },
+  title: { default: `${site.name} — ${site.promise}`, template: `%s — ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.founder.name }],
@@ -79,12 +85,7 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.promise}`,
     description: site.description,
     images: [
-      {
-        url: site.brand.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${site.name} — ${site.tagline}`,
-      },
+      { url: site.brand.ogImage, width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` },
     ],
   },
   twitter: {
@@ -112,7 +113,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b1020',
+  themeColor: '#2557e6',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -122,7 +123,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${schibsted.variable} ${playfair.variable}`}
+      className={`${inter.variable} ${grotesk.variable} ${playfair.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -142,6 +143,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <Footer />
         <WhatsAppButton />
+        <MobileBar />
+        <PageTransition labels={transitionLabels} />
+        <ScrollEffects />
         <RevealObserver />
         <AnalyticsBridge />
       </body>

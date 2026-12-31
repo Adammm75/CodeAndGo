@@ -7,7 +7,7 @@
   min-height: 78svh;
   display: flex;
   align-items: center;
-  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem));
   padding-bottom: 5rem;
 }
 
@@ -26,7 +26,7 @@
   line-height: 0.85;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--border-strong);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.45);
   user-select: none;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .link {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
   transition: color 0.3s var(--ease);
 }
@@ -70,7 +70,7 @@
 }
 
 .digest {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--muted-dim);
 }
 
@@ -113,9 +113,7 @@
 }
 
 .loadingText {
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--muted-dim);
 }
 

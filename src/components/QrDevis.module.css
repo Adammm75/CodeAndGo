@@ -43,14 +43,14 @@
 }
 
 .title {
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text);
   text-wrap: pretty;
 }
 
 .note {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted-dim);
   text-wrap: pretty;

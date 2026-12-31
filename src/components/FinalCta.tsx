@@ -3,56 +3,45 @@ import Link from 'next/link';
 
 import { site } from '@/data/site';
 
-import { Reveal } from './Reveal';
-import { ArrowRight, Mail, Phone, WhatsApp } from './Icons';
+import { Bands } from './Bands';
 import styles from './FinalCta.module.css';
+import { ArrowRight, WhatsApp } from './Icons';
+import { Reveal } from './Reveal';
+import { SplitTitle } from './SplitTitle';
 
 export function FinalCta() {
   return (
-    <section className={`section--dark ${styles.section}`} aria-labelledby="cta-titre">
+    <section className={`section--brand ${styles.section}`} aria-labelledby="cta-titre">
+      <Bands />
       <div className={`container ${styles.inner}`}>
-        <Reveal className={styles.copy}>
-          <p className="eyebrow">Prochaine étape</p>
+        <div className={styles.copy}>
+          <SplitTitle id="cta-titre" className={`display ${styles.title}`}>
+            Un projet en tête{'\u00a0'}? Parlons-en.
+          </SplitTitle>
 
-          <h2 id="cta-titre" className={`h2 ${styles.title}`}>
-            Un projet en tête ? <span className="accent-serif">Parlons-en.</span>
-          </h2>
-
-          <p className={`lead ${styles.text}`}>
-            Devis gratuit en 30 secondes, réponse sous 24 h ouvrées. Sans engagement.
-          </p>
-
-          <div className={styles.actions}>
+          <Reveal className={styles.actions} delay={120}>
             <Link href="/devis" className="btn btn--primary">
-              Demander mon devis gratuit
+              Mon devis gratuit
               <ArrowRight />
             </Link>
             <a
               href={site.contact.whatsappHref}
-              className="btn btn--whatsapp"
+              className={`btn ${styles.whatsapp}`}
               target="_blank"
               rel="noreferrer noopener"
             >
               <WhatsApp />
               WhatsApp
             </a>
-          </div>
+          </Reveal>
 
-          <ul className={styles.alts}>
-            <li className={styles.alt}>
-              <Phone className={styles.altIcon} />
-              <a href={site.contact.phoneHref} className={styles.altLink}>
-                {site.contact.phone}
-              </a>
-            </li>
-            <li className={styles.alt}>
-              <Mail className={styles.altIcon} />
-              <a href={site.contact.emailHref} className={styles.altLink}>
-                {site.contact.email}
-              </a>
-            </li>
-          </ul>
-        </Reveal>
+          <Reveal as="p" className={styles.text} delay={180}>
+            Ou appelez le{' '}
+            <a href={site.contact.phoneHref} className={styles.phone}>
+              {site.contact.phone.replace(/ /g, '\u00a0')}
+            </a>
+          </Reveal>
+        </div>
 
         <Reveal className={`photo ${styles.photo}`} delay={120}>
           <Image

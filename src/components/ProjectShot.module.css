@@ -35,7 +35,7 @@
   padding: 0.1rem 0.6rem;
   border-radius: 4px;
   background: var(--surface);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   color: var(--muted-dim);
   text-align: center;
   text-overflow: ellipsis;

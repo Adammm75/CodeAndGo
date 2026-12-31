@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { mainNav, site } from '@/data/site';
 
 import { BrandLockup } from './BrandLockup';
-import { ArrowRight, Close, Menu, WhatsApp } from './Icons';
+import { ArrowRight, Close, Menu, Phone, WhatsApp } from './Icons';
 import styles from './Header.module.css';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -20,11 +20,11 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const scrolledRef = useRef(false);
 
-  // Un filet apparaît sous l'en-tête dès que la page défile.
+  // Transparent sur l'aplat bleu du haut de page, l'en-tête s'éclaircit au défilement.
   useEffect(() => {
     const onScroll = () => {
       // On ne sollicite React qu'au franchissement du seuil.
-      const next = window.scrollY > 8;
+      const next = window.scrollY > 24;
       if (next !== scrolledRef.current) {
         scrolledRef.current = next;
         setScrolled(next);
@@ -99,7 +99,9 @@ export function Header() {
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.isScrolled : ''}`}>
+    <header
+      className={`${styles.header} ${scrolled ? styles.isScrolled : ''} ${open ? styles.isOpen : ''}`}
+    >
       <div className={`container ${styles.bar}`}>
         <BrandLockup priority />
 
@@ -120,8 +122,12 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/devis" className={`btn btn--dark btn--sm ${styles.cta}`}>
-            Demander un devis
+          <a href={site.contact.phoneHref} className={styles.phone}>
+            <Phone />
+            <span className={styles.phoneText}>{site.contact.phone}</span>
+          </a>
+          <Link href="/devis" className={`btn btn--sm ${styles.cta}`}>
+            Devis gratuit
           </Link>
 
           <button
@@ -137,6 +143,7 @@ export function Header() {
           </button>
         </div>
       </div>
+      <span className={styles.progress} aria-hidden="true" />
 
       <div
         id="menu-mobile"
@@ -149,8 +156,8 @@ export function Header() {
       >
         <nav className={styles.panelNav} aria-label="Navigation mobile">
           <ul>
-            {mainNav.map((item) => (
-              <li key={item.href}>
+            {mainNav.map((item, index) => (
+              <li key={item.href} style={{ '--i': index } as CSSProperties}>
                 <Link
                   href={item.href}
                   className={styles.panelLink}

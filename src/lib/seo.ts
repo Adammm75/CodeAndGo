@@ -68,6 +68,7 @@ export function organizationJsonLd() {
       '@type': 'Person',
       name: site.founder.name,
       jobTitle: site.founder.role,
+      ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}),
     },
     sameAs: site.socials.map((social) => social.href),
     areaServed: { '@type': 'Country', name: 'France' },

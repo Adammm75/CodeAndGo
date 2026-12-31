@@ -24,36 +24,34 @@
 
 .question {
   font-family: var(--font-display);
-  font-size: clamp(1.02rem, 1.8vw, 1.15rem);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
   text-wrap: pretty;
-}
-
-.trigger:hover .question {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .icon {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   flex: none;
-  color: var(--muted);
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
   transition: transform var(--dur) var(--ease);
 }
 
 .iconOpen {
-  transform: rotate(180deg);
-  color: var(--accent);
+  transform: rotate(135deg);
+  background: var(--brand);
 }
 
 .panel {
   display: grid;
   grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
 }
 
 .panelOpen {
@@ -65,7 +63,8 @@
 }
 
 .answer {
-  padding: 0 2.5rem 1.3rem 0;
+  padding: 0 3.5rem 1.6rem 0;
+  font-size: 1.0625rem;
   color: var(--muted);
   max-width: 70ch;
   text-wrap: pretty;

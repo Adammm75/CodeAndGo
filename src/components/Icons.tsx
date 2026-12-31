@@ -48,6 +48,22 @@ export function ChevronDown(props: IconProps) {
   );
 }
 
+export function Plus(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M8 3v10M3 8h10" />
+    </svg>
+  );
+}
+
+export function Cross(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 4l8 8M12 4l-8 8" />
+    </svg>
+  );
+}
+
 export function Phone(props: IconProps) {
   return (
     <svg {...base} {...props}>

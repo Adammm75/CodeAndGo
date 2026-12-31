@@ -1,14 +1,6 @@
-.wrap {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2rem);
-}
-
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 1rem;
-  align-items: stretch;
 }
 
 .slot {
@@ -18,145 +10,146 @@
 .card {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: clamp(1.6rem, 2.6vw, 2.4rem);
+  border-radius: clamp(26px, 2.6vw, 36px);
+  background: #fff;
+  box-shadow: 0 30px 60px -44px rgba(14, 20, 36, 0.5);
+  transition: transform 0.5s var(--ease);
 }
 
-/* Offre recommandée : un filet d'accent, rien de plus. */
+.card:hover {
+  transform: translateY(-8px);
+}
+
 .recommended {
-  border: 2px solid var(--accent);
+  background: var(--navy);
+  color: #fff;
 }
 
 .flag {
-  align-self: flex-start;
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  position: absolute;
+  top: -1.1rem;
+  right: 1.8rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.97rem;
+  font-weight: 700;
 }
 
 .name {
-  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
 
-.audience {
-  font-size: 0.88rem;
-  line-height: 1.5;
+.summary {
+  flex: 1;
+  margin-bottom: 1.4rem;
   color: var(--muted);
-  text-wrap: pretty;
 }
 
 .price {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding-block: 1rem;
-  border-block: 1px solid var(--border);
+  margin-top: 1.1rem;
 }
 
-.priceFrom {
-  font-size: 0.82rem;
-  color: var(--muted-dim);
-}
-
-.priceValue {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.4vw, 2.5rem);
+.from {
   font-weight: 600;
+  color: var(--muted);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 5vw, 4.4rem);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--text);
+  letter-spacing: -0.055em;
+  color: var(--brand);
 }
 
-.priceNote {
-  font-size: 0.88rem;
-  line-height: 1.45;
+/* Le prix sur devis est un mot : un cran plus petit, sur la même ligne de base. */
+.slot:last-child .value {
+  font-size: clamp(2.6rem, 3.7vw, 3.3rem);
+  line-height: 1.47;
+}
+
+.note {
+  margin: 0.2rem 0 1rem;
   color: var(--muted);
-  text-wrap: pretty;
 }
 
-.priceDelay {
-  margin-top: 0.15rem;
-  font-size: 0.82rem;
-  color: var(--muted-dim);
-}
-
-.summary {
-  font-size: 0.94rem;
-  line-height: 1.6;
+.audience {
+  margin-top: 1.5rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--border-strong);
   color: var(--muted);
-  text-wrap: pretty;
 }
 
 .includes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin-bottom: auto;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
 }
 
-.include {
+.includes li {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.6rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text);
+  gap: 0.75rem;
+  line-height: 1.45;
 }
 
 .check {
-  margin-top: 0.3rem;
-  flex: none;
-  color: var(--accent);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--brand);
 }
 
-.cta {
-  margin-top: 0.5rem;
+.recommended :is(.summary, .from, .note, .audience) {
+  color: #c3cce0;
 }
 
-.terms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+.recommended .value {
+  color: var(--cyan);
 }
 
-.term {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-  color: var(--muted);
+.recommended .audience {
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
-.termCheck {
-  flex: none;
-  color: var(--accent);
+.recommended .check {
+  background: rgba(32, 216, 243, 0.18);
+  color: var(--cyan);
 }
 
-.disclaimer {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--muted-dim);
-  max-width: 78ch;
-  text-wrap: pretty;
+.ctaLight {
+  background: var(--cyan);
+  color: var(--navy);
 }
 
-@media (min-width: 920px) {
+.ctaLight:hover {
+  background: #fff;
+}
+
+@media (min-width: 960px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Deux lignes réservées : les descriptions démarrent à la même hauteur. */
+  .note {
+    min-height: 3.2em;
   }
 }

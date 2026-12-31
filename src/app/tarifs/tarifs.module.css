@@ -1,0 +1,77 @@
+/* Les cartes remontent sur l'aplat bleu de l'en-tête. */
+.cards {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(clamp(13rem, 24vw, 21rem) * -1 + clamp(1.5rem, 3vw, 2.5rem));
+}
+
+.infos {
+  display: grid;
+  gap: 1rem;
+}
+
+.dark,
+.white {
+  padding: clamp(1.6rem, 2.6vw, 2.4rem);
+  border-radius: clamp(26px, 2.6vw, 36px);
+}
+
+.dark {
+  background: var(--navy);
+  color: #fff;
+}
+
+.white {
+  background: #fff;
+}
+
+.factors {
+  margin-top: 1rem;
+}
+
+.factors li {
+  padding-block: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.125rem;
+}
+
+.factors li:first-child {
+  border-top: 0;
+}
+
+.terms {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.6rem;
+}
+
+.terms li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.terms span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+}
+
+.disclaimer {
+  max-width: 85ch;
+  margin-top: 1.75rem;
+  color: var(--muted);
+}
+
+@media (min-width: 960px) {
+  .infos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

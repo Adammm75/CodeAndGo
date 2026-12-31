@@ -1,135 +1,195 @@
-/* --- Manifeste --- */
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(72vw, 400px);
+  margin-inline: auto;
+}
 
-.manifesto {
+.badge img {
+  position: relative;
+  width: 100%;
+  border-radius: 50%;
+}
+
+/* Anneau aux trois couleurs du logo, qui tourne lentement. */
+.orbit {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--cyan) 0 16%,
+    transparent 0 34%,
+    #fff 0 58%,
+    transparent 0 68%,
+    var(--violet) 0 88%,
+    transparent 0
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+
+.stats {
+  background: var(--navy);
+  color: #fff;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem) clamp(0.9rem, 2vw, 1.8rem);
 }
 
-.conviction {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: clamp(1rem, 3vw, 2.25rem);
-  padding-block: clamp(1.25rem, 2.6vw, 1.8rem);
-  border-bottom: 1px solid var(--border);
+.stat dt {
+  max-width: 16ch;
+  line-height: 1.35;
+  color: #c3cce0;
 }
 
-.conviction p {
+.stat dd {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.42;
-  letter-spacing: -0.008em;
-  color: var(--text);
-  max-width: 46ch;
-  text-wrap: pretty;
+  font-size: clamp(3.6rem, 7.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 
-.convictionIndex {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  padding-top: 0.55rem;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* --- Valeurs --- */
-
-.values {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1rem, 2.2vw, 1.5rem);
-}
-
-.value {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: clamp(1.15rem, 2.4vw, 1.6rem);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--glass);
-  transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease);
-}
-
-.value:hover {
-  border-color: var(--border-strong);
-  background: var(--glass-strong);
-}
-
-.valueTitle {
-  color: var(--text);
-}
-
-.valueText {
-  font-size: 0.9rem;
-  line-height: 1.58;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-/* --- Coordonnées --- */
-
-.contactGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1rem, 2.2vw, 1.5rem);
-}
-
-.contactCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: clamp(1.25rem, 2.6vw, 1.75rem);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  text-align: center;
-  align-items: center;
-}
-
-.contactLabel {
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted-dim);
-}
-
-.contactValue {
-  font-size: 1rem;
-  color: var(--text);
-  transition: color 0.3s var(--ease);
-  overflow-wrap: anywhere;
-}
-
-a.contactValue:hover {
+.stat:nth-child(1) dd {
   color: var(--cyan);
 }
 
-@media (min-width: 700px) {
+.stat:nth-child(2) dd {
+  color: #7fa6ff;
+}
+
+.stat:nth-child(3) dd {
+  color: #b18bff;
+}
+
+.name {
+  padding-block: clamp(1rem, 3vw, 3rem);
+}
+
+.statement {
+  max-width: 19ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.6vw, 6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.code {
+  color: var(--brand);
+}
+
+.go {
+  color: var(--violet-deep);
+}
+
+.compare {
+  display: grid;
+  gap: 1rem;
+}
+
+.before,
+.after {
+  padding: clamp(1.6rem, 3.4vw, 3rem);
+  border-radius: clamp(26px, 3vw, 40px);
+}
+
+.before {
+  background: #fff;
+}
+
+.after {
+  background: var(--brand);
+  color: #fff;
+}
+
+.compare ul {
+  margin-top: 1.4rem;
+}
+
+.compare li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--border-strong);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.before li {
+  color: var(--muted);
+}
+
+.before svg {
+  color: #b42318;
+}
+
+.after li {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.values {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 5rem);
+}
+
+.value {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 1rem;
+  padding-block: 1.8rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.value p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.index {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit {
+    animation: turn 18s linear infinite;
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@media (min-width: 860px) {
+  .statsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stat + .stat {
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .compare,
   .values {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .contactGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1040px) {
-  .values {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Telephone et e-mail : les deux liens les plus utiles de la page. */
-@media (pointer: coarse) {
-  .contactValue {
-    display: inline-block;
-    padding-block: 0.58rem;
   }
 }

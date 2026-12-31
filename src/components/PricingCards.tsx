@@ -1,71 +1,56 @@
 import Link from 'next/link';
 
-import { plans, pricingDisclaimer, pricingTerms } from '@/data/pricing';
+import { plans } from '@/data/pricing';
 
 import { ArrowRight, Check } from './Icons';
-import { Reveal } from './Reveal';
 import styles from './PricingCards.module.css';
+import { Reveal } from './Reveal';
+import { RollingNumber } from './RollingNumber';
 
+/** Les trois formules, posées à cheval sur l'aplat bleu de l'en-tête. */
 export function PricingCards() {
   return (
-    <div className={styles.wrap}>
-      <div className={styles.grid}>
-        {plans.map((plan, index) => (
-          <Reveal
-            key={plan.slug}
-            delay={index * 90}
-            className={styles.slot}
-          >
-            <article className={`${styles.card} ${plan.recommended ? styles.recommended : ''}`}>
-              {plan.recommended ? <p className={styles.flag}>Le plus demandé</p> : null}
+    <div className={styles.grid}>
+      {plans.map((plan, index) => (
+        <Reveal key={plan.slug} delay={index * 110} className={styles.slot}>
+          <article className={`${styles.card} ${plan.recommended ? styles.recommended : ''}`}>
+            {plan.recommended ? <p className={styles.flag}>Le plus demandé</p> : null}
+            <h2 className={styles.name}>{plan.name}</h2>
+            <p className={styles.price}>
+              <span className={styles.from}>{plan.priceFrom ? 'À partir de' : 'Budget'}</span>
+              <span className={styles.value}>
+                {plan.priceFrom ? <RollingNumber value={plan.priceFrom} /> : 'Sur devis'}
+              </span>
+              <span className={styles.note}>{plan.priceNote}</span>
+            </p>
 
-              <header className={styles.head}>
-                <h3 className={`h3 ${styles.name}`}>{plan.name}</h3>
-                <p className={styles.audience}>{plan.audience}</p>
-              </header>
+            <p className={styles.summary}>{plan.summary}</p>
 
-              <p className={styles.price}>
-                <span className={styles.priceFrom}>{plan.priceFrom ? 'À partir de' : 'Budget'}</span>
-                <span className={styles.priceValue}>{plan.priceFrom ?? 'Sur devis'}</span>
-                <span className={styles.priceNote}>{plan.priceNote}</span>
-                {plan.delay ? <span className={styles.priceDelay}>{plan.delay}</span> : null}
-              </p>
+            <Link
+              href={plan.priceFrom ? '/devis?type=site-vitrine' : '/devis'}
+              className={`btn btn--block ${plan.recommended ? styles.ctaLight : 'btn--dark'}`}
+            >
+              Devis gratuit
+              <ArrowRight />
+            </Link>
 
-              <p className={styles.summary}>{plan.summary}</p>
-
-              <ul className={styles.includes}>
-                {plan.includes.map((item) => (
-                  <li key={item} className={styles.include}>
-                    <Check className={styles.check} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href="/devis"
-                className={`btn btn--block ${plan.recommended ? 'btn--primary' : 'btn--ghost'} ${styles.cta}`}
-              >
-                Demander un devis gratuit
-                <ArrowRight />
-              </Link>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-
-      <Reveal as="ul" delay={100} className={styles.terms}>
-        {pricingTerms.map((term) => (
-          <li key={term} className={styles.term}>
-            <Check className={styles.termCheck} />
-            <span>{term}</span>
-          </li>
-        ))}
-      </Reveal>
-
-      <Reveal as="p" delay={120} className={styles.disclaimer}>
-        {pricingDisclaimer}
-      </Reveal>
+            <p className={styles.audience}>
+              {plan.audience}
+              {plan.delay ? ` Délai : ${plan.delay.toLowerCase()}.` : null}
+            </p>
+            <ul className={styles.includes}>
+              {plan.includes.map((item) => (
+                <li key={item}>
+                  <span className={styles.check}>
+                    <Check width={14} height={14} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
+      ))}
     </div>
   );
 }

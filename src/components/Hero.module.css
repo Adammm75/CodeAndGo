@@ -1,83 +1,124 @@
 .hero {
   position: relative;
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6.5rem);
-  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: clamp(1rem, 3vw, 2.5rem);
 }
 
-/* Filet aux couleurs du logo, en bas du premier écran. */
-.hero::after {
-  content: '';
+/* L'aplat s'arrête avant le bas : la maquette déborde sur la page claire. */
+.backdrop {
   position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--gradient);
-  opacity: 0.9;
+  inset: 0 0 clamp(8rem, 13vw, 12rem);
+  z-index: -1;
 }
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: 3rem;
+  padding-top: calc(var(--header-h) + clamp(1.75rem, 4vw, 3.5rem));
 }
 
 .copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.4rem;
+  color: #fff;
 }
 
 .title {
-  max-width: 13ch;
+  font-size: clamp(3.3rem, 6.9vw, 6.4rem);
+  text-wrap: initial;
 }
 
 .intro {
-  max-width: 52ch;
+  max-width: 30ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.4rem;
-}
-
-.promises {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.promises li {
-  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
 }
 
-.promises svg {
-  color: var(--highlight);
+.cta {
+  min-height: 62px;
+  padding-inline: 1.9rem;
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.cta:hover {
+  background: var(--navy-3);
+}
+
+.call {
+  padding-block: 0.35rem;
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.price {
+  margin-top: 1.6rem;
+  font-size: 1.0625rem;
+}
+
+.price strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
 }
 
 .visual {
-  margin: 0;
+  min-width: 0;
 }
 
-.photo {
-  aspect-ratio: 4 / 3;
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
-  outline: 1px solid rgba(255, 255, 255, 0.08);
-  outline-offset: -1px;
-}
-
-@media (max-width: 900px) {
+@media (min-width: 1000px) {
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .copy {
+    padding-bottom: clamp(9rem, 14vw, 13.5rem);
   }
 
   .title {
-    max-width: 18ch;
+    max-width: 7.2ch;
+  }
+
+  /* La maquette file jusqu'au bord droit de l'écran. */
+  .visual {
+    margin-top: clamp(5.5rem, 10.5vw, 10rem);
+    margin-right: calc((100vw - min(100vw, var(--container))) / -2 - var(--gutter) - 3vw);
+  }
+}
+
+/* Écran intermédiaire : la maquette est basse, on la cale sur le bas de l'aplat. */
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .visual {
+    align-self: end;
+  }
+}
+
+@media (max-width: 999px) {
+  .visual {
+    margin-right: calc(var(--gutter) * -1.5);
+  }
+}
+
+@media (max-width: 560px) {
+  .title {
+    font-size: clamp(3.2rem, 16.5vw, 4.6rem);
+  }
+
+  .backdrop {
+    bottom: 9rem;
   }
 }

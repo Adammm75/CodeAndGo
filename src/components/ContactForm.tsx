@@ -2,6 +2,8 @@
 
 import { useId, useState } from 'react';
 
+import { plans } from '@/data/pricing';
+
 import { ArrowRight, Check } from './Icons';
 import styles from './FormFields.module.css';
 
@@ -14,6 +16,8 @@ export function ContactForm() {
   const uid = useId();
   const [values, setValues] = useState({
     name: '',
+    company: '',
+    plan: '',
     email: '',
     phone: '',
     message: '',
@@ -38,7 +42,12 @@ export function ContactForm() {
   const validate = (): Errors => {
     const next: Errors = {};
     if (values.name.trim().length < 2) next.name = 'Indiquez votre nom (2 caractères minimum).';
-    if (!emailPattern.test(values.email.trim())) next.email = 'Indiquez une adresse e-mail valide.';
+    const email = values.email.trim();
+    if (!email && !values.phone.trim()) {
+      next.email = 'Laissez un e-mail ou un téléphone, pour que nous puissions vous répondre.';
+    } else if (email && !emailPattern.test(email)) {
+      next.email = 'Indiquez une adresse e-mail valide.';
+    }
     if (values.phone && !/^[+0-9\s().-]{6,25}$/.test(values.phone)) {
       next.phone = 'Ce numéro de téléphone n’est pas reconnu.';
     }
@@ -99,6 +108,8 @@ export function ContactForm() {
 
   return (
     <form className={styles.panel} onSubmit={submit} noValidate>
+      <h2 className="h3">Écrivez-nous</h2>
+
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor={`${uid}-website`}>Ne pas remplir</label>
         <input
@@ -137,11 +148,24 @@ export function ContactForm() {
         </div>
 
         <div className={styles.field}>
+          <label className={styles.label} htmlFor={`${uid}-company`}>
+            Entreprise
+            <span className={styles.hint}>Facultatif</span>
+          </label>
+          <input
+            id={`${uid}-company`}
+            className={styles.input}
+            type="text"
+            autoComplete="organization"
+            maxLength={120}
+            value={values.company}
+            onChange={(event) => set('company', event.target.value)}
+          />
+        </div>
+
+        <div className={styles.field}>
           <label className={styles.label} htmlFor={`${uid}-email`}>
-            Votre e-mail
-            <span className={styles.required} aria-hidden="true">
-              *
-            </span>
+            E-mail
           </label>
           <input
             id={`${uid}-email`}
@@ -163,7 +187,6 @@ export function ContactForm() {
         <div className={styles.field}>
           <label className={styles.label} htmlFor={`${uid}-phone`}>
             Téléphone
-            <span className={styles.hint}>Facultatif</span>
           </label>
           <input
             id={`${uid}-phone`}
@@ -183,6 +206,26 @@ export function ContactForm() {
         </div>
 
         <div className={styles.full}>
+          <label className={styles.label} htmlFor={`${uid}-plan`}>
+            Une formule en tête{'\u00a0'}?
+          </label>
+          <select
+            id={`${uid}-plan`}
+            className={`${styles.input} ${styles.select}`}
+            value={values.plan}
+            onChange={(event) => set('plan', event.target.value)}
+          >
+            <option value="">Je ne sais pas encore</option>
+            {plans.map((plan) => (
+              <option key={plan.slug} value={plan.name}>
+                {plan.name}
+                {plan.priceFrom ? `, dès ${plan.priceFrom}` : ', sur devis'}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className={styles.full}>
           <label className={styles.label} htmlFor={`${uid}-message`}>
             Votre message
             <span className={styles.required} aria-hidden="true">
@@ -192,7 +235,7 @@ export function ContactForm() {
           <textarea
             id={`${uid}-message`}
             className={styles.textarea}
-            rows={6}
+            rows={4}
             maxLength={3000}
             value={values.message}
             onChange={(event) => set('message', event.target.value)}
@@ -206,6 +249,8 @@ export function ContactForm() {
           ) : null}
         </div>
       </div>
+
+      <p className={styles.either}>Un e-mail ou un téléphone suffit.</p>
 
       <div className={styles.consentBlock}>
         <label className={styles.consent}>
@@ -235,8 +280,11 @@ export function ContactForm() {
       ) : null}
 
       <div className={styles.actions}>
-        <span />
-        <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
+        <button
+          type="submit"
+          className="btn btn--primary btn--block"
+          disabled={status === 'sending'}
+        >
           {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
           {status === 'sending' ? null : <ArrowRight />}
         </button>

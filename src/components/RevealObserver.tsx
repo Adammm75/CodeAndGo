@@ -9,24 +9,30 @@ declare global {
   }
 }
 
+const TARGETS = ['.reveal', '.split--view', '.roll']
+  .map((selector) => `${selector}:not(.is-visible)`)
+  .join(',');
+
 /**
- * Révèle les éléments `.reveal` quand ils entrent dans l'écran. Un seul
- * observateur pour toute la page, relancé à chaque changement de route.
+ * Révèle les blocs, les titres et les nombres quand ils entrent dans l'écran,
+ * et met en route les petites scènes `[data-scene]` tant qu'elles sont
+ * visibles. Relancé à chaque changement de route.
  */
 export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
     window.__revealReady = true;
-    const root = document.documentElement;
-    const pending = Array.from(document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)'));
+    const pending = Array.from(document.querySelectorAll<HTMLElement>(TARGETS));
+    const scenes = Array.from(document.querySelectorAll<HTMLElement>('[data-scene]'));
 
     if (!('IntersectionObserver' in window)) {
       pending.forEach((element) => element.classList.add('is-visible'));
+      scenes.forEach((element) => element.classList.add('is-on'));
       return;
     }
 
-    root.classList.add('js');
+    document.documentElement.classList.add('js');
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -39,9 +45,21 @@ export function RevealObserver() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
+    const sceneObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-on', entry.isIntersecting);
+        }
+      },
+      { threshold: 0.25 },
+    );
 
     pending.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    scenes.forEach((element) => sceneObserver.observe(element));
+    return () => {
+      observer.disconnect();
+      sceneObserver.disconnect();
+    };
   }, [pathname]);
 
   return null;

@@ -1,0 +1,23 @@
+.inner {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .head {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+}

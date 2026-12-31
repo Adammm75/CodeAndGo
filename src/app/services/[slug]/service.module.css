@@ -48,8 +48,8 @@
 
 .approachIndex {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   color: var(--muted-dim);
   padding-top: 0.3rem;
 }
@@ -60,7 +60,7 @@
 }
 
 .approachText {
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.62;
   color: var(--muted);
   max-width: 56ch;
@@ -81,8 +81,7 @@
   padding: clamp(1.4rem, 3vw, 1.9rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background:
-    var(--surface);
+  background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 
@@ -98,15 +97,13 @@
 }
 
 .asideTitle {
-  font-size: 0.66rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--muted-dim);
 }
 
 .asideText {
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.58;
   color: var(--muted);
   text-wrap: pretty;
@@ -118,7 +115,7 @@
   border-radius: 999px;
   border: 1px solid var(--accent);
   background: var(--accent-soft);
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--text);
 }
 
@@ -133,7 +130,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.55rem;
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -180,8 +177,8 @@
 
 .otherIndex {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   color: var(--muted-dim);
 }
 
@@ -236,6 +233,6 @@
 }
 
 .heroPrice {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--muted);
 }

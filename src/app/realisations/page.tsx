@@ -24,13 +24,12 @@ export default function RealisationsPage() {
       />
 
       <PageHeader
-        eyebrow="Réalisations"
         title={
           <>
             Des projets pensés <span className="gradient-text">avant d’être dessinés.</span>
           </>
         }
-        lead="Chaque projet présenté ici est en ligne et consultable en un clic. Nous décrivons ce qui a été conçu et pourquoi — la structure, les arbitrages, le parcours — sans revendiquer de résultat commercial que nous ne pourrions pas prouver."
+        lead="Tous en ligne, tous consultables en un clic."
         breadcrumb={[
           { label: 'Accueil', href: '/' },
           { label: 'Réalisations', href: '/realisations' },

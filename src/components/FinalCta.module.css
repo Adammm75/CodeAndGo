@@ -1,10 +1,9 @@
 .section {
-  padding-block: var(--section-y);
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr;
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
 }
@@ -13,55 +12,46 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.1rem;
 }
 
 .title {
-  max-width: 18ch;
-}
-
-.text {
-  max-width: 52ch;
+  max-width: 9ch;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.3rem;
+  margin-top: 2rem;
 }
 
-.alts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+.whatsapp {
+  background: #fff;
+  color: var(--navy);
 }
 
-.alt {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.92rem;
-  color: var(--muted);
+.whatsapp svg {
+  color: #15803d;
 }
 
-.altIcon {
-  flex: none;
+.text {
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
 }
 
-.altLink:hover {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.phone {
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .photo {
-  aspect-ratio: 3 / 2;
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(26px, 3vw, 40px);
 }
 
 @media (min-width: 900px) {
   .inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   }
 }
