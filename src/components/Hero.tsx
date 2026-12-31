@@ -78,7 +78,7 @@ export function Hero() {
             height={1000}
             priority
             className={styles.shot}
-            sizes="(min-width: 760px) 95vw, 1px"
+            sizes="(min-width: 1120px) 70vw, (min-width: 760px) 95vw, 1px"
           />
           {b2d.mobile ? (
             <Image
@@ -128,7 +128,7 @@ export function Hero() {
             {(plans[0]?.priceFrom ?? '230 €').replace(' ', '\u00a0')}.
           </p>
           <div className={`enter ${styles.actions}`} style={delay(320)}>
-            <Link href="/devis" className={`btn btn--primary ${styles.cta}`}>
+            <Link href="/devis" className="btn btn--primary">
               Devis gratuit en 30&nbsp;s
               <ArrowRight />
             </Link>

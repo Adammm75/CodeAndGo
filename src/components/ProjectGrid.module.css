@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(3rem, 5.5vw, 4.75rem) clamp(1.75rem, 3.4vw, 3rem);
 }
 
 .empty {

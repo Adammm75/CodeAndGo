@@ -10,7 +10,7 @@ import { SplitTitle } from './SplitTitle';
 /** Titre fixe à gauche, accordéon à droite. */
 export function FaqSplit({ id }: { id: string }) {
   return (
-    <section className="section" id="faq" aria-labelledby={id}>
+    <section className={`section ${styles.section}`} id="faq" aria-labelledby={id}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.head}>
           <SplitTitle id={id} className="h2">

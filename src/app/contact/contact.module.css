@@ -1,8 +1,8 @@
 .quick {
   width: 100%;
   max-width: 34rem;
-  margin-top: 1rem;
-  padding-top: 2.25rem;
+  margin-top: 0.75rem;
+  padding-top: 1.6rem;
   border-top: 1px solid var(--border-strong);
 }
 
@@ -13,12 +13,14 @@
 }
 
 .phone {
+  --logo-size: 34px;
+
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
   margin-top: 0.6rem;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -28,38 +30,32 @@
   color: var(--cyan);
 }
 
-.phone svg {
-  flex: none;
-}
-
 .hours {
-  margin-top: 0.6rem;
+  margin-top: 0.35rem;
   color: var(--muted);
 }
 
 .others {
+  --logo-size: 26px;
+
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-top: 1.9rem;
+  margin-top: 1.35rem;
 }
 
 .mail {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
   min-height: 48px;
-  margin-top: 1.1rem;
-  font-size: 1.125rem;
+  margin-top: 0.8rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
 .mail:hover {
   color: var(--cyan);
-}
-
-.mail svg {
-  flex: none;
 }
 
 .steps {
@@ -68,7 +64,7 @@
 }
 
 .step {
-  padding: clamp(1.75rem, 2.6vw, 2.25rem);
+  padding: clamp(1.5rem, 2.2vw, 1.9rem);
   border-radius: 26px;
   background: #fff;
 }
@@ -80,9 +76,9 @@
 
 .number {
   display: block;
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.4rem;
   font-family: var(--font-display);
-  font-size: 4.6rem;
+  font-size: 2.4rem;
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.03em;
@@ -92,14 +88,14 @@
 .areaInner {
   display: grid;
   align-items: center;
-  gap: 4rem;
+  gap: 3rem;
 }
 
 .areaCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 /* Le logo au centre, des ondes qui s'éloignent. */
@@ -107,7 +103,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 460px);
+  width: min(100%, 340px);
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: 50%;

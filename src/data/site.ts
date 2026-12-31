@@ -54,8 +54,8 @@ export const site = {
    */
   legal: { address: '' as string, siret: '106 875 925 00021' as string, vat: '' as string },
   socials: [
-    { label: 'Instagram', href: 'https://www.instagram.com/codeandgoo/' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@codeandgoweb' },
+    { label: 'Instagram', brand: 'instagram', href: 'https://www.instagram.com/codeandgoo/' },
+    { label: 'TikTok', brand: 'tiktok', href: 'https://www.tiktok.com/@codeandgoweb' },
   ],
   brand: {
     /* Logo sur son fond nuit, 512 px, pour les moteurs de recherche. À l'écran,

@@ -22,7 +22,7 @@
 
 .code {
   font-family: var(--font-display);
-  font-size: clamp(4.5rem, 15vw, 10rem);
+  font-size: clamp(4rem, 10vw, 7rem);
   font-weight: 600;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -32,7 +32,7 @@
 }
 
 .title {
-  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
   max-width: 18ch;
 }
 

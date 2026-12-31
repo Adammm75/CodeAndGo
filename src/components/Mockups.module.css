@@ -8,9 +8,9 @@
 .bar {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  height: 38px;
-  padding: 0 1rem;
+  gap: var(--bar-gap, 1rem);
+  height: var(--bar-h, 38px);
+  padding: 0 var(--bar-gap, 1rem);
 }
 
 .dots {
@@ -27,7 +27,7 @@
 
 .host {
   overflow: hidden;
-  font-size: 0.875rem;
+  font-size: var(--bar-font, 0.875rem);
   color: #b9b9cb;
   text-overflow: ellipsis;
   white-space: nowrap;

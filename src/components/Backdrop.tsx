@@ -5,6 +5,7 @@ export function Backdrop({ className = '' }: { className?: string }) {
   return (
     <svg
       viewBox="287 375 660 330"
+      preserveAspectRatio="xMaxYMid"
       className={`${styles.backdrop} ${className}`}
       fill="none"
       stroke="currentColor"

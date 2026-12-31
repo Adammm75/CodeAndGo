@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { BrandLogo } from '@/components/BrandLogo';
 import { ContactForm } from '@/components/ContactForm';
-import { ArrowRight, LinkedIn, Mail, Phone, WhatsApp } from '@/components/Icons';
+import { ArrowRight, WhatsApp } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { LogoMark } from '@/components/LogoMark';
 import { PageHeader } from '@/components/PageHeader';
@@ -58,7 +59,7 @@ export default function ContactPage() {
         <div className={styles.quick}>
           <p className={styles.quickLabel}>Le plus rapide</p>
           <a href={site.contact.phoneHref} className={styles.phone}>
-            <Phone width={26} height={26} />
+            <BrandLogo brand="phone" />
             {site.contact.phone.replace(/ /g, '\u00a0')}
           </a>
           <p className={styles.hours}>
@@ -80,12 +81,12 @@ export default function ContactPage() {
               target="_blank"
               rel="noreferrer noopener"
             >
-              <LinkedIn width={20} height={20} />
+              <BrandLogo brand="linkedin" />
               LinkedIn
             </a>
           </div>
           <a href={site.contact.emailHref} className={styles.mail}>
-            <Mail width={20} height={20} />
+            <BrandLogo brand="mail" />
             {site.contact.email}
           </a>
         </div>

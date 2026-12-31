@@ -88,8 +88,10 @@ export default function AProposPage() {
       >
         <div className="container">
           <SplitTitle as="p" className={styles.statement}>
-            Code, parce que tout est développé pour vous. <span className="gradient-text">Go</span>,
-            parce que le but, c’est d’être en ligne.
+            <span>Code, parce que tout est développé pour vous.</span>{' '}
+            <span>
+              <span className="gradient-text">Go</span>, parce que le but, c’est d’être en ligne.
+            </span>
           </SplitTitle>
         </div>
       </section>

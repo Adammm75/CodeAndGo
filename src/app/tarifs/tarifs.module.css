@@ -2,7 +2,7 @@
 .cards {
   position: relative;
   z-index: 1;
-  margin-top: calc(clamp(13rem, 24vw, 21rem) * -1 + clamp(2.5rem, 5vw, 4rem));
+  margin-top: calc(clamp(11rem, 17vw, 15rem) * -1 + clamp(2.25rem, 3.4vw, 3rem));
 }
 
 .infos {
@@ -30,9 +30,9 @@
 }
 
 .factors li {
-  padding-block: 1.15rem;
+  padding-block: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 
 .factors li:first-child {
@@ -50,15 +50,15 @@
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0.9rem;
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.35;
 }
 
 .terms span {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--brand);
   color: #fff;
@@ -66,7 +66,7 @@
 
 .disclaimer {
   max-width: 85ch;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   color: var(--muted);
 }
 

@@ -29,7 +29,7 @@
 }
 
 .title {
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
 }
 
 .link::after {
@@ -78,7 +78,7 @@
   }
 
   .featured .title {
-    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
   }
 }
 
